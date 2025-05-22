@@ -1,1 +1,3 @@
--Seguir armando la BBDD
+-Seguir armando la BBDD:
+	*Ver cosas a corregir y chequeo general
+-En imagen vehiculo chequear el numero de orden antes de agregar, si ya hay imagen hay que asignar el siguiente numero
