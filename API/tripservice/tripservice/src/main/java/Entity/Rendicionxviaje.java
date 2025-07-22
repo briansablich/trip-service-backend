@@ -1,0 +1,27 @@
+package Entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "rendicionxviajes", schema = "tripservicedb", indexes = {
+        @Index(name = "IDRENDICION", columnList = "IDRENDICION")
+})
+public class Rendicionxviaje {
+    @Id
+    @Column(name = "VIAJE", nullable = false)
+    private Long id;
+
+    @MapsId
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "VIAJE", nullable = false)
+    private Viajes viajes;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "IDRENDICION")
+    private Rendicionesxchofer idrendicion;
+
+}

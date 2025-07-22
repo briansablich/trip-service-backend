@@ -1,0 +1,37 @@
+package Entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "personas", schema = "tripservicedb", indexes = {
+        @Index(name = "DOMICILIO", columnList = "DOMICILIO")
+})
+public class Personas {
+    @Id
+    @Column(name = "IDPERSONA", nullable = false)
+    private Integer id;
+
+    @Column(name = "NOMBRES", nullable = false, length = 30)
+    private String nombres;
+
+    @Column(name = "APELLIDOS", length = 30)
+    private String apellidos;
+
+    @Column(name = "DNI", length = 10)
+    private String dni;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "DOMICILIO")
+    private Domicilios domicilio;
+
+    @Column(name = "TELEFONO", length = 15)
+    private String telefono;
+
+    @Column(name = "EMAIL", length = 50)
+    private String email;
+
+}
