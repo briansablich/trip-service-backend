@@ -25,7 +25,7 @@ public class Domicilio {
     @JoinColumn(name = "PROVINCIA", nullable = false)
     private Provincia provincia;
 
-    @Column(name = "UBICACION", length = 255)
+    @Column(name = "UBICACION")
     private String ubicacion;
 
     @Column(name = "OBSERVACIONES", length = 100)
