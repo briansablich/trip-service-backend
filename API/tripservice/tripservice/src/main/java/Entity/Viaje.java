@@ -15,18 +15,18 @@ import java.time.Instant;
         @Index(name = "CHOFER", columnList = "CHOFER"),
         @Index(name = "CLIENTE", columnList = "CLIENTE")
 })
-public class Viajes {
+public class Viaje {
     @Id
     @Column(name = "IDVIAJE", nullable = false)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CHOFER")
-    private Choferes chofer;
+    private Chofer chofer;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CLIENTE")
-    private Clientes cliente;
+    private Cliente cliente;
 
     @Column(name = "TIPOVIAJE", length = 15)
     private String tipoviaje;

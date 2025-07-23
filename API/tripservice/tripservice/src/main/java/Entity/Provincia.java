@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "provincias", schema = "tripservicedb")
-public class Provincias {
+public class Provincia {
     @Id
     @Column(name = "IDPROVINCIA", nullable = false)
     private Short id;

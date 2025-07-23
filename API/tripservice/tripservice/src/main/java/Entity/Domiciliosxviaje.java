@@ -17,10 +17,10 @@ public class Domiciliosxviaje {
     @MapsId("viaje")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "VIAJE", nullable = false)
-    private Viajes viaje;
+    private Viaje viaje;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "DOMICILIO", nullable = false)
-    private Domicilios domicilio;
+    private Domicilio domicilio;
 
 }

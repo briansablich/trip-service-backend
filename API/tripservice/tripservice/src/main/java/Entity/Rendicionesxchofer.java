@@ -21,7 +21,7 @@ public class Rendicionesxchofer {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "CHOFER", nullable = false)
-    private Choferes chofer;
+    private Chofer chofer;
 
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "FECHARENDICION", nullable = false)

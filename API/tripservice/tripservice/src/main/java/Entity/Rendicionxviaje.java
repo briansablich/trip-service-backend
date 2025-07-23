@@ -18,7 +18,7 @@ public class Rendicionxviaje {
     @MapsId
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "VIAJE", nullable = false)
-    private Viajes viajes;
+    private Viaje viajes;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "IDRENDICION")

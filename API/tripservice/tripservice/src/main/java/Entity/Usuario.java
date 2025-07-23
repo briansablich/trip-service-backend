@@ -12,7 +12,7 @@ import org.hibernate.annotations.ColumnDefault;
         @UniqueConstraint(name = "EMAIL", columnNames = {"EMAIL"}),
         @UniqueConstraint(name = "CHOFER", columnNames = {"CHOFER"})
 })
-public class Usuarios {
+public class Usuario {
     @Id
     @Column(name = "IDUSUARIO", nullable = false)
     private Integer id;
@@ -29,6 +29,6 @@ public class Usuarios {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CHOFER")
-    private Choferes chofer;
+    private Chofer chofer;
 
 }

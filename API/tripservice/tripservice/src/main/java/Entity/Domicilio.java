@@ -10,7 +10,7 @@ import lombok.Setter;
 @Table(name = "domicilios", schema = "tripservicedb", indexes = {
         @Index(name = "PROVINCIA", columnList = "PROVINCIA")
 })
-public class Domicilios {
+public class Domicilio {
     @Id
     @Column(name = "IDDOMICILIO", nullable = false)
     private Long id;
@@ -23,7 +23,7 @@ public class Domicilios {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "PROVINCIA", nullable = false)
-    private Provincias provincia;
+    private Provincia provincia;
 
     @Column(name = "OBSERVACIONES", length = 100)
     private String observaciones;

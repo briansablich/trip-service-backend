@@ -8,22 +8,22 @@ import org.hibernate.annotations.ColumnDefault;
 @Getter
 @Setter
 @Entity
-@Table(name = "choferes", schema = "tripservicedb", indexes = {
+@Table(name = "clientes", schema = "tripservicedb", indexes = {
         @Index(name = "PERSONA", columnList = "PERSONA"),
-        @Index(name = "VEHICULO", columnList = "VEHICULO")
+        @Index(name = "EMPRESA", columnList = "EMPRESA")
 })
-public class Choferes {
+public class Cliente {
     @Id
-    @Column(name = "IDCHOFER", nullable = false)
+    @Column(name = "IDCLIENTE", nullable = false)
     private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "PERSONA", nullable = false)
-    private Personas persona;
+    private Persona persona;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "VEHICULO")
-    private Vehiculos vehiculo;
+    @JoinColumn(name = "EMPRESA")
+    private Empresa empresa;
 
     @Column(name = "OBSERVACIONES", length = 150)
     private String observaciones;

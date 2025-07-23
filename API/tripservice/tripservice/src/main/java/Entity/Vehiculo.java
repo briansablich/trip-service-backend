@@ -13,14 +13,14 @@ import org.hibernate.annotations.ColumnDefault;
 }, uniqueConstraints = {
         @UniqueConstraint(name = "PATENTE", columnNames = {"PATENTE"})
 })
-public class Vehiculos {
+public class Vehiculo {
     @Id
     @Column(name = "IDVEHICULO", nullable = false)
     private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "TIPO", nullable = false)
-    private TiposVehiculos tipo;
+    private TiposVehiculo tipo;
 
     @Column(name = "MODELO")
     private Integer modelo;

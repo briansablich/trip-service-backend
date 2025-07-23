@@ -21,7 +21,7 @@ public class Imagenxvehiculo {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "VEHICULO", nullable = false)
-    private Vehiculos vehiculo;
+    private Vehiculo vehiculo;
 
     @Column(name = "RUTA", nullable = false)
     private String ruta;

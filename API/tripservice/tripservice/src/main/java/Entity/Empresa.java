@@ -11,7 +11,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Table(name = "empresas", schema = "tripservicedb", indexes = {
         @Index(name = "DOMICILIO", columnList = "DOMICILIO")
 })
-public class Empresas {
+public class Empresa {
     @Id
     @Column(name = "IDEMPRESA", nullable = false)
     private Integer id;
@@ -21,7 +21,7 @@ public class Empresas {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "DOMICILIO", nullable = false)
-    private Domicilios domicilio;
+    private Domicilio domicilio;
 
     @Column(name = "CUIT", nullable = false, length = 20)
     private String cuit;
