@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @Entity
@@ -24,6 +26,10 @@ public class Chofer {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "VEHICULO")
     private Vehiculo vehiculo;
+
+    @ColumnDefault("0")
+    @Column(name = "SALDO", nullable = false, precision = 10, scale = 2)
+    private BigDecimal saldo;
 
     @Column(name = "OBSERVACIONES", length = 150)
     private String observaciones;

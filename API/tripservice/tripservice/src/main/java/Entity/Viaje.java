@@ -16,6 +16,14 @@ import java.time.Instant;
         @Index(name = "CLIENTE", columnList = "CLIENTE")
 })
 public class Viaje {
+
+    public enum EstadoViaje {
+        ASIGNADO,
+        FINALIZADO,
+        CANCELADO,
+        SIN_ASIGNAR
+    }
+
     @Id
     @Column(name = "IDVIAJE", nullable = false)
     private Long id;
@@ -34,10 +42,13 @@ public class Viaje {
     @Column(name = "IMPORTE", nullable = false, precision = 10, scale = 2)
     private BigDecimal importe;
 
-    @ColumnDefault("'SIN ASIGNAR'")
-    @Lob
-    @Column(name = "ESTADO", nullable = false)
-    private String estado;
+    @ColumnDefault("0")
+    @Column(name = "COMISION", nullable = false, precision = 10, scale = 2)
+    private BigDecimal comision;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ESTADO", nullable = false, columnDefinition = "ENUM('ASIGNADO', 'FINALIZADO', 'CANCELADO', 'SIN_ASIGNAR') DEFAULT 'SIN_ASIGNAR'")
+    private EstadoViaje estado;
 
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "FECHAHORAVIAJE", nullable = false)
@@ -50,6 +61,10 @@ public class Viaje {
     @ColumnDefault("0")
     @Column(name = "PAGADO", nullable = false)
     private Boolean pagado = false;
+
+    @ColumnDefault("0")
+    @Column(name = "FACTURA", nullable = false)
+    private Integer factura;
 
     @Column(name = "MEDIODEPAGO", nullable = false, length = 25)
     private String mediodepago;
