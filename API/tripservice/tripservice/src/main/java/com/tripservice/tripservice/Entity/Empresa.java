@@ -1,9 +1,13 @@
 package com.tripservice.tripservice.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -35,5 +39,13 @@ public class Empresa {
     @ColumnDefault("1")
     @Column(name = "ESTADO", nullable = false)
     private Boolean estado = false;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "empresa")
+    private Set<Cliente> clientes = new LinkedHashSet<>();
 
 }

@@ -24,4 +24,8 @@ public class Rendicionxviaje {
     @JoinColumn(name = "IDRENDICION")
     private Rendicionesxchofer idrendicion;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
 }

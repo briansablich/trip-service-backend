@@ -1,8 +1,12 @@
 package com.tripservice.tripservice.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -33,5 +37,13 @@ public class Persona {
 
     @Column(name = "EMAIL", length = 50)
     private String email;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "persona")
+    private Set<Chofer> choferes = new LinkedHashSet<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "persona")
+    private Set<Cliente> clientes = new LinkedHashSet<>();
 
 }

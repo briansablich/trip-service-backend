@@ -1,11 +1,12 @@
 package com.tripservice.tripservice.Entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -18,5 +19,9 @@ public class Provincia {
 
     @Column(name = "NOMBRE", nullable = false, length = 30)
     private String nombre;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "provincia")
+    private Set<Domicilio> domicilios = new LinkedHashSet<>();
 
 }

@@ -23,12 +23,16 @@ public class Usuario {
     @Column(name = "CONTRASENIA", nullable = false, length = 60)
     private String contrasenia;
 
-    @ColumnDefault("1")
-    @Column(name = "ESADMIN", nullable = false)
-    private Boolean esadmin = false;
-
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CHOFER")
     private Chofer chofer;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "ROL", nullable = false)
+    private com.tripservice.tripservice.Entity.Rol rol;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
 
 }

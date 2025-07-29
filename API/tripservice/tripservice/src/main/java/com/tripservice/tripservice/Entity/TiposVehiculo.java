@@ -1,12 +1,13 @@
 package com.tripservice.tripservice.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -23,5 +24,9 @@ public class TiposVehiculo {
 
     @Column(name = "CANT_ASIENTOS")
     private Short cantAsientos;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "tipo")
+    private Set<Vehiculo> vehiculos = new LinkedHashSet<>();
 
 }

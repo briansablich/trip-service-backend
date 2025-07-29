@@ -7,6 +7,8 @@ import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -16,6 +18,16 @@ import java.time.Instant;
         @Index(name = "CLIENTE", columnList = "CLIENTE")
 })
 public class Viaje {
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    @OneToMany(mappedBy = "viaje")
+    private Set<Domiciliosxviaje> domiciliosxviajes = new LinkedHashSet<>();
+
+    @OneToOne(mappedBy = "viajes")
+    private Rendicionxviaje rendicionxviaje;
 
     public enum EstadoViaje {
         ASIGNADO,

@@ -1,8 +1,12 @@
 package com.tripservice.tripservice.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -30,5 +34,21 @@ public class Domicilio {
 
     @Column(name = "OBSERVACIONES", length = 100)
     private String observaciones;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "domicilio")
+    private Set<Domiciliosxviaje> domiciliosxviajes = new LinkedHashSet<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "domicilio")
+    private Set<Empresa> empresas = new LinkedHashSet<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "domicilio")
+    private Set<Persona> personas = new LinkedHashSet<>();
 
 }

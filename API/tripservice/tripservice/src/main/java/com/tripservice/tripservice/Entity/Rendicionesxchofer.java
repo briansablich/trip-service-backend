@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -7,6 +8,8 @@ import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -32,5 +35,13 @@ public class Rendicionesxchofer {
 
     @Column(name = "OBSERVACIONES", length = 150)
     private String observaciones;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "idrendicion")
+    private Set<Rendicionxviaje> rendicionxviajes = new LinkedHashSet<>();
 
 }

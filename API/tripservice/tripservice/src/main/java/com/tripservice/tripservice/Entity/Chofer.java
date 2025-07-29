@@ -6,6 +6,8 @@ import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -37,5 +39,18 @@ public class Chofer {
     @ColumnDefault("1")
     @Column(name = "ESTADO", nullable = false)
     private Boolean estado = false;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    @OneToMany(mappedBy = "chofer")
+    private Set<Rendicionesxchofer> rendicionesxchofers = new LinkedHashSet<>();
+
+    @OneToOne(mappedBy = "chofer")
+    private Usuario usuario;
+
+    @OneToMany(mappedBy = "chofer")
+    private Set<Viaje> viajes = new LinkedHashSet<>();
 
 }

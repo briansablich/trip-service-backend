@@ -5,6 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 @Getter
 @Setter
 @Entity
@@ -31,5 +34,12 @@ public class Cliente {
     @ColumnDefault("1")
     @Column(name = "ESTADO", nullable = false)
     private Boolean estado = false;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    @OneToMany(mappedBy = "cliente")
+    private Set<Viaje> viajes = new LinkedHashSet<>();
 
 }
