@@ -1,6 +1,6 @@
-package Repository;
+package com.tripservice.tripservice.Repository;
 
-import Entity.Usuario;
+import com.tripservice.tripservice.Entity.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;

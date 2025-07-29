@@ -1,6 +1,6 @@
-package Repository;
+package com.tripservice.tripservice.Repository;
 
-import Entity.Imagenxvehiculo;
+import com.tripservice.tripservice.Entity.Imagenxvehiculo;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

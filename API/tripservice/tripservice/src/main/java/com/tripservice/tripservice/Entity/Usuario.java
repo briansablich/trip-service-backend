@@ -1,4 +1,4 @@
-package Entity;
+package com.tripservice.tripservice.Entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

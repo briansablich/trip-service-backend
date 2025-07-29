@@ -1,5 +1,6 @@
-package Entity;
+package com.tripservice.tripservice.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -7,6 +8,7 @@ import org.hibernate.annotations.ColumnDefault;
 
 @Getter
 @Setter
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
 @Table(name = "vehiculos", schema = "tripservicedb", indexes = {
         @Index(name = "TIPO", columnList = "TIPO")
