@@ -1,7 +1,7 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
-import com.tripservice.tripservice.Entity.Vehiculo;
 import com.tripservice.tripservice.Service.IVehiculoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,16 +19,16 @@ class VehiculoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Vehiculo> getById(@PathVariable int id) {
-        Vehiculo vehiculo = vehiculoService.findById(id);
-        if (vehiculo != null) return ResponseEntity.ok(vehiculo);
+    public ResponseEntity<VehiculoDto> getById(@PathVariable int id) {
+        VehiculoDto vehiculoDto = vehiculoService.findById(id);
+        if (vehiculoDto != null) return ResponseEntity.ok(vehiculoDto);
         return ResponseEntity.notFound().build();
     }
 
     @GetMapping("/patente/{patente}")
-    public ResponseEntity<Vehiculo> getByPatente(@PathVariable String patente) {
-        Vehiculo vehiculo = vehiculoService.findByPatente(patente);
-        if (vehiculo != null) return ResponseEntity.ok(vehiculo);
+    public ResponseEntity<VehiculoDto> getByPatente(@PathVariable String patente) {
+        VehiculoDto vehiculoDto = vehiculoService.findByPatente(patente);
+        if (vehiculoDto != null) return ResponseEntity.ok(vehiculoDto);
         return ResponseEntity.notFound().build();
     }
 
@@ -45,15 +45,15 @@ class VehiculoController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Vehiculo>> getAll() {
-        List<Vehiculo> vehiculos = vehiculoService.findAll();
-        return ResponseEntity.ok(vehiculos);
+    public ResponseEntity<List<VehiculoDto>> getAll() {
+        List<VehiculoDto> vehiculoDto = vehiculoService.findAll();
+        return ResponseEntity.ok(vehiculoDto);
     }
 
     @GetMapping("/tipo")
-    public ResponseEntity<List<Vehiculo>> getByTipo(@RequestParam TiposVehiculo tipo) {
-        List<Vehiculo> vehiculos = vehiculoService.findByTipoVehiculo(tipo);
-        return ResponseEntity.ok(vehiculos);
+    public ResponseEntity<List<VehiculoDto>> getByTipo(@RequestParam TiposVehiculo tipo) {
+        List<VehiculoDto> vehiculoDto = vehiculoService.findByTipoVehiculo(tipo);
+        return ResponseEntity.ok(vehiculoDto);
     }
 
 }

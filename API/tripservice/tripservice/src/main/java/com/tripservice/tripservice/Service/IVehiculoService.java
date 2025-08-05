@@ -1,14 +1,15 @@
 package com.tripservice.tripservice.Service;
 
+import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
-import com.tripservice.tripservice.Entity.Vehiculo;
 
 import java.util.List;
 
-public interface IVehiculoService { Vehiculo findById(int id);
-     Vehiculo findByPatente(String patente);
+public interface IVehiculoService {
+     VehiculoDto findById(int id);
+     VehiculoDto findByPatente(String patente);
      boolean deleteById(int id);
      boolean deleteByPatente(String patente);
-     List<Vehiculo> findAll();
-     List<Vehiculo> findByTipoVehiculo(TiposVehiculo tiposVehiculo);
+     List<VehiculoDto> findAll();
+     List<VehiculoDto> findByTipoVehiculo(TiposVehiculo tiposVehiculo);
 }
