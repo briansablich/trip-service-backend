@@ -13,10 +13,12 @@ import java.util.List;
 @Service
 class VehiculoService implements IVehiculoService{
 
-    @Autowired
     private final VehiculoRepository vehiculoRepository;
+    private final VehiculoMapper vehiculoMapper;
 
-    VehiculoService(VehiculoRepository vehiculoRepository) {
+    @Autowired
+    VehiculoService(VehiculoRepository vehiculoRepository, VehiculoMapper vehiculoMapper) {
+        this.vehiculoMapper = vehiculoMapper;
         this.vehiculoRepository = vehiculoRepository;
     }
 
@@ -24,13 +26,13 @@ class VehiculoService implements IVehiculoService{
     public VehiculoDto findById(int id) {
         Vehiculo v = vehiculoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Vehiculo no encontrado"));
-        return VehiculoMapper.toDto(v);
+        return vehiculoMapper.vehiculoToVehiculoDto(v);
     }
 
     @Override
     public VehiculoDto findByPatente(String patente) {
         Vehiculo v = vehiculoRepository.findByPatente(patente);
-        return VehiculoMapper.toDto(v);
+        return vehiculoMapper.vehiculoToVehiculoDto(v);
     }
 
     @Override
@@ -54,12 +56,12 @@ class VehiculoService implements IVehiculoService{
     @Override
     public List<VehiculoDto> findAll() {
         List<Vehiculo> list = this.vehiculoRepository.findAll();
-        return VehiculoMapper.toListDto(list);
+        return vehiculoMapper.vehiculoToVehiculoDto(list);
     }
 
     @Override
     public List<VehiculoDto> findByTipoVehiculo(TiposVehiculo tiposVehiculo) {
         List<Vehiculo> list = this.vehiculoRepository.findByTipo(tiposVehiculo);
-        return VehiculoMapper.toListDto(list);
+        return vehiculoMapper.vehiculoToVehiculoDto(list);
     }
 }

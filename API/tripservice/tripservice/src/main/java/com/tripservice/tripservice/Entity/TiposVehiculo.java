@@ -1,7 +1,5 @@
 package com.tripservice.tripservice.Entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,7 +10,6 @@ import java.util.Set;
 @Getter
 @Setter
 @Entity
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Table(name = "tipos_vehiculos", schema = "tripservicedb")
 public class TiposVehiculo {
     @Id
@@ -25,7 +22,6 @@ public class TiposVehiculo {
     @Column(name = "CANT_ASIENTOS")
     private Short cantAsientos;
 
-    @JsonIgnore
     @OneToMany(mappedBy = "tipo")
     private Set<Vehiculo> vehiculos = new LinkedHashSet<>();
 

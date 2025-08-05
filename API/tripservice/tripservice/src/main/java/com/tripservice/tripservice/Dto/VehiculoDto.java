@@ -1,16 +1,12 @@
 package com.tripservice.tripservice.Dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.tripservice.tripservice.Entity.Chofer;
-import com.tripservice.tripservice.Entity.Imagenxvehiculo;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
-import java.util.LinkedHashSet;
-import java.util.Set;
 
 /**
  * DTO for {@link com.tripservice.tripservice.Entity.Vehiculo}
