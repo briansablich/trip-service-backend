@@ -29,6 +29,4 @@ public class VehiculoDto implements Serializable {
     private Boolean estado = false;
     private String nombremodelo;
     private String marca;
-    private Set<Chofer> choferes = new LinkedHashSet<>();
-    private Set<Imagenxvehiculo> imagenxvehiculos = new LinkedHashSet<>();
 }
