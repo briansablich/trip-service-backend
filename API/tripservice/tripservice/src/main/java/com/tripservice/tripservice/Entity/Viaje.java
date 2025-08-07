@@ -70,6 +70,10 @@ public class Viaje {
     @Column(name = "FECHAHORAPEDIDOVIAJE", nullable = false)
     private Instant fechahorapedidoviaje;
 
+    @ColumnDefault("CURRENT_TIMESTAMP")
+    @Column(name = "FECHAULTIMAMODIFICACION", nullable = false)
+    private Instant fechaultimamodificacion;
+
     @ColumnDefault("0")
     @Column(name = "PAGADO", nullable = false)
     private Boolean pagado = false;
