@@ -1,21 +1,33 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Dto.UsuarioDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
 import com.tripservice.tripservice.Service.IVehiculoService;
+import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
+import com.tripservice.tripservice.Service.Usuario.UsuarioService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/vehiculos")
+@RequestMapping("/prueba")
 class VehiculoController {
 
     private final IVehiculoService vehiculoService;
+    private final IUsuarioService usuarioService;
 
-    VehiculoController(IVehiculoService vehiculoService) {
+    VehiculoController(IVehiculoService vehiculoService, UsuarioService usuarioService) {
         this.vehiculoService = vehiculoService;
+        this.usuarioService = usuarioService;
+    }
+
+    @PostMapping("/registrar")
+    public ResponseEntity<Void> registrarUsuario(@RequestBody UsuarioDto usuarioDto) {
+        usuarioService.registrarUsuario(usuarioDto);
+        return  ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @GetMapping("/{id}")
