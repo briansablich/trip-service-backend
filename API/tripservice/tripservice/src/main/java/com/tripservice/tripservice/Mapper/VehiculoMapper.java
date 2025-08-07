@@ -2,13 +2,14 @@ package com.tripservice.tripservice.Mapper;
 
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.Vehiculo;
-import org.mapstruct.Mapper;
+import org.mapstruct.*;
 
-import java.util.List;
-
-@Mapper(componentModel = "spring", uses = {TiposVehiculoMapper.class})
+@Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE, componentModel = MappingConstants.ComponentModel.SPRING)
 public interface VehiculoMapper {
-    VehiculoDto vehiculoToVehiculoDto(Vehiculo vehiculo);
-    List<VehiculoDto>  vehiculoToVehiculoDto(List<Vehiculo> list);
+    Vehiculo toEntity(VehiculoDto vehiculoDto);
 
+    VehiculoDto toDto(Vehiculo vehiculo);
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    Vehiculo partialUpdate(VehiculoDto vehiculoDto, @MappingTarget Vehiculo vehiculo);
 }

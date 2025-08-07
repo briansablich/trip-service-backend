@@ -8,6 +8,7 @@ import com.tripservice.tripservice.Repository.VehiculoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -26,13 +27,13 @@ class VehiculoService implements IVehiculoService{
     public VehiculoDto findById(int id) {
         Vehiculo v = vehiculoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Vehiculo no encontrado"));
-        return vehiculoMapper.vehiculoToVehiculoDto(v);
+        return vehiculoMapper.toDto(v);
     }
 
     @Override
     public VehiculoDto findByPatente(String patente) {
         Vehiculo v = vehiculoRepository.findByPatente(patente);
-        return vehiculoMapper.vehiculoToVehiculoDto(v);
+        return vehiculoMapper.toDto(v);
     }
 
     @Override
@@ -56,12 +57,20 @@ class VehiculoService implements IVehiculoService{
     @Override
     public List<VehiculoDto> findAll() {
         List<Vehiculo> list = this.vehiculoRepository.findAll();
-        return vehiculoMapper.vehiculoToVehiculoDto(list);
+        List<VehiculoDto> listDto = new ArrayList<>();
+        for (Vehiculo v : list) {
+            listDto.add(vehiculoMapper.toDto(v));
+        }
+        return listDto;
     }
 
     @Override
     public List<VehiculoDto> findByTipoVehiculo(TiposVehiculo tiposVehiculo) {
         List<Vehiculo> list = this.vehiculoRepository.findByTipo(tiposVehiculo);
-        return vehiculoMapper.vehiculoToVehiculoDto(list);
+        List<VehiculoDto> listDto = new ArrayList<>();
+        for (Vehiculo v : list) {
+            listDto.add(vehiculoMapper.toDto(v));
+        }
+        return listDto;
     }
 }
