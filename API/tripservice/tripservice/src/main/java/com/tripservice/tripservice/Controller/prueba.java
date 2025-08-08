@@ -14,14 +14,20 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/prueba")
-class VehiculoController {
+class prueba {
 
     private final IVehiculoService vehiculoService;
     private final IUsuarioService usuarioService;
 
-    VehiculoController(IVehiculoService vehiculoService, UsuarioService usuarioService) {
+    prueba(IVehiculoService vehiculoService, UsuarioService usuarioService) {
         this.vehiculoService = vehiculoService;
         this.usuarioService = usuarioService;
+    }
+
+    @PostMapping("/loguear")
+    public ResponseEntity<Void> loguear(@RequestBody UsuarioDto usuarioDto) {
+        usuarioService.loguear(usuarioDto.getEmail(),usuarioDto.getContrasenia());
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PostMapping("/registrar")
