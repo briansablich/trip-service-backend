@@ -2,10 +2,13 @@ package com.tripservice.tripservice.Controller;
 
 import com.tripservice.tripservice.Dto.UsuarioDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
+import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
+import com.tripservice.tripservice.Entity.Viaje;
 import com.tripservice.tripservice.Service.IVehiculoService;
 import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
 import com.tripservice.tripservice.Service.Usuario.UsuarioService;
+import com.tripservice.tripservice.Service.Viaje.IViajeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,10 +21,17 @@ class prueba {
 
     private final IVehiculoService vehiculoService;
     private final IUsuarioService usuarioService;
+    private final IViajeService viajeService;
 
-    prueba(IVehiculoService vehiculoService, UsuarioService usuarioService) {
+    prueba(IVehiculoService vehiculoService, UsuarioService usuarioService, IViajeService viajeService) {
         this.vehiculoService = vehiculoService;
         this.usuarioService = usuarioService;
+        this.viajeService = viajeService;
+    }
+
+    @GetMapping("/viajes")
+    public ResponseEntity<List<ViajeDto>> findAll(){
+        return ResponseEntity.ok(viajeService.findAll());
     }
 
     @PostMapping("/loguear")
