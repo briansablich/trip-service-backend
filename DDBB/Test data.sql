@@ -1,0 +1,57 @@
+INSERT INTO SISTEMA (IDSISTEMA, NOMBRE, ESTADO) VALUES
+(1, 'ROCKY', TRUE),
+(2, 'BRIAN', TRUE),
+(3, 'ESTEFI', TRUE);
+
+INSERT INTO VEHICULOS (TIPO, MODELO, NOMBREMODELO, MARCA, PATENTE, TAXI, IDSISTEMA, ESTADO) VALUES
+(1, 2020, 'FIESTA', 'FORD', 'ABC123', TRUE, 1, TRUE),
+(2, 2019, 'GOL', 'VW', 'DEF456', FALSE, 1, TRUE),
+(3, 2021, 'GALAXY', 'FORD', 'GHI789', TRUE, 1, FALSE),
+(4, 2022, 'KA', 'FORD', 'JKL012', FALSE, 1, TRUE),
+(1, 2023, 'FALCON', 'FORD', 'MNO345', TRUE, 1, TRUE);
+
+-- Primero creo 6 domicilios para cada persona
+INSERT INTO DOMICILIOS (DIRECCION, LOCALIDAD, PROVINCIA, UBICACION, OBSERVACIONES, IDSISTEMA)
+VALUES
+('Av. Corrientes 1234', 'CABA', 1, 'Lat:-34.6037, Long:-58.3816', 'Frente a la plaza', 1),
+('Calle San Martín 456', 'Rosario', 2, 'Lat:-32.9468, Long:-60.6393', NULL, 1),
+('Ruta 9 Km 45', 'Campana', 3, NULL, 'Galpón grande', 2),
+('Belgrano 789', 'Mendoza', 4, 'Lat:-32.8895, Long:-68.8458', NULL, 1),
+('Mitre 2345', 'Bahía Blanca', 5, NULL, 'Entrada por calle lateral', 3),
+('Av. Libertador 987', 'San Isidro', 6, 'Lat:-34.4721, Long:-58.5281', NULL, 1);
+
+-- Ahora 6 personas
+INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI, DOMICILIO, TELEFONO, EMAIL)
+VALUES
+('Juan', 'Pérez', '30111222', 1, '1160000001', 'juan.perez@mail.com'),
+('María', 'Gómez', '30222333', 2, '1160000002', 'maria.gomez@mail.com'),
+('Carlos', 'López', '30333444', 3, '1160000003', 'carlos.lopez@mail.com'),
+('Lucía', 'Martínez', '30444555', 4, '1160000004', 'lucia.martinez@mail.com'),
+('Pedro', 'Fernández', '30555666', 5, '1160000005', 'pedro.fernandez@mail.com'),
+('Sofía', 'Ramírez', '30666777', 6, '1160000006', 'sofia.ramirez@mail.com');
+
+-- 3 choferes (Juan, María y Carlos)
+INSERT INTO CHOFERES (PERSONA, VEHICULO, SALDO, OBSERVACIONES, IDSISTEMA, ESTADO)
+VALUES
+(1, 1, 1000.00, 'Chofer con experiencia en viajes ejecutivos', 1, TRUE),
+(2, 2, 1500.50, 'Especialista en viajes largos', 1, TRUE),
+(3, 5, 750.75, 'Disponible solo en horario nocturno', 1, TRUE);
+
+-- 3 clientes (Lucía, Pedro y Sofía), los dos primeros asociados a empresas
+INSERT INTO EMPRESAS (NOMBRE, DOMICILIO, CUIT, EMAIL, OBSERVACIONES, IDSISTEMA, ESTADO)
+VALUES
+('Empresa Uno', 1, '30-12345678-9', 'contacto@empresauno.com', 'Cliente corporativo', 1, TRUE),
+('Empresa Dos', 2, '30-98765432-1', 'info@empresados.com', 'Cliente frecuente', 1, TRUE);
+
+INSERT INTO CLIENTES (PERSONA, EMPRESA, OBSERVACIONES, IDSISTEMA, ESTADO)
+VALUES
+(4, 1, 'Cliente VIP', 1, TRUE),
+(5, 2, 'Cliente con pagos diferidos', 1, TRUE),
+(6, NULL, 'Cliente particular', 1, TRUE);
+
+INSERT INTO VIAJES 
+    (CHOFER, CLIENTE, TIPOVIAJE, IMPORTE, COMISION, ESTADO, FECHAHORAVIAJE, FECHAHORAPEDIDOVIAJE, FECHAULTIMAMODIFICACION, PAGADO, FACTURA, MEDIODEPAGO, IDSISTEMA)
+VALUES
+    (1, 1, 'Normal', 1500.00, 150.00, 'ASIGNADO', NOW(), NOW(), NOW(), 0, 1001, 'Efectivo', 1),
+    (2, 2, 'Premium', 3000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1002, 'Tarjeta', 1),
+    (3, 3, 'Normal', 500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1003, 'Efectivo', 1);

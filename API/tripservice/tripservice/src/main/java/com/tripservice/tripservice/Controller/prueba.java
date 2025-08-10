@@ -4,7 +4,6 @@ import com.tripservice.tripservice.Dto.UsuarioDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
-import com.tripservice.tripservice.Entity.Viaje;
 import com.tripservice.tripservice.Service.IVehiculoService;
 import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
 import com.tripservice.tripservice.Service.Usuario.UsuarioService;
@@ -32,6 +31,17 @@ class prueba {
     @GetMapping("/viajes")
     public ResponseEntity<List<ViajeDto>> findAll(){
         return ResponseEntity.ok(viajeService.findAll());
+    }
+
+    @GetMapping("/viajes/{id}")
+    public ResponseEntity<ViajeDto> findById(@PathVariable int id){
+        return ResponseEntity.ok(viajeService.findById(id));
+    }
+
+    @DeleteMapping("/viajes/{id}")
+    public ResponseEntity<Void> deleteViajeById(@PathVariable int id){
+        viajeService.deleteById(id);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PostMapping("/loguear")
