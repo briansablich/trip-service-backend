@@ -12,7 +12,7 @@ public interface IViajeService {
     //----------------------ADMIN--------------------
     //visualizacion
     ViajeDto findById(long id);
-    Page<ViajeDto> findByChofer(ChoferDto choferDto, Pageable pageable);
+    Page<ViajeDto> findByChofer(int idChofer, Pageable pageable);
     Page<ViajeDto> findPage(Pageable pageable);
 
     //manejo calculos

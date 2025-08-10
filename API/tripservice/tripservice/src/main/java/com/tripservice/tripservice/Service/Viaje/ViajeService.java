@@ -2,6 +2,7 @@ package com.tripservice.tripservice.Service.Viaje;
 
 import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
+import com.tripservice.tripservice.Entity.Chofer;
 import com.tripservice.tripservice.Entity.Viaje;
 import com.tripservice.tripservice.Mapper.ChoferMapper;
 import com.tripservice.tripservice.Mapper.ViajeMapper;
@@ -40,8 +41,10 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public Page<ViajeDto> findByChofer(ChoferDto choferDto, Pageable pageable) {
-        Page<Viaje> viajesPage = viajeRepository.findByChofer(choferMapper.toEntity(choferDto), pageable);
+    public Page<ViajeDto> findByChofer(int idChofer, Pageable pageable) {
+        Chofer chofer = choferRepository.findById(idChofer)
+                .orElseThrow(() -> new RuntimeException("No existe el chofer"));
+        Page<Viaje> viajesPage = viajeRepository.findByChofer(chofer, pageable);
         return viajesPage.map(viajeMapper::toDto);
     }
 

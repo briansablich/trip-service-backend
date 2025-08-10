@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.UsuarioDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
@@ -8,6 +9,8 @@ import com.tripservice.tripservice.Service.IVehiculoService;
 import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
 import com.tripservice.tripservice.Service.Usuario.UsuarioService;
 import com.tripservice.tripservice.Service.Viaje.IViajeService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,10 +31,17 @@ class prueba {
         this.viajeService = viajeService;
     }
 
+    //endpoints viajes
     @GetMapping("/viajes")
     public ResponseEntity<List<ViajeDto>> findAll(){
         return ResponseEntity.ok(viajeService.findAll());
     }
+
+    @GetMapping(value = "/viajes", params = {"page", "size"})
+    public List<ViajeDto> getViajes(Pageable pageable) {
+        return viajeService.findPage(pageable).getContent();
+    }
+
 
     @GetMapping("/viajes/{id}")
     public ResponseEntity<ViajeDto> findById(@PathVariable int id){
@@ -43,6 +53,13 @@ class prueba {
         viajeService.deleteById(id);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
+
+    @GetMapping("/viajes/chofer/{idchofer}")
+    public List<ViajeDto> getViajesByChofer(@PathVariable int idchofer, Pageable pageable) {
+        return viajeService.findByChofer(idchofer, pageable).getContent();
+    }
+
+    //endpoints usuarios
 
     @PostMapping("/loguear")
     public ResponseEntity<Void> loguear(@RequestBody UsuarioDto usuarioDto) {

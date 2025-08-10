@@ -54,4 +54,7 @@ INSERT INTO VIAJES
 VALUES
     (1, 1, 'Normal', 1500.00, 150.00, 'ASIGNADO', NOW(), NOW(), NOW(), 0, 1001, 'Efectivo', 1),
     (2, 2, 'Premium', 3000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1002, 'Tarjeta', 1),
-    (3, 3, 'Normal', 500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1003, 'Efectivo', 1);
+    (3, 3, 'Normal', 500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1003, 'Efectivo', 1),
+    (1, 1, 'Normal', 1200.00, 150.00, 'ASIGNADO', NOW(), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
+    (2, 2, 'Premium', 2000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1005, 'Tarjeta', 1),
+    (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1006, 'Efectivo', 1);
