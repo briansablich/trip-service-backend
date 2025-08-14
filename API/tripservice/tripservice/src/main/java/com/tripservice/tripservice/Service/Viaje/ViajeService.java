@@ -12,7 +12,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -49,9 +53,26 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public Page<ViajeDto> findPage(Pageable pageable) {
+    public Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable) {
         Page<Viaje> viajesPage = viajeRepository.findAllByOrderByFechahoraviajeDesc(pageable);
         return viajesPage.map(viajeMapper::toDto);
+    }
+
+    @Override
+    public Page<ViajeDto> findByFechahoraviaje(LocalDate fecha, Pageable pageable) {
+        Instant inicio = fecha.atStartOfDay(ZoneOffset.UTC).toInstant();
+        Instant fin = fecha.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
+        Page<Viaje> viajesPage = viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable);
+        return viajesPage.map(viajeMapper::toDto);
+    }
+
+    @Override
+    @Transactional
+    public List<ViajeDto> findViajesNoRendidos(int idChofer, int idRendicion) {
+        return viajeRepository.getViajesNoRendidos(idChofer,idRendicion)
+                .stream()
+                .map(viajeMapper::toDto)
+                .toList();
     }
 
     @Override

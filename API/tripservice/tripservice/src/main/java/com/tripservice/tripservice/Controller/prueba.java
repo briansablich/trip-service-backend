@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -39,9 +40,18 @@ class prueba {
 
     @GetMapping(value = "/viajes", params = {"page", "size"})
     public List<ViajeDto> getViajes(Pageable pageable) {
-        return viajeService.findPage(pageable).getContent();
+        return viajeService.findPageOrderByFechahoraviaje(pageable).getContent();
     }
 
+    @GetMapping("/viajes/fecha/{fecha}")
+    public List<ViajeDto> findById(@PathVariable LocalDate fecha, Pageable pageable) {
+        return viajeService.findByFechahoraviaje(fecha,pageable).getContent();
+    }
+
+    @GetMapping("/viajes/rendicion/{idchofer}/{idrendicion}")
+    public List<ViajeDto> findById(@PathVariable int idchofer, @PathVariable int idrendicion) {
+        return viajeService.findViajesNoRendidos(idchofer,idrendicion);
+    }
 
     @GetMapping("/viajes/{id}")
     public ResponseEntity<ViajeDto> findById(@PathVariable int id){

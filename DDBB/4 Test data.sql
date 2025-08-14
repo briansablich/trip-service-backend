@@ -52,9 +52,22 @@ VALUES
 INSERT INTO VIAJES 
     (CHOFER, CLIENTE, TIPOVIAJE, IMPORTE, COMISION, ESTADO, FECHAHORAVIAJE, FECHAHORAPEDIDOVIAJE, FECHAULTIMAMODIFICACION, PAGADO, FACTURA, MEDIODEPAGO, IDSISTEMA)
 VALUES
-    (1, 1, 'Normal', 1500.00, 150.00, 'ASIGNADO', NOW(), NOW(), NOW(), 0, 1001, 'Efectivo', 1),
-    (2, 2, 'Premium', 3000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1002, 'Tarjeta', 1),
+    (1, 1, 'Normal', 1500.00, 150.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1001, 'Efectivo', 1),
+    (1, 2, 'Premium', 3000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1002, 'Tarjeta', 1),
     (3, 3, 'Normal', 500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1003, 'Efectivo', 1),
-    (1, 1, 'Normal', 1200.00, 150.00, 'ASIGNADO', NOW(), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
+    (1, 1, 'Normal', 1300.00, 150.00, 'FINALIZADO', NOW(), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
+    (1, 3, 'Normal', 1800.00, 150.00, 'FINALIZADO', DATE_ADD(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
     (2, 2, 'Premium', 2000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1005, 'Tarjeta', 1),
-    (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1006, 'Efectivo', 1);
+    (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1006, 'Efectivo', 1);
+    
+INSERT INTO rendicionesxchofer 
+    (CHOFER, FECHARENDICION, TOTALRENDIDO, OBSERVACIONES, IDSISTEMA)
+VALUES
+    (1, NOW(), 19900.00,'SIN OBSERVACIONES', 1);
+    
+INSERT INTO RENDICIONXVIAJES
+	(VIAJE, IDRENDICION, IDSISTEMA)
+VALUES
+	(1, 1, 1),
+    (2, 1, 1),
+    (4, 1, 1);

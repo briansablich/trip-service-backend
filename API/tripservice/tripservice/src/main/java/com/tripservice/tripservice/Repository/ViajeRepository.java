@@ -6,11 +6,28 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.query.Procedure;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import java.time.Instant;
+import java.util.List;
 
 @Repository
 public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecificationExecutor<Viaje> {
     Page<Viaje> findByChofer(Chofer chofer, Pageable pageable);
     Page<Viaje> findAllByOrderByFechahoraviajeDesc(Pageable pageable);
+
+    @Query("SELECT v FROM Viaje v WHERE v.fechahoraviaje >= :inicio AND v.fechahoraviaje < :fin")
+    Page<Viaje> findByFechahoraviajeBetween(@Param("inicio") Instant inicio, @Param("fin") Instant fin, Pageable pageable);
+
+
+    @Procedure(name = "GetViajesNoRendidos")
+    List<Viaje> getViajesNoRendidos(
+            @Param("p_idChofer") int idChofer,
+            @Param("p_idRendicion") int idRendicion
+    );
+
 
 }
