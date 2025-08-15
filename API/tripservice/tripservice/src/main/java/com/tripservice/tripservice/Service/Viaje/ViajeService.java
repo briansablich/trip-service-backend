@@ -1,10 +1,8 @@
 package com.tripservice.tripservice.Service.Viaje;
 
-import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.Chofer;
 import com.tripservice.tripservice.Entity.Viaje;
-import com.tripservice.tripservice.Mapper.ChoferMapper;
 import com.tripservice.tripservice.Mapper.ViajeMapper;
 import com.tripservice.tripservice.Repository.ChoferRepository;
 import com.tripservice.tripservice.Repository.ViajeRepository;
@@ -17,9 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 class ViajeService implements IViajeService {
@@ -27,14 +23,12 @@ class ViajeService implements IViajeService {
     private final ViajeRepository viajeRepository;
     private final ViajeMapper viajeMapper;
     private final ChoferRepository choferRepository;
-    private final ChoferMapper choferMapper;
 
     @Autowired
-    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ChoferMapper choferMapper) {
+    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository) {
         this.viajeRepository = viajeRepository;
         this.viajeMapper = viajeMapper;
         this.choferRepository = choferRepository;
-        this.choferMapper = choferMapper;
     }
 
     @Override

@@ -1,6 +1,5 @@
 package com.tripservice.tripservice.Controller;
 
-import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.UsuarioDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
@@ -9,7 +8,6 @@ import com.tripservice.tripservice.Service.IVehiculoService;
 import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
 import com.tripservice.tripservice.Service.Usuario.UsuarioService;
 import com.tripservice.tripservice.Service.Viaje.IViajeService;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -83,6 +81,7 @@ class prueba {
         return  ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    //endpoints vehiculos
     @GetMapping("/{id}")
     public ResponseEntity<VehiculoDto> getById(@PathVariable int id) {
         VehiculoDto vehiculoDto = vehiculoService.findById(id);
