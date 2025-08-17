@@ -15,7 +15,7 @@ public interface IViajeService {
     Page<ViajeDto> findByChofer(int idChofer, Pageable pageable);
     Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable);
     Page<ViajeDto> findByFechahoraviaje(LocalDate fecha, Pageable pageable);
-    List<ViajeDto> findViajesNoRendidos(int idChofer, int idRendicion);
+    List<ViajeDto> findViajesRendidos(int idChofer, boolean incluir);
 
     //manejo calculos
     List<ViajeDto> findAll();

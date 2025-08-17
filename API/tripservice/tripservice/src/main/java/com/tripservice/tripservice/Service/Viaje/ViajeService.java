@@ -62,8 +62,8 @@ class ViajeService implements IViajeService {
 
     @Override
     @Transactional
-    public List<ViajeDto> findViajesNoRendidos(int idChofer, int idRendicion) {
-        return viajeRepository.getViajesNoRendidos(idChofer,idRendicion)
+    public List<ViajeDto> findViajesRendidos(int idChofer, boolean incluir) {
+        return viajeRepository.getViajesRendidos(idChofer,incluir)
                 .stream()
                 .map(viajeMapper::toDto)
                 .toList();

@@ -1,32 +1,25 @@
--- corregir el tema de idrendicion, es inutil así como está. Viajes rendidos por idrendicion puede servir, el otro no.
--- OBTIENE LOS VIAJES X CHOFER AUN NO RENDIDOS
+-- OBTIENE LOS VIAJES X CHOFER AUN RENDIDOS O NO RENDIDOS SEGUN P_INCLUIR (BOOLEAN)
 DELIMITER $$
-CREATE PROCEDURE GetViajesNoRendidos ( IN p_idChofer INT, IN p_idRendicion BIGINT)
+CREATE PROCEDURE GetViajesRendidos ( IN p_idChofer INT, IN p_incluir BOOLEAN)
 	BEGIN
-		SELECT V.*
-        FROM VIAJES AS V
-        WHERE V.CHOFER = p_idChofer
-        AND NOT EXISTS (
-			SELECT *
-            FROM RENDICIONXVIAJES AS RV
-            WHERE RV.VIAJE = V.IDVIAJE
-				AND RV.IDRENDICION = p_idRendicion
-                );
-    END$$
-DELIMITER ;
-
--- OBTIENE LOS VIAJES X CHOFER YA RENDIDOS
-DELIMITER $$
-CREATE PROCEDURE GetViajesRendidos ( IN p_idChofer INT, IN p_idRendicion BIGINT)
-	BEGIN
-		SELECT V.*
-        FROM VIAJES AS V
-        WHERE V.CHOFER = p_idChofer
-        AND EXISTS (
-			SELECT *
-            FROM RENDICIONXVIAJES AS RV
-            WHERE RV.VIAJE = V.IDVIAJE
-				AND RV.IDRENDICION = p_idRendicion
-                );
+		IF p_incluir THEN
+			SELECT V.*
+			FROM VIAJES AS V
+			WHERE V.CHOFER = p_idChofer
+			AND EXISTS (
+				SELECT *
+				FROM RENDICIONXVIAJES AS RV
+				WHERE RV.VIAJE = V.IDVIAJE
+					);
+		ELSE
+			SELECT V.*
+			FROM VIAJES AS V
+			WHERE V.CHOFER = p_idChofer
+			AND NOT EXISTS (
+				SELECT *
+				FROM RENDICIONXVIAJES AS RV
+				WHERE RV.VIAJE = V.IDVIAJE
+					); 
+		END IF;
     END$$
 DELIMITER ;

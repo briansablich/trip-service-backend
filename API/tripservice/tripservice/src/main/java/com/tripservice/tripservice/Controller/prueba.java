@@ -46,9 +46,9 @@ class prueba {
         return viajeService.findByFechahoraviaje(fecha,pageable).getContent();
     }
 
-    @GetMapping("/viajes/rendicion/{idchofer}/{idrendicion}")
-    public List<ViajeDto> findById(@PathVariable int idchofer, @PathVariable int idrendicion) {
-        return viajeService.findViajesNoRendidos(idchofer,idrendicion);
+    @GetMapping("/viajes/rendicion/{idchofer}/{incluir}")
+    public List<ViajeDto> findById(@PathVariable int idchofer, @PathVariable boolean incluir) {
+        return viajeService.findViajesRendidos(idchofer,incluir);
     }
 
     @GetMapping("/viajes/{id}")
