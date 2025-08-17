@@ -1,6 +1,8 @@
 package com.tripservice.tripservice.Repository;
 
 import com.tripservice.tripservice.Entity.Chofer;
+import com.tripservice.tripservice.Entity.Cliente;
+import com.tripservice.tripservice.Entity.Empresa;
 import com.tripservice.tripservice.Entity.Viaje;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,12 +14,17 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
 public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecificationExecutor<Viaje> {
     Page<Viaje> findByChofer(Chofer chofer, Pageable pageable);
     Page<Viaje> findAllByOrderByFechahoraviajeDesc(Pageable pageable);
+    Page<Viaje> findAllByCliente(Cliente cliente, Pageable pageable);
+
+    @Query("SELECT v FROM Viaje v INNER JOIN Cliente c ON c.id = v.cliente.id WHERE c.empresa.id = :idempresa")
+    Page<Viaje> findByEmpresa(int idempresa, Pageable pageable);
 
     @Query("SELECT v FROM Viaje v WHERE v.fechahoraviaje >= :inicio AND v.fechahoraviaje < :fin")
     Page<Viaje> findByFechahoraviajeBetween(@Param("inicio") Instant inicio, @Param("fin") Instant fin, Pageable pageable);

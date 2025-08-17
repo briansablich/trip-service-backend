@@ -51,6 +51,16 @@ class prueba {
         return viajeService.findViajesRendidos(idchofer,incluir);
     }
 
+    @GetMapping("/viajes/empresa/{id}")
+    public List<ViajeDto> findByEmpresa(@PathVariable int id, Pageable pageable) {
+        return viajeService.findByEmpresa(id, pageable).getContent();
+    }
+
+    @GetMapping("/viajes/cliente/{id}")
+    public List<ViajeDto> findById(@PathVariable int id, Pageable pageable) {
+        return viajeService.findAllByCliente(id, pageable).getContent();
+    }
+
     @GetMapping("/viajes/{id}")
     public ResponseEntity<ViajeDto> findById(@PathVariable int id){
         return ResponseEntity.ok(viajeService.findById(id));

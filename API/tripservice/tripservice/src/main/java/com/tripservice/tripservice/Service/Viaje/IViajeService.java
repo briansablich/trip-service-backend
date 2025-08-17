@@ -15,10 +15,12 @@ public interface IViajeService {
     Page<ViajeDto> findByChofer(int idChofer, Pageable pageable);
     Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable);
     Page<ViajeDto> findByFechahoraviaje(LocalDate fecha, Pageable pageable);
-    List<ViajeDto> findViajesRendidos(int idChofer, boolean incluir);
+    Page<ViajeDto> findByEmpresa(int idEmpresa, Pageable pageable);
+    Page<ViajeDto> findAllByCliente(int idCliente, Pageable pageable);
 
     //manejo calculos
     List<ViajeDto> findAll();
+    List<ViajeDto> findViajesRendidos(int idChofer, boolean incluir); //en false trae los viajes que faltan rendir
 
     //editar y grabar
     boolean save(ViajeDto viajeDto);
