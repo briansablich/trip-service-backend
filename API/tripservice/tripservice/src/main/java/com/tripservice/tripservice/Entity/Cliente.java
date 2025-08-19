@@ -20,7 +20,7 @@ public class Cliente {
     @Column(name = "IDCLIENTE", nullable = false)
     private Integer id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.ALL)
     @JoinColumn(name = "PERSONA", nullable = false)
     private Persona persona;
 

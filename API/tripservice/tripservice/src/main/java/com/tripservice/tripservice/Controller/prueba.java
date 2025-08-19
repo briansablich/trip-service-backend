@@ -1,9 +1,11 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Dto.ClienteDto;
 import com.tripservice.tripservice.Dto.UsuarioDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
+import com.tripservice.tripservice.Service.Cliente.IClienteService;
 import com.tripservice.tripservice.Service.IVehiculoService;
 import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
 import com.tripservice.tripservice.Service.Usuario.UsuarioService;
@@ -23,11 +25,13 @@ class prueba {
     private final IVehiculoService vehiculoService;
     private final IUsuarioService usuarioService;
     private final IViajeService viajeService;
+    private final IClienteService clienteService;
 
-    prueba(IVehiculoService vehiculoService, UsuarioService usuarioService, IViajeService viajeService) {
+    prueba(IVehiculoService vehiculoService, UsuarioService usuarioService, IViajeService viajeService, IClienteService clienteService) {
         this.vehiculoService = vehiculoService;
         this.usuarioService = usuarioService;
         this.viajeService = viajeService;
+        this.clienteService = clienteService;
     }
 
     //endpoints viajes
@@ -128,6 +132,29 @@ class prueba {
     public ResponseEntity<List<VehiculoDto>> getByTipo(@RequestParam TiposVehiculo tipo) {
         List<VehiculoDto> vehiculoDto = vehiculoService.findByTipoVehiculo(tipo);
         return ResponseEntity.ok(vehiculoDto);
+    }
+    
+    //endpoints de cliente
+
+    @PostMapping("/cliente")
+    public ResponseEntity<Boolean> saveCliente(@RequestBody ClienteDto clienteDto) {
+        Boolean result = clienteService.save(clienteDto);
+        if (result) {
+            return ResponseEntity.ok(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(false);
+        }
+    }
+
+    // DELETE para borrar un cliente por ID
+    @DeleteMapping("/cliente/{id}")
+    public ResponseEntity<Boolean> cambiarEstado(@PathVariable int id) {
+        Boolean result = clienteService.cambiarEstado(id);
+        if (result) {
+            return ResponseEntity.ok(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(false);
+        }
     }
 
 }
