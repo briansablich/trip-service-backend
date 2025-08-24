@@ -44,7 +44,7 @@ class ChoferService implements IChoferService {
     }
 
     @Override
-    public ChoferDto getChoferById(int id) {
+    public ChoferDto findChoferById(int id) {
         Chofer chofer = choferRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el chofer con el id: " + id));
         return choferMapper.toDto(chofer);

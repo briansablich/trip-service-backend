@@ -136,6 +136,11 @@ class prueba {
     
     //endpoints de cliente
 
+    @GetMapping("/cliente/{id}")
+    public ResponseEntity<ClienteDto> clienteById(@PathVariable int id){
+        return ResponseEntity.ok(clienteService.findById(id));
+    }
+
     //SAVE cliente (falta ver relaciones complejas entre clases para guardar)
     @PostMapping("/cliente")
     public ResponseEntity<Boolean> saveCliente(@RequestBody ClienteDto clienteDto) {
@@ -161,8 +166,8 @@ class prueba {
     //endpoints chofer
 
     @GetMapping("/chofer/{id}")
-    public ResponseEntity<ChoferDto> getChoferById(@PathVariable int id){
-        return ResponseEntity.ok(choferService.getChoferById(id));
+    public ResponseEntity<ChoferDto> findChoferById(@PathVariable int id){
+        return ResponseEntity.ok(choferService.findChoferById(id));
     }
 
     @PostMapping("/chofer")
