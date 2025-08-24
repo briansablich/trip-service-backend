@@ -1,12 +1,10 @@
 package com.tripservice.tripservice.Controller;
 
-import com.tripservice.tripservice.Dto.ClienteDto;
-import com.tripservice.tripservice.Dto.UsuarioDto;
-import com.tripservice.tripservice.Dto.VehiculoDto;
-import com.tripservice.tripservice.Dto.ViajeDto;
+import com.tripservice.tripservice.Dto.*;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
+import com.tripservice.tripservice.Service.Chofer.IChoferService;
 import com.tripservice.tripservice.Service.Cliente.IClienteService;
-import com.tripservice.tripservice.Service.IVehiculoService;
+import com.tripservice.tripservice.Service.Vehiculo.IVehiculoService;
 import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
 import com.tripservice.tripservice.Service.Usuario.UsuarioService;
 import com.tripservice.tripservice.Service.Viaje.IViajeService;
@@ -26,12 +24,14 @@ class prueba {
     private final IUsuarioService usuarioService;
     private final IViajeService viajeService;
     private final IClienteService clienteService;
+    private final IChoferService choferService;
 
-    prueba(IVehiculoService vehiculoService, UsuarioService usuarioService, IViajeService viajeService, IClienteService clienteService) {
+    prueba(IVehiculoService vehiculoService, UsuarioService usuarioService, IViajeService viajeService, IClienteService clienteService, IChoferService choferService) {
         this.vehiculoService = vehiculoService;
         this.usuarioService = usuarioService;
         this.viajeService = viajeService;
         this.clienteService = clienteService;
+        this.choferService = choferService;
     }
 
     //endpoints viajes
@@ -136,6 +136,7 @@ class prueba {
     
     //endpoints de cliente
 
+    //SAVE cliente (falta ver relaciones complejas entre clases para guardar)
     @PostMapping("/cliente")
     public ResponseEntity<Boolean> saveCliente(@RequestBody ClienteDto clienteDto) {
         Boolean result = clienteService.save(clienteDto);
@@ -146,10 +147,38 @@ class prueba {
         }
     }
 
-    // DELETE para borrar un cliente por ID
+    // DELETE para borrar logicamente un cliente por ID
     @DeleteMapping("/cliente/{id}")
     public ResponseEntity<Boolean> cambiarEstado(@PathVariable int id) {
         Boolean result = clienteService.cambiarEstado(id);
+        if (result) {
+            return ResponseEntity.ok(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(false);
+        }
+    }
+
+    //endpoints chofer
+
+    @GetMapping("/chofer/{id}")
+    public ResponseEntity<ChoferDto> getChoferById(@PathVariable int id){
+        return ResponseEntity.ok(choferService.getChoferById(id));
+    }
+
+    @PostMapping("/chofer")
+    public ResponseEntity<Boolean> saveCliente(@RequestBody ChoferDto choferDto) {
+        Boolean result = choferService.save(choferDto);
+        if (result) {
+            return ResponseEntity.ok(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(false);
+        }
+    }
+
+    //DELETE para borrar logicamente por ID un chofer
+    @DeleteMapping("/chofer/{id}")
+    public ResponseEntity<Boolean> cambiarEstadoChofer(@PathVariable int id) {
+        Boolean result = choferService.cambiarEstado(id);
         if (result) {
             return ResponseEntity.ok(true);
         } else {

@@ -1,23 +1,11 @@
--Seguir armando la BBDD:
-	*Ver cosas a corregir y chequeo general
 -En imagen vehiculo chequear el numero de orden antes de agregar, si ya hay imagen hay que asignar el siguiente numero
 
 ----------------API-----------------------------
-Luego configurar variables de entorno DB_USER, DB_PASSWORD
+-Luego configurar variables de entorno DB_USER, DB_PASSWORD
 
 
 -----------QUE SE PUEDE HACER Y NO HACER------------------
 -Se tiene que poder hacer una rendición eligiendo por viaje
 
-agregados
-Vehiculos: marca, nombremodelo, idsistema. Unique cambia: antes era en patente, ahora es en idsistema + patente
-DOMICILIOS: IDSISTEMA
-CHOFERES: IDSISTEMA
-EMPRESAS: IDSISTEMA
-CLIENTES: IDSISTEMA
-viajes: idsistema
-RENDICIONXCHOFER: IDSISTEMA
-RENDICIONXVIAJES: IDSISTEMA
-USUARIOS: IDSISTEMA, ELIMINADO 'ESADMIN', AGREGADO ROL, CAMBIO DE UNIQUE A IDSISTEMA + EMAIL
-TABLA 'ROL' AGREGADA
-TABLA 'SISTEMA' AGREGADA
+----------------
+ChoferService, ClienteService faltan probar los Saves. Faltan ver relaciones entre clases y clases de composición. ¿Debo rellenar cada clase con cada clase de composición?

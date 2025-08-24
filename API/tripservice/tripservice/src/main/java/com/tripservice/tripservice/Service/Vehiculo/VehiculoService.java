@@ -1,4 +1,4 @@
-package com.tripservice.tripservice.Service;
+package com.tripservice.tripservice.Service.Vehiculo;
 
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
