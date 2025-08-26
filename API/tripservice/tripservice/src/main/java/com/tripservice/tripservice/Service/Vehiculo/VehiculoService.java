@@ -24,7 +24,7 @@ class VehiculoService implements IVehiculoService{
     }
 
     @Override
-    public VehiculoDto findById(int id) {
+    public VehiculoDto findById(Integer id) {
         Vehiculo v = vehiculoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Vehiculo no encontrado"));
         return vehiculoMapper.toDto(v);
@@ -37,7 +37,7 @@ class VehiculoService implements IVehiculoService{
     }
 
     @Override
-    public boolean deleteById(int id) {
+    public boolean deleteById(Integer id) {
         if (this.vehiculoRepository.existsById(id)) {
             this.vehiculoRepository.deleteById(id);
             return true;

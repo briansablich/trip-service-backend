@@ -5,6 +5,6 @@ import com.tripservice.tripservice.Entity.Chofer;
 
 public interface IChoferService {
     Boolean save (ChoferDto choferDto);
-    Boolean cambiarEstado (int id);
-    ChoferDto findChoferById(int id);
+    Boolean cambiarEstado (Integer id);
+    ChoferDto findChoferById(Integer id);
 }

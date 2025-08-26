@@ -6,9 +6,9 @@ import com.tripservice.tripservice.Entity.TiposVehiculo;
 import java.util.List;
 
 public interface IVehiculoService {
-     VehiculoDto findById(int id);
+     VehiculoDto findById(Integer id);
      VehiculoDto findByPatente(String patente);
-     boolean deleteById(int id);
+     boolean deleteById(Integer id);
      boolean deleteByPatente(String patente);
      List<VehiculoDto> findAll();
      List<VehiculoDto> findByTipoVehiculo(TiposVehiculo tiposVehiculo);

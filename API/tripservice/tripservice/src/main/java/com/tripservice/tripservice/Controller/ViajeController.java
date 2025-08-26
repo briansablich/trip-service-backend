@@ -36,33 +36,33 @@ class ViajeController {
     }
 
     @GetMapping("/getallrendicionporchofer/{idchofer}/{incluir}")
-    public List<ViajeDto> findById(@PathVariable int idchofer, @PathVariable boolean incluir) {
+    public List<ViajeDto> findById(@PathVariable Integer idchofer, @PathVariable boolean incluir) {
         return viajeService.findViajesRendidos(idchofer,incluir);
     }
 
     @GetMapping("/getpageporidempresa/{id}")
-    public List<ViajeDto> findByEmpresa(@PathVariable int id, Pageable pageable) {
+    public List<ViajeDto> findByEmpresa(@PathVariable Integer id, Pageable pageable) {
         return viajeService.findByEmpresa(id, pageable).getContent();
     }
 
     @GetMapping("/getpageporidcliente/{id}")
-    public List<ViajeDto> findById(@PathVariable int id, Pageable pageable) {
+    public List<ViajeDto> findById(@PathVariable Integer id, Pageable pageable) {
         return viajeService.findAllByCliente(id, pageable).getContent();
     }
 
     @GetMapping("/getporid/{id}")
-    public ResponseEntity<ViajeDto> findById(@PathVariable int id){
+    public ResponseEntity<ViajeDto> findById(@PathVariable Long id){
         return ResponseEntity.ok(viajeService.findById(id));
     }
 
     @DeleteMapping("/deleteporid/{id}")
-    public ResponseEntity<Void> deleteViajeById(@PathVariable int id){
+    public ResponseEntity<Void> deleteViajeById(@PathVariable Long id){
         viajeService.deleteById(id);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @GetMapping("/getpageporchofer/{idchofer}")
-    public List<ViajeDto> getViajesByChofer(@PathVariable int idchofer, Pageable pageable) {
+    public List<ViajeDto> getViajesByChofer(@PathVariable Integer idchofer, Pageable pageable) {
         return viajeService.findByChofer(idchofer, pageable).getContent();
     }
 }

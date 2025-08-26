@@ -1,9 +1,7 @@
 package com.tripservice.tripservice.Service.Chofer;
 
 import com.tripservice.tripservice.Dto.ChoferDto;
-import com.tripservice.tripservice.Dto.ClienteDto;
 import com.tripservice.tripservice.Entity.Chofer;
-import com.tripservice.tripservice.Entity.Viaje;
 import com.tripservice.tripservice.Mapper.ChoferMapper;
 import com.tripservice.tripservice.Repository.ChoferRepository;
 import org.springframework.http.HttpStatus;
@@ -34,7 +32,7 @@ class ChoferService implements IChoferService {
     }
 
     @Override
-    public Boolean cambiarEstado(int id) {
+    public Boolean cambiarEstado(Integer id) {
         if(choferRepository.existsById(id)){
             ChoferDto choferDto = choferMapper.toDto(choferRepository.findById(id).get());
             choferDto.setEstado(!choferDto.getEstado());
@@ -44,7 +42,7 @@ class ChoferService implements IChoferService {
     }
 
     @Override
-    public ChoferDto findChoferById(int id) {
+    public ChoferDto findChoferById(Integer id) {
         Chofer chofer = choferRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el chofer con el id: " + id));
         return choferMapper.toDto(chofer);

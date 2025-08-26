@@ -11,22 +11,22 @@ public interface IViajeService {
 
     //----------------------ADMIN--------------------
     //visualizacion
-    ViajeDto findById(long id);
-    Page<ViajeDto> findByChofer(int idChofer, Pageable pageable);
+    ViajeDto findById(Long id);
+    Page<ViajeDto> findByChofer(Integer idChofer, Pageable pageable);
     Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable);
     Page<ViajeDto> findByFechahoraviaje(LocalDate fecha, Pageable pageable);
-    Page<ViajeDto> findByEmpresa(int idEmpresa, Pageable pageable);
-    Page<ViajeDto> findAllByCliente(int idCliente, Pageable pageable);
+    Page<ViajeDto> findByEmpresa(Integer idEmpresa, Pageable pageable);
+    Page<ViajeDto> findAllByCliente(Integer idCliente, Pageable pageable);
 
     //manejo calculos
     List<ViajeDto> findAll();
-    List<ViajeDto> findViajesRendidos(int idChofer, boolean incluir); //en false trae los viajes que faltan rendir
+    List<ViajeDto> findViajesRendidos(Integer idChofer, boolean incluir); //en false trae los viajes que faltan rendir
 
     //editar y grabar
     boolean save(ViajeDto viajeDto);
 
     //deletear
-    boolean deleteById(long id);
+    boolean deleteById(Long id);
 
     //---------------------HASTA ACA ADMIN--------------------
 

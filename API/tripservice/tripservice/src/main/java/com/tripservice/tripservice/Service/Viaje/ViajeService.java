@@ -38,14 +38,14 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public ViajeDto findById(long id) {
+    public ViajeDto findById(Long id) {
         Viaje viaje = viajeRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el viaje con el id: " + id));
         return viajeMapper.toDto(viaje);
     }
 
     @Override
-    public Page<ViajeDto> findByChofer(int idChofer, Pageable pageable) {
+    public Page<ViajeDto> findByChofer(Integer idChofer, Pageable pageable) {
         Chofer chofer = choferRepository.findById(idChofer)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el chofer"));
         Page<Viaje> viajesPage = viajeRepository.findByChofer(chofer, pageable);
@@ -67,13 +67,13 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public Page<ViajeDto> findByEmpresa(int idEmpresa, Pageable pageable) {
+    public Page<ViajeDto> findByEmpresa(Integer idEmpresa, Pageable pageable) {
         Page<Viaje> viajesPage = viajeRepository.findByEmpresa(idEmpresa, pageable);
         return viajesPage.map(viajeMapper::toDto);
     }
 
     @Override
-    public Page<ViajeDto> findAllByCliente(int idCliente, Pageable pageable) {
+    public Page<ViajeDto> findAllByCliente(Integer idCliente, Pageable pageable) {
         Cliente cliente = clienteRepository.findById(idCliente)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el cliente"));
         Page<Viaje> viajesPage = viajeRepository.findAllByCliente(cliente, pageable);
@@ -82,7 +82,7 @@ class ViajeService implements IViajeService {
 
     @Override
     @Transactional
-    public List<ViajeDto> findViajesRendidos(int idChofer, boolean incluir) {
+    public List<ViajeDto> findViajesRendidos(Integer idChofer, boolean incluir) {
         return viajeRepository.getViajesRendidos(idChofer,incluir)
                 .stream()
                 .map(viajeMapper::toDto)
@@ -109,7 +109,7 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public boolean deleteById(long id) {
+    public boolean deleteById(Long id) {
         if(viajeRepository.existsById(id)){
             viajeRepository.deleteById(id);
             return true;

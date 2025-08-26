@@ -1,14 +1,9 @@
 package com.tripservice.tripservice.Service.Cliente;
 
 import com.tripservice.tripservice.Dto.ClienteDto;
-import com.tripservice.tripservice.Dto.DomicilioDto;
-import com.tripservice.tripservice.Entity.Chofer;
 import com.tripservice.tripservice.Entity.Cliente;
 import com.tripservice.tripservice.Mapper.ClienteMapper;
-import com.tripservice.tripservice.Mapper.DomicilioMapper;
 import com.tripservice.tripservice.Repository.ClienteRepository;
-import com.tripservice.tripservice.Repository.DomicilioRepository;
-import com.tripservice.tripservice.Repository.ViajeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -19,16 +14,13 @@ class ClienteService implements IClienteService {
 
     private final ClienteRepository clienteRepository;
     private final ClienteMapper clienteMapper;
-    private final DomicilioRepository domicilioRepository;
-    private final DomicilioMapper domicilioMapper;
+
 
     @Autowired
-    public ClienteService(ClienteRepository clienteRepository, ClienteMapper clienteMapper, DomicilioRepository domicilioRepository,
-                          DomicilioMapper domicilioMapper) {
+    public ClienteService(ClienteRepository clienteRepository, ClienteMapper clienteMapper) {
         this.clienteRepository = clienteRepository;
         this.clienteMapper = clienteMapper;
-        this.domicilioRepository = domicilioRepository;
-        this.domicilioMapper = domicilioMapper;
+
     }
 
     //repensar toda esta lógica, debe complejizarse mas
