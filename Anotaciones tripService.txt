@@ -9,3 +9,24 @@
 
 ----------------
 ChoferService, ClienteService faltan probar los Saves. Faltan ver relaciones entre clases y clases de composición. ¿Debo rellenar cada clase con cada clase de composición?
+
+
+--------COSAS A MEJORAR ANTES DE SEGUIR----------------------
+de mas importante a menos
+
+-Pensar mejor la conexión id sistema (sobretodo con los choferes) // no es problema, fijarse bien como manejarlo
+
+-Relación entre persona-cliente-empresa: unique (idpersona, idsistema) EN LAS DOS
+
+-Redundancia entre rendicionxchoferes y rendicionxviajes. Estaba okey
+
+-Longitud de contraseña en usuario (ponerle 255) // ok
+
+-Agregar latitud y longitud en domicilio // OK
+
+-Agregado enum en estado de viaje: 'CANCELADO_CON_COSTO'
+
+
+
+----------cosas a probar-------------------
+CHOFER: guardar
