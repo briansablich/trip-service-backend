@@ -35,6 +35,7 @@ class ViajeController {
         return viajeService.findByFechahoraviaje(fecha,pageable).getContent();
     }
 
+    //llama a la funcion 'GetViajesRendidos': el boolean es para incluir o no los vaijes ya rendidos
     @GetMapping("/getallrendicionporchofer/{idchofer}/{incluir}")
     public List<ViajeDto> findById(@PathVariable Integer idchofer, @PathVariable boolean incluir) {
         return viajeService.findViajesRendidos(idchofer,incluir);

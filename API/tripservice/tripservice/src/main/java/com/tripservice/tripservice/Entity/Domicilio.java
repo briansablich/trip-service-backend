@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -31,6 +32,12 @@ public class Domicilio {
 
     @Column(name = "UBICACION")
     private String ubicacion;
+
+    @Column(name="LATITUD", precision = 10, scale = 8)
+    private BigDecimal latitud;
+
+    @Column(name="LONGITUD", precision = 11, scale = 8)
+    private BigDecimal longitud;
 
     @Column(name = "OBSERVACIONES", length = 100)
     private String observaciones;

@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
+import org.springframework.data.annotation.CreatedDate;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -17,7 +18,7 @@ import java.util.Set;
 @Table(name = "rendicionesxchofer", schema = "tripservicedb", indexes = {
         @Index(name = "CHOFER", columnList = "CHOFER")
 })
-public class Rendicionesxchofer {
+public class Rendicionesxchofer extends EntidadBase {
     @Id
     @Column(name = "IDRENDICION", nullable = false)
     private Long id;
@@ -26,9 +27,9 @@ public class Rendicionesxchofer {
     @JoinColumn(name = "CHOFER", nullable = false)
     private Chofer chofer;
 
-    @ColumnDefault("CURRENT_TIMESTAMP")
-    @Column(name = "FECHARENDICION", nullable = false)
-    private Instant fecharendicion;
+//    @CreatedDate
+//    @Column(name = "FECHARENDICION", nullable = false)
+//    private Instant fecharendicion;
 
     @Column(name = "TOTALRENDIDO", nullable = false, precision = 10, scale = 2)
     private BigDecimal totalrendido;

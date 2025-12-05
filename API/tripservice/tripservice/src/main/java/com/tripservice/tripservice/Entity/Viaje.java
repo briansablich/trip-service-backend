@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -17,7 +19,7 @@ import java.util.Set;
         @Index(name = "CHOFER", columnList = "CHOFER"),
         @Index(name = "CLIENTE", columnList = "CLIENTE")
 })
-public class Viaje {
+public class Viaje extends EntidadBase {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "IDSISTEMA", nullable = false)
@@ -33,6 +35,7 @@ public class Viaje {
         ASIGNADO,
         FINALIZADO,
         CANCELADO,
+        CANCECLADO_CON_COSTO,
         SIN_ASIGNAR
     }
 
@@ -66,13 +69,13 @@ public class Viaje {
     @Column(name = "FECHAHORAVIAJE", nullable = false)
     private Instant fechahoraviaje;
 
-    @ColumnDefault("CURRENT_TIMESTAMP")
-    @Column(name = "FECHAHORAPEDIDOVIAJE", nullable = false)
-    private Instant fechahorapedidoviaje;
-
-    @ColumnDefault("CURRENT_TIMESTAMP")
-    @Column(name = "FECHAULTIMAMODIFICACION", nullable = false)
-    private Instant fechaultimamodificacion;
+//    @CreatedDate
+//    @Column(name = "FECHAHORACREACION", nullable = false)
+//    private Instant fechahoracreacion;
+//
+//    @LastModifiedDate
+//    @Column(name = "FECHAULTIMAMODIFICACION", nullable = false)
+//    private Instant fechaultimamodificacion;
 
     @ColumnDefault("0")
     @Column(name = "PAGADO", nullable = false)

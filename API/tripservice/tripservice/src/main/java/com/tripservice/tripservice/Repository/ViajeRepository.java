@@ -28,7 +28,7 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecific
     Page<Viaje> findByFechahoraviajeBetween(@Param("inicio") Instant inicio, @Param("fin") Instant fin, Pageable pageable);
 
 
-    @Procedure(name = "GetViajesRendidos")
+    @Procedure(name = "GetViajesRendidos") //funcion: el boolean es para incluir o no los vaijes ya rendidos
     List<Viaje> getViajesRendidos(
             @Param("p_idChofer") int idChofer,
             @Param("p_incluir") boolean incluir
