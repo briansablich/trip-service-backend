@@ -30,9 +30,9 @@ class ViajeController {
         return viajeService.findPageOrderByFechahoraviaje(pageable).getContent();
     }
 
-    @GetMapping("/getentrefecha/{fecha}")
-    public List<ViajeDto> findById(@PathVariable LocalDate fecha, Pageable pageable) {
-        return viajeService.findByFechahoraviaje(fecha,pageable).getContent();
+    @GetMapping("/getentrefecha/{fecha1}/{fecha2}")
+    public List<ViajeDto> findById(@PathVariable LocalDate fecha1, @PathVariable LocalDate fecha2, Pageable pageable) {
+        return viajeService.findByFechahoraviaje(fecha1, fecha2, pageable).getContent();
     }
 
     //llama a la funcion 'GetViajesRendidos': el boolean es para incluir o no los vaijes ya rendidos

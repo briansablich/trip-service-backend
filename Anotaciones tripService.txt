@@ -27,6 +27,10 @@ de mas importante a menos
 -Agregado enum en estado de viaje: 'CANCELADO_CON_COSTO'
 
 
+5/12
+Falta terminar controller de viajes: ¿get Entre Fechas? ¿find page?
+					no funciona el delete por id
+Mirar que onda los domicilios, como los trae. Hay error.
 
 ----------cosas a probar-------------------
 CHOFER: guardar
