@@ -24,10 +24,10 @@ public interface IViajeService {
     List<ViajeDto> findViajesRendidos(Integer idChofer, boolean incluir); //en false trae los viajes que faltan rendir
 
     //editar y grabar
-    boolean save(ViajeDto viajeDto);
+    Boolean save(ViajeDto viajeDto);
 
     //deletear
-    boolean deleteById(Long id);
+    Boolean deleteById(Long id);
 
     //---------------------HASTA ACA ADMIN--------------------
 

@@ -22,7 +22,7 @@ class ChoferController {
     }
 
     @PostMapping("/guardar")
-    public ResponseEntity<Boolean> saveCliente(@RequestBody ChoferDto choferDto) {
+    public ResponseEntity<Boolean> saveChofer(@RequestBody ChoferDto choferDto) {
         Boolean result = choferService.save(choferDto);
         if (result) {
             return ResponseEntity.ok(true);

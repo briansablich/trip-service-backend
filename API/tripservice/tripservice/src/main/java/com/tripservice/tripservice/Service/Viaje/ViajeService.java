@@ -106,7 +106,7 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public boolean save(ViajeDto viajeDto) {
+    public Boolean save(ViajeDto viajeDto) {
         try {
             viajeRepository.save(viajeMapper.toEntity(viajeDto));
             return true;
@@ -117,7 +117,7 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public boolean deleteById(Long id) {
+    public Boolean deleteById(Long id) {
         if(viajeRepository.existsById(id)){
             viajeRepository.deleteById(id);
             return true;

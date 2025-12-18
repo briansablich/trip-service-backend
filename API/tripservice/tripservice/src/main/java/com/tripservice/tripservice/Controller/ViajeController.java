@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Service.Viaje.IViajeService;
 import org.springframework.data.domain.Pageable;
@@ -70,5 +71,17 @@ class ViajeController {
     @GetMapping("/getpageporchofer/{idchofer}")
     public List<ViajeDto> getViajesByChofer(@PathVariable Integer idchofer, Pageable pageable) {
         return viajeService.findByChofer(idchofer, pageable).getContent();
+    }
+
+    //guardar viaje
+    @PostMapping("/guardar")
+    public ResponseEntity<Boolean> saveViaje(@RequestBody ViajeDto viajeDto){
+        Boolean result = viajeService.save(viajeDto);
+            if (result) {
+            return ResponseEntity.ok(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(false);
+        }
+
     }
 }
