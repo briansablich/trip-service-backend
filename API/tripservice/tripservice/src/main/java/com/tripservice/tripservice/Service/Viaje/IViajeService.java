@@ -14,7 +14,8 @@ public interface IViajeService {
     ViajeDto findById(Long id);
     Page<ViajeDto> findByChofer(Integer idChofer, Pageable pageable);
     Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable);
-    Page<ViajeDto> findByFechahoraviaje(LocalDate fecha1, LocalDate fecha2, Pageable pageable);
+    Page<ViajeDto> findByEntreFechahoraviaje(LocalDate fecha1, LocalDate fecha2, Pageable pageable);
+    Page<ViajeDto> findByFechahoraviajeEspecifica(LocalDate fecha1, Pageable pageable);
     Page<ViajeDto> findByEmpresa(Integer idEmpresa, Pageable pageable);
     Page<ViajeDto> findAllByCliente(Integer idCliente, Pageable pageable);
 

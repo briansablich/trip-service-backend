@@ -59,20 +59,20 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public Page<ViajeDto> findByFechahoraviaje(LocalDate fecha1, LocalDate fecha2, Pageable pageable) {
+    public Page<ViajeDto> findByEntreFechahoraviaje(LocalDate fecha1, LocalDate fecha2, Pageable pageable) {
         Instant inicio = fecha1.atStartOfDay(ZoneOffset.UTC).toInstant();
         Instant fin = fecha2.atStartOfDay(ZoneOffset.UTC).toInstant();
         Page<Viaje> viajesPage = viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable);
         return viajesPage.map(viajeMapper::toDto);
     }
 
-//    @Override
-//    public Page<ViajeDto> findByFechahoraviaje(LocalDate fecha1, LocalDate fecha2, Pageable pageable) {
-//        Instant inicio = fecha.atStartOfDay(ZoneOffset.UTC).toInstant();
-//        Instant fin = fecha.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-//        Page<Viaje> viajesPage = viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable);
-//        return viajesPage.map(viajeMapper::toDto);
-//    }
+    @Override
+    public Page<ViajeDto> findByFechahoraviajeEspecifica(LocalDate fecha1, Pageable pageable) {
+        Instant inicio = fecha1.atStartOfDay(ZoneOffset.UTC).toInstant();
+        Instant fin = fecha1.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
+        Page<Viaje> viajesPage = viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable);
+        return viajesPage.map(viajeMapper::toDto);
+    }
 
     @Override
     public Page<ViajeDto> findByEmpresa(Integer idEmpresa, Pageable pageable) {
