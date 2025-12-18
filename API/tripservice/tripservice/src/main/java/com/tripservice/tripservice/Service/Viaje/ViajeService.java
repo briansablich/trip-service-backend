@@ -8,19 +8,22 @@ import com.tripservice.tripservice.Mapper.ViajeMapper;
 import com.tripservice.tripservice.Repository.ChoferRepository;
 import com.tripservice.tripservice.Repository.ClienteRepository;
 import com.tripservice.tripservice.Repository.ViajeRepository;
+import com.tripservice.tripservice.Exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
+import lombok.extern.slf4j.Slf4j;
+
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.ZoneOffset;
 import java.util.List;
 
+@Slf4j
 @Service
 class ViajeService implements IViajeService {
 
@@ -39,59 +42,72 @@ class ViajeService implements IViajeService {
 
     @Override
     public ViajeDto findById(Long id) {
-        Viaje viaje = viajeRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el viaje con el id: " + id));
-        return viajeMapper.toDto(viaje);
+        return viajeRepository.findById(id)
+                .map(viajeMapper::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el viaje con el id: " + id));
     }
 
     @Override
     public Page<ViajeDto> findByChofer(Integer idChofer, Pageable pageable) {
-        Chofer chofer = choferRepository.findById(idChofer)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el chofer"));
-        Page<Viaje> viajesPage = viajeRepository.findByChofer(chofer, pageable);
-        return viajesPage.map(viajeMapper::toDto);
+        // Validamos que el chofer exista antes de buscar sus viajes
+        if (!choferRepository.existsById(idChofer)) {
+            throw new ResourceNotFoundException("No existe el chofer con id: " + idChofer);
+        }
+
+        // Aquí podrías usar el id directamente si tu repo lo permite,
+        // o buscar la entidad si el repo pide el objeto Chofer.
+        Chofer chofer = choferRepository.getReferenceById(idChofer);
+        return viajeRepository.findByChofer(chofer, pageable).map(viajeMapper::toDto);
     }
 
     @Override
     public Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable) {
         Page<Viaje> viajesPage = viajeRepository.findAllByOrderByFechahoraviajeDesc(pageable);
+        // En paginación, si la página está vacía no solemos lanzar excepción,
+        // simplemente devolvemos la página vacía para que el front lo maneje.
         return viajesPage.map(viajeMapper::toDto);
     }
 
     @Override
     public Page<ViajeDto> findByEntreFechahoraviaje(LocalDate fecha1, LocalDate fecha2, Pageable pageable) {
         Instant inicio = fecha1.atStartOfDay(ZoneOffset.UTC).toInstant();
-        Instant fin = fecha2.atStartOfDay(ZoneOffset.UTC).toInstant();
-        Page<Viaje> viajesPage = viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable);
-        return viajesPage.map(viajeMapper::toDto);
+        Instant fin = fecha2.atTime(LocalTime.MAX).atZone(ZoneOffset.UTC).toInstant(); // Fin del día 2
+
+        return viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable)
+                .map(viajeMapper::toDto);
     }
 
     @Override
     public Page<ViajeDto> findByFechahoraviajeEspecifica(LocalDate fecha1, Pageable pageable) {
         Instant inicio = fecha1.atStartOfDay(ZoneOffset.UTC).toInstant();
-        Instant fin = fecha1.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-        Page<Viaje> viajesPage = viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable);
-        return viajesPage.map(viajeMapper::toDto);
+        Instant fin = fecha1.atTime(LocalTime.MAX).atZone(ZoneOffset.UTC).toInstant();
+
+        return viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable)
+                .map(viajeMapper::toDto);
     }
 
     @Override
     public Page<ViajeDto> findByEmpresa(Integer idEmpresa, Pageable pageable) {
-        Page<Viaje> viajesPage = viajeRepository.findByEmpresa(idEmpresa, pageable);
-        return viajesPage.map(viajeMapper::toDto);
+        // Validar empresa si es necesario
+        return viajeRepository.findByEmpresa(idEmpresa, pageable).map(viajeMapper::toDto);
     }
 
     @Override
     public Page<ViajeDto> findAllByCliente(Integer idCliente, Pageable pageable) {
-        Cliente cliente = clienteRepository.findById(idCliente)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el cliente"));
-        Page<Viaje> viajesPage = viajeRepository.findAllByCliente(cliente, pageable);
-        return viajesPage.map(viajeMapper::toDto);
+        if (!clienteRepository.existsById(idCliente)) {
+            throw new ResourceNotFoundException("No existe el cliente con id: " + idCliente);
+        }
+        Cliente cliente = clienteRepository.getReferenceById(idCliente);
+        return viajeRepository.findAllByCliente(cliente, pageable).map(viajeMapper::toDto);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = false)
     public List<ViajeDto> findViajesRendidos(Integer idChofer, boolean incluir) {
-        return viajeRepository.getViajesRendidos(idChofer,incluir)
+        if (!choferRepository.existsById(idChofer)) {
+            throw new ResourceNotFoundException("No existe el chofer con id: " + idChofer);
+        }
+        return viajeRepository.getViajesRendidos(idChofer, incluir)
                 .stream()
                 .map(viajeMapper::toDto)
                 .toList();
@@ -106,22 +122,29 @@ class ViajeService implements IViajeService {
     }
 
     @Override
+    @Transactional
     public Boolean save(ViajeDto viajeDto) {
+        // Es mejor dejar que las excepciones de BD (como FK violada)
+        // suban para que el GlobalExceptionHandler las capture.
         try {
             viajeRepository.save(viajeMapper.toEntity(viajeDto));
             return true;
         } catch (Exception e) {
-            System.err.println(e.getMessage());
+            // Loguear el error es buena práctica
+            log.error("Error al guardar viaje: {}", e.getMessage());
             return false;
         }
     }
 
     @Override
+    @Transactional
     public Boolean deleteById(Long id) {
-        if(viajeRepository.existsById(id)){
+        if (viajeRepository.existsById(id)) {
             viajeRepository.deleteById(id);
             return true;
-        } else return false;
+        } else {
+            throw new ResourceNotFoundException("No se puede eliminar: No existe el viaje con id: " + id);
+        }
     }
 
 }

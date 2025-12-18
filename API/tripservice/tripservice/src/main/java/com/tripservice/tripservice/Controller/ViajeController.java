@@ -45,7 +45,7 @@ class ViajeController {
 
     // Este devuelve List porque no recibe Pageable en los parámetros
     @GetMapping("/getallrendicionporchofer/{idchofer}/{incluir}")
-    public ResponseEntity<List<ViajeDto>> findById(@PathVariable Integer idchofer, @PathVariable boolean incluir) {
+    public ResponseEntity<List<ViajeDto>> findRendicionByChoferId(@PathVariable Integer idchofer, @PathVariable boolean incluir) {
         return ResponseEntity.ok(viajeService.findViajesRendidos(idchofer, incluir));
     }
 
