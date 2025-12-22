@@ -1,4 +1,5 @@
 -En imagen vehiculo chequear el numero de orden antes de agregar, si ya hay imagen hay que asignar el siguiente numero
+-Falta agregar la lógica de ID SISTEMA en todo
 
 ----------------API-----------------------------
 -Luego configurar variables de entorno DB_USER, DB_PASSWORD
@@ -12,25 +13,10 @@ ChoferService, ClienteService faltan probar los Saves. Faltan ver relaciones ent
 
 
 --------COSAS A MEJORAR ANTES DE SEGUIR----------------------
-de mas importante a menos
-
--Pensar mejor la conexión id sistema (sobretodo con los choferes) // no es problema, fijarse bien como manejarlo
-
--Relación entre persona-cliente-empresa: unique (idpersona, idsistema) EN LAS DOS
-
--Redundancia entre rendicionxchoferes y rendicionxviajes. Estaba okey
-
--Longitud de contraseña en usuario (ponerle 255) // ok
-
--Agregar latitud y longitud en domicilio // OK
-
--Agregado enum en estado de viaje: 'CANCELADO_CON_COSTO'
 
 
-5/12
-Falta terminar controller de viajes: ¿get Entre Fechas? ¿find page?
-					no funciona el delete por id
-Mirar que onda los domicilios, como los trae. Hay error.
+18/12
+seguir mejorando viaje controller
 
 ----------cosas a probar-------------------
 CHOFER: guardar
