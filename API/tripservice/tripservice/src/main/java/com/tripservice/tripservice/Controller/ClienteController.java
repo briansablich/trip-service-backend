@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/cliente")
 class ClienteController {
@@ -16,9 +18,14 @@ class ClienteController {
         this.clienteService = clienteService;
     }
 
-    @GetMapping("/getporid/{id}")
-    public ResponseEntity<ClienteDto> clienteById(@PathVariable int id){
-        return ResponseEntity.ok(clienteService.findById(id));
+    @GetMapping("/getporid/{idcliente}")
+    public ResponseEntity<ClienteDto> clienteById(@PathVariable Integer idcliente){
+        return ResponseEntity.ok(clienteService.findById(idcliente));
+    }
+
+    @GetMapping("/getporempresa/{idempresa}")
+    public ResponseEntity<List<ClienteDto>> clienteByEmpresa(@PathVariable Integer idempresa){
+        return ResponseEntity.ok(clienteService.findAllByEmpresa(idempresa));
     }
 
     //SAVE cliente (falta ver relaciones complejas entre clases para guardar)

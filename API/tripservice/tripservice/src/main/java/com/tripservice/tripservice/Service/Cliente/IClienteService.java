@@ -2,9 +2,12 @@ package com.tripservice.tripservice.Service.Cliente;
 
 import com.tripservice.tripservice.Dto.ClienteDto;
 
+import java.util.List;
+
 
 public interface IClienteService {
     Boolean save (ClienteDto clienteDto);
     Boolean cambiarEstado (int id);
     ClienteDto findById (int id);
+    List<ClienteDto> findAllByEmpresa (Integer idEmpresa);
 }
