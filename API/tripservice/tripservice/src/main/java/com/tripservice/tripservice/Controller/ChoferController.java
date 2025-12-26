@@ -2,6 +2,9 @@ package com.tripservice.tripservice.Controller;
 
 import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Service.Chofer.IChoferService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +22,11 @@ class ChoferController {
     @GetMapping("/getporid/{id}")
     public ResponseEntity<ChoferDto> findChoferById(@PathVariable int id){
         return ResponseEntity.ok(choferService.findChoferById(id));
+    }
+
+    @GetMapping("/getall")
+    public ResponseEntity<Page<ChoferDto>> findAllChofers(@PageableDefault(page = 0, size = 10) Pageable page){
+        return ResponseEntity.ok(choferService.findAllChofers(page));
     }
 
     @PostMapping("/guardar")
