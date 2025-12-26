@@ -1,0 +1,658 @@
+{
+  "info": {
+    "_postman_id": "4d6e041c-d88f-4b63-8ffc-93be2da604e7",
+    "name": "tripservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Viajes",
+      "item": [
+        {
+          "name": "viajeList",
+          "id": "7852844e-b41a-4909-ba07-7c48f0d1bd0c",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/findall",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "findall"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajePage",
+          "id": "41482231-51f6-4e1e-805e-782aee7a755d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/findpage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "findpage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajeEntrefecha",
+          "id": "af5741e4-d970-4c24-813e-03cb9c58ff9d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/getentrefecha/2025-12-04/2025-12-06",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "getentrefecha",
+                "2025-12-04",
+                "2025-12-06"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajeEnFecha",
+          "id": "172bc4b2-df61-471a-9e71-a1a59673f7ee",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/getenfecha/2025-12-06",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "getenfecha",
+                "2025-12-06"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajesRendidosXChofer",
+          "id": "5a160c0c-7a19-4d7a-b29c-1841d34b09b9",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/getallrendicionporchofer/2/0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "getallrendicionporchofer",
+                "2",
+                "0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajeXEmpresa",
+          "id": "882475d7-3f4f-4d09-9b13-933df517d252",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/getpageporidempresa/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "getpageporidempresa",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajeXid",
+          "id": "dd0b2c02-ea5a-48b6-8fdc-e61454f4e28e",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/getporid/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "getporid",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajeDelete",
+          "id": "4fab3a61-5fde-4161-8e69-32762e99f00b",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/deleteporid/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "deleteporid",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajexChofer",
+          "id": "713e418b-90a6-4eb2-8160-0e73c1afe536",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/getpageporchofer/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "getpageporchofer",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajeXcliente",
+          "id": "acbf317b-3317-4973-bf38-2b6e43cb6a8d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/getpageporidcliente/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "getpageporidcliente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "768e5ba6-14a3-42ea-93d0-c73b8d60d110"
+    },
+    {
+      "name": "Cliente",
+      "item": [
+        {
+          "name": "clienteDelete",
+          "id": "97beed90-6917-42a2-bbe4-dbe80ce860bc",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cliente/deleteporid/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cliente",
+                "deleteporid",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "clienteGetById",
+          "id": "bb4b9e40-d0d3-46fc-89e1-7b46cc06619e",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cliente/getporid/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cliente",
+                "getporid",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "clienteGetByEmpresa",
+          "id": "0478e1cb-c0d0-41f2-acb9-1faf00fbdf65",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cliente/getporempresa/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cliente",
+                "getporempresa",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "276be9d4-705c-43ac-aa6b-a0bb4c793c79"
+    },
+    {
+      "name": "Chofer",
+      "item": [
+        {
+          "name": "choferDelete",
+          "id": "d8446786-e870-434b-88e1-b71425e4c94f",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/chofer/deleteporid/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "chofer",
+                "deleteporid",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "choferFindById",
+          "id": "3f37d00c-0fe3-43fc-91f2-09f46177def1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/chofer/getporid/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "chofer",
+                "getporid",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "choferAll",
+          "id": "8e49b36f-06c9-4316-8e67-381ac612e551",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/chofer/getall",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "chofer",
+                "getall"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "choferPage",
+          "id": "f4b9407d-df3a-44c6-963e-cf10177ee2d4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/chofer/getpage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "chofer",
+                "getpage"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "22684d76-45b5-4af3-b7cb-8e0717f197fc"
+    },
+    {
+      "name": "Vehiculo",
+      "item": [
+        {
+          "name": "vehiculoFindById",
+          "id": "1a6629fe-9201-46a3-9bad-0c187046654e",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/prueba/2",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "prueba",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "vehiculoDelete",
+          "id": "bbaa7f93-ea77-42f6-b492-5c0f27767a40",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehiculos/6",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehiculos",
+                "6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "3d99aba7-5ffb-44d0-8b7d-b2354e6e192e"
+    },
+    {
+      "name": "Usuario",
+      "item": [
+        {
+          "name": "usuarioRegistrar",
+          "id": "ad530a19-30dd-45be-b7cb-593a05f93728",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 1,\r\n    \"email\": \"test@correo.com\",\r\n    \"contrasenia\": \"123456\",\r\n    \"rol\": {\r\n        \"id\": 1,\r\n        \"nombre\": \"OWNER\"\r\n    },\r\n    \"idsistema\": {\r\n        \"id\": 1,\r\n        \"nombre\": \"ROCKY\"\r\n    },\r\n    \"chofer\": null\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/prueba/registrar",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "prueba",
+                "registrar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "usuarioLoguear",
+          "id": "353b212f-fbb5-4e3f-9fd3-f8e1f5ae20f1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "3dc12518-527e-41dc-b4ae-96831ff14485"
+    },
+    {
+      "name": "Empresa",
+      "item": [
+        {
+          "name": "EmpresaGetAll",
+          "id": "ad4ca787-0f1e-4c58-b08a-8ae40da81278",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/empresa/getall",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "empresa",
+                "getall"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EmpresaGetPorId",
+          "id": "469bab4f-d1cf-402e-96d8-3e08b12c8542",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/empresa/getporid/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "empresa",
+                "getporid",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EmpresaDelete",
+          "id": "ef7b21f3-1c2f-40df-a228-5f772f4b488f",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/empresa/deleteporid/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "empresa",
+                "deleteporid",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "e72b838a-6309-425a-9bae-325d9cdf1c30"
+    },
+    {
+      "name": "RendicionxChofer",
+      "item": [
+        {
+          "name": "RendicioxChoferGetAll",
+          "id": "865cc5b9-9ed9-4732-9f08-c0b81b70b6e8",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/rendicionxchofer/getall",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rendicionxchofer",
+                "getall"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RendicionxChoferGetporId",
+          "id": "8545f2cb-6260-442a-b4c1-dd083f58aa56",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/rendicionxchofer/getporid/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rendicionxchofer",
+                "getporid",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RendicionxChoferFindPage",
+          "id": "4588e1ee-ecf9-4cb4-9df8-d203352859e1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/rendicionxchofer/findpage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rendicionxchofer",
+                "findpage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RendicionChoferGetPagePorChofer",
+          "id": "ce9e9415-6d44-4088-885d-7ea824d6d52d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/rendicionxchofer/getpagexchofer/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rendicionxchofer",
+                "getpagexchofer",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "d4f3373f-028f-4a3e-aafe-b9c60a6b0c44"
+    }
+  ]
+}
