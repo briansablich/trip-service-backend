@@ -15,6 +15,7 @@ import org.hibernate.annotations.OnDeleteAction;
 })
 public class Imagenxvehiculo {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDIMAGEN", nullable = false)
     private Long id;
 

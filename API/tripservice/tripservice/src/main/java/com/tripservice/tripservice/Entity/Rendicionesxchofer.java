@@ -20,6 +20,7 @@ import java.util.Set;
 })
 public class Rendicionesxchofer extends EntidadBase {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDRENDICION", nullable = false)
     private Long id;
 

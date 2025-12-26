@@ -14,6 +14,7 @@ import org.hibernate.annotations.ColumnDefault;
 })
 public class Usuario {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDUSUARIO", nullable = false)
     private Integer id;
 

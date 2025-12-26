@@ -18,6 +18,7 @@ import java.util.Set;
 })
 public class Vehiculo {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDVEHICULO", nullable = false)
     private Integer id;
 

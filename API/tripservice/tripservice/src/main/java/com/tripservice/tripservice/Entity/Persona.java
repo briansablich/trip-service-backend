@@ -16,6 +16,7 @@ import java.util.Set;
 })
 public class Persona {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDPERSONA", nullable = false)
     private Integer id;
 

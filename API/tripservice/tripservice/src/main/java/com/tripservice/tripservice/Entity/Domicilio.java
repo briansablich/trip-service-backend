@@ -17,6 +17,7 @@ import java.util.Set;
 })
 public class Domicilio {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDDOMICILIO", nullable = false)
     private Long id;
 

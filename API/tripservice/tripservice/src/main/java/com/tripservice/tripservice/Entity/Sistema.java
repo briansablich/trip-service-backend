@@ -17,6 +17,7 @@ import java.util.Set;
 @Table(name = "sistema", schema = "tripservicedb")
 public class Sistema {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDSISTEMA", nullable = false)
     private Short id;
 
