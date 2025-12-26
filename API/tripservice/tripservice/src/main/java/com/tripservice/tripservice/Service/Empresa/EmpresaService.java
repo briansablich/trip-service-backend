@@ -47,7 +47,6 @@ public class EmpresaService implements IEmpresaService{
 
     @Override
     public EmpresaDto findById(Integer id) {
-
         Empresa empresa = empresaRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe la empresa con el id: " + id));
         return empresaMapper.toDto(empresa);

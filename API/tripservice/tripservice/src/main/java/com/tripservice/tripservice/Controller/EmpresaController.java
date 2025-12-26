@@ -1,6 +1,5 @@
 package com.tripservice.tripservice.Controller;
 
-import com.tripservice.tripservice.Dto.ClienteDto;
 import com.tripservice.tripservice.Dto.EmpresaDto;
 import com.tripservice.tripservice.Service.Empresa.IEmpresaService;
 import org.springframework.http.HttpStatus;

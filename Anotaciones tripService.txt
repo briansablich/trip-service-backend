@@ -15,8 +15,7 @@ ChoferService, ClienteService faltan probar los Saves. Faltan ver relaciones ent
 --------COSAS A MEJORAR ANTES DE SEGUIR----------------------
 
 
-18/12
-seguir mejorando viaje controller
+26/12 Faltan probar todos los saves de todos los controllers
 
 ----------cosas a probar-------------------
 CHOFER: guardar
