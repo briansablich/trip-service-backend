@@ -28,7 +28,9 @@ VALUES
 ('Carlos', 'López', '30333444', 3, '1160000003', 'carlos.lopez@mail.com'),
 ('Lucía', 'Martínez', '30444555', 4, '1160000004', 'lucia.martinez@mail.com'),
 ('Pedro', 'Fernández', '30555666', 5, '1160000005', 'pedro.fernandez@mail.com'),
-('Sofía', 'Ramírez', '30666777', 6, '1160000006', 'sofia.ramirez@mail.com');
+('Sofía', 'Ramírez', '30666777', 6, '1160000006', 'sofia.ramirez@mail.com'),
+('Jorge', 'Pére', '30111122', 1, '1160002201', 'jorge.pere@mail.com'),
+('Marta', 'Góz', '30200333', 2, '1160022002', 'Marta.goz@mail.com');
 
 -- 3 choferes (Juan, María y Carlos)
 INSERT INTO CHOFERES (PERSONA, VEHICULO, SALDO, OBSERVACIONES, IDSISTEMA, ESTADO)
@@ -47,7 +49,9 @@ INSERT INTO CLIENTES (PERSONA, EMPRESA, OBSERVACIONES, IDSISTEMA, ESTADO)
 VALUES
 (4, 1, 'Cliente VIP', 1, TRUE),
 (5, 2, 'Cliente con pagos diferidos', 1, TRUE),
-(6, NULL, 'Cliente particular', 1, TRUE);
+(6, NULL, 'Cliente particular', 1, TRUE),
+(7, 1, 'Cliente Bueno', 1, TRUE),
+(8, 2, 'Cliente con pagos diferidos', 1, TRUE);
 
 INSERT INTO VIAJES 
     (CHOFER, CLIENTE, TIPOVIAJE, IMPORTE, COMISION, ESTADO, FECHAHORAVIAJE, FECHAHORACREACION, FECHAHORAACTUALIZACION, PAGADO, FACTURA, MEDIODEPAGO, IDSISTEMA)
