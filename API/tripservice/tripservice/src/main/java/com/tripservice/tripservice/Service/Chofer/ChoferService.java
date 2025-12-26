@@ -55,7 +55,16 @@ class ChoferService implements IChoferService {
     }
 
     @Override
-    public Page<ChoferDto> findAllChofers(Pageable page) {
+    public Page<ChoferDto> findPageChofers(Pageable page) {
         return choferRepository.findAll(page).map(choferMapper::toDto);
+    }
+
+    // funcion para hacer filtros
+    @Override
+    public List<ChoferDto> findAllChofers() {
+        return choferRepository.findAll()
+                .stream()
+                .map(choferMapper::toDto)
+                .toList();
     }
 }

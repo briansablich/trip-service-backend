@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/chofer")
 class ChoferController {
@@ -24,9 +26,14 @@ class ChoferController {
         return ResponseEntity.ok(choferService.findChoferById(id));
     }
 
+    @GetMapping("/getpage")
+    public ResponseEntity<Page<ChoferDto>> findPageChofers(@PageableDefault(page = 0, size = 10) Pageable page){
+        return ResponseEntity.ok(choferService.findPageChofers(page));
+    }
+
     @GetMapping("/getall")
-    public ResponseEntity<Page<ChoferDto>> findAllChofers(@PageableDefault(page = 0, size = 10) Pageable page){
-        return ResponseEntity.ok(choferService.findAllChofers(page));
+    public ResponseEntity<List<ChoferDto>> findAllChofers(){
+        return ResponseEntity.ok(choferService.findAllChofers());
     }
 
     @PostMapping("/guardar")
@@ -49,4 +56,6 @@ class ChoferController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(false);
         }
     }
+
+
 }
