@@ -393,13 +393,22 @@
           "response": []
         },
         {
-          "name": "New Request",
+          "name": "ChoferGuardar",
           "id": "84019507-ed38-41e3-9ec2-2382fa2910f5",
           "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "http://localhost:8080/chofer/guardar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "chofer",
+                "guardar"
+              ]
             }
           },
           "response": []
