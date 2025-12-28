@@ -45,14 +45,14 @@ class VehiculoController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteById(@PathVariable int id) {
+    public ResponseEntity<Boolean> deleteById(@PathVariable int id) {
         boolean deleted = vehiculoService.deleteById(id);
-        return deleted ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
+        return ResponseEntity.ok(deleted);
     }
 
     @DeleteMapping("/deleteporpatente/{patente}")
-    public ResponseEntity<Void> deleteByPatente(@PathVariable String patente) {
+    public ResponseEntity<Boolean> deleteByPatente(@PathVariable String patente) {
         boolean deleted = vehiculoService.deleteByPatente(patente);
-        return deleted ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
+        return ResponseEntity.ok(deleted);
     }
 }

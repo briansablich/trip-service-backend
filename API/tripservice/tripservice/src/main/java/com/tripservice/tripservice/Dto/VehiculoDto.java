@@ -17,6 +17,7 @@ import java.io.Serializable;
 @Accessors(chain = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class VehiculoDto implements Serializable {
+    private SistemaDto idsistema;
     private Integer id;
     private TiposVehiculoDto tipo;
     private Integer modelo;

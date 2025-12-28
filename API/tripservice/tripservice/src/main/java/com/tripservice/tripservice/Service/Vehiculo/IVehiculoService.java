@@ -8,8 +8,9 @@ import java.util.List;
 public interface IVehiculoService {
      VehiculoDto findById(Integer id);
      VehiculoDto findByPatente(String patente);
-     boolean deleteById(Integer id);
-     boolean deleteByPatente(String patente);
+     Boolean deleteById(Integer id);
+     Boolean deleteByPatente(String patente);
      List<VehiculoDto> findAll();
      List<VehiculoDto> findByTipoVehiculo(TiposVehiculo tiposVehiculo);
+     Boolean save(VehiculoDto vehiculoDto);
 }

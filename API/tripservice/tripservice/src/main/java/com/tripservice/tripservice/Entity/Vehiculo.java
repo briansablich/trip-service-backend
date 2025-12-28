@@ -14,9 +14,13 @@ import java.util.Set;
 @Table(name = "vehiculos", schema = "tripservicedb", indexes = {
         @Index(name = "TIPO", columnList = "TIPO")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "PATENTE", columnNames = {"PATENTE"})
+        @UniqueConstraint(name = "UNIQUE_PATENTE_POR_SISTEMA", columnNames = {"IDSISTEMA", "PATENTE"})
 })
 public class Vehiculo {
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "IDSISTEMA", nullable = false)
+    private com.tripservice.tripservice.Entity.Sistema idsistema;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDVEHICULO", nullable = false)
@@ -45,10 +49,6 @@ public class Vehiculo {
 
     @Column(name = "MARCA", nullable = false, length = 30)
     private String marca;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "IDSISTEMA", nullable = false)
-    private com.tripservice.tripservice.Entity.Sistema idsistema;
 
     @OneToMany(mappedBy = "vehiculo")
     private Set<Chofer> choferes = new LinkedHashSet<>();

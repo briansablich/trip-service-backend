@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Vehiculo;
 
+import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
 import com.tripservice.tripservice.Entity.Vehiculo;
@@ -33,28 +34,30 @@ class VehiculoService implements IVehiculoService{
     @Override
     public VehiculoDto findByPatente(String patente) {
         if(vehiculoRepository.findByPatente(patente)==null){
-            throw new RuntimeException("Vehiculo con patente " +patente+" no encontrado");
+            throw new RuntimeException("Vehiculo con patente " +patente+ " no encontrado");
         }
         Vehiculo v = vehiculoRepository.findByPatente(patente);
         return vehiculoMapper.toDto(v);
     }
 
     @Override
-    public boolean deleteById(Integer id) {
-        if (this.vehiculoRepository.existsById(id)) {
-            this.vehiculoRepository.deleteById(id);
+    public Boolean deleteById(Integer id) {
+        if(vehiculoRepository.existsById(id)){
+            VehiculoDto vehiculoDto = vehiculoMapper.toDto(vehiculoRepository.findById(id).get());
+            vehiculoDto.setEstado(!vehiculoDto.getEstado());
+            this.save(vehiculoDto);
             return true;
-        }
-        return false;
+        } else return false;
     }
 
     @Override
-    public boolean deleteByPatente(String patente) {
-        if (this.vehiculoRepository.existsVehiculoByPatente(patente)) {
-            this.vehiculoRepository.deleteByPatente(patente);
+    public Boolean deleteByPatente(String patente) {
+        if(vehiculoRepository.existsVehiculoByPatente(patente)){
+            VehiculoDto vehiculoDto = vehiculoMapper.toDto(vehiculoRepository.findByPatente(patente));
+            vehiculoDto.setEstado(!vehiculoDto.getEstado());
+            this.save(vehiculoDto);
             return true;
-        }
-        return false;
+        } else return false;
     }
 
     @Override
@@ -75,5 +78,17 @@ class VehiculoService implements IVehiculoService{
             listDto.add(vehiculoMapper.toDto(v));
         }
         return listDto;
+    }
+
+    @Override
+    public Boolean save(VehiculoDto vehiculoDto) {
+        try{
+            vehiculoRepository.save(vehiculoMapper.toEntity(vehiculoDto));
+            return true;
+        }
+        catch(Exception e){
+            System.err.println(e.getMessage());
+            return false;
+        }
     }
 }
