@@ -13,7 +13,8 @@ import java.util.Set;
 @Entity
 @Table(name = "clientes", schema = "tripservicedb", indexes = {
         @Index(name = "PERSONA", columnList = "PERSONA"),
-        @Index(name = "EMPRESA", columnList = "EMPRESA")
+        @Index(name = "EMPRESA", columnList = "EMPRESA"),
+        @Index(name = "DOMICILIO", columnList = "DOMICILIO")
 })
 public class Cliente {
     @Id
@@ -35,6 +36,16 @@ public class Cliente {
     @ColumnDefault("1")
     @Column(name = "ESTADO", nullable = false)
     private Boolean estado = false;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "DOMICILIO")
+    private Domicilio domicilio;
+
+    @Column(name = "TELEFONO", length = 15)
+    private String telefono;
+
+    @Column(name = "EMAIL", length = 50)
+    private String email;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "IDSISTEMA", nullable = false)

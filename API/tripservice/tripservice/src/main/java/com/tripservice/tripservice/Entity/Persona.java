@@ -11,9 +11,7 @@ import java.util.Set;
 @Getter
 @Setter
 @Entity
-@Table(name = "personas", schema = "tripservicedb", indexes = {
-        @Index(name = "DOMICILIO", columnList = "DOMICILIO")
-})
+@Table(name = "personas", schema = "tripservicedb")
 public class Persona {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,16 +26,6 @@ public class Persona {
 
     @Column(name = "DNI", length = 10)
     private String dni;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "DOMICILIO")
-    private Domicilio domicilio;
-
-    @Column(name = "TELEFONO", length = 15)
-    private String telefono;
-
-    @Column(name = "EMAIL", length = 50)
-    private String email;
 
     @JsonIgnore
     @OneToMany(mappedBy = "persona")

@@ -57,6 +57,10 @@ public class Domicilio {
 
     @JsonIgnore
     @OneToMany(mappedBy = "domicilio")
-    private Set<Persona> personas = new LinkedHashSet<>();
+    private Set<Cliente> clientes = new LinkedHashSet<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "domicilio")
+    private Set<Chofer> choferes = new LinkedHashSet<>();
 
 }

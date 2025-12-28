@@ -14,7 +14,8 @@ import java.util.Set;
 @Entity
 @Table(name = "choferes", schema = "tripservicedb", indexes = {
         @Index(name = "PERSONA", columnList = "PERSONA"),
-        @Index(name = "VEHICULO", columnList = "VEHICULO")
+        @Index(name = "VEHICULO", columnList = "VEHICULO"),
+        @Index(name = "DOMICILIO", columnList = "DOMICILIO")
 })
 public class Chofer {
     @Id
@@ -44,6 +45,16 @@ public class Chofer {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "IDSISTEMA", nullable = false)
     private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "DOMICILIO")
+    private Domicilio domicilio;
+
+    @Column(name = "TELEFONO", length = 15)
+    private String telefono;
+
+    @Column(name = "EMAIL", length = 50)
+    private String email;
 
     @OneToMany(mappedBy = "chofer")
     private Set<Rendicionesxchofer> rendicionesxchofers = new LinkedHashSet<>();

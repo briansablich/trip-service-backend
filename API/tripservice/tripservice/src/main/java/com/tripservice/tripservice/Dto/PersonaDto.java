@@ -21,7 +21,4 @@ public class PersonaDto implements Serializable {
     private String nombres;
     private String apellidos;
     private String dni;
-    private DomicilioDto domicilio;
-    private String telefono;
-    private String email;
 }

@@ -25,4 +25,7 @@ public class ChoferDto implements Serializable {
     private String observaciones;
     private Boolean estado = false;
     private SistemaDto idsistema;
+    private DomicilioDto domicilio;
+    private String telefono;
+    private String email;
 }
