@@ -32,18 +32,6 @@ class VehiculoController {
         return ResponseEntity.notFound().build();
     }
 
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteById(@PathVariable int id) {
-        boolean deleted = vehiculoService.deleteById(id);
-        return deleted ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
-    }
-
-    @DeleteMapping("/deleteporpatente/{patente}")
-    public ResponseEntity<Void> deleteByPatente(@PathVariable String patente) {
-        boolean deleted = vehiculoService.deleteByPatente(patente);
-        return deleted ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
-    }
-
     @GetMapping("/getall")
     public ResponseEntity<List<VehiculoDto>> getAll() {
         List<VehiculoDto> vehiculoDto = vehiculoService.findAll();
@@ -54,5 +42,17 @@ class VehiculoController {
     public ResponseEntity<List<VehiculoDto>> getByTipo(@RequestParam TiposVehiculo tipo) {
         List<VehiculoDto> vehiculoDto = vehiculoService.findByTipoVehiculo(tipo);
         return ResponseEntity.ok(vehiculoDto);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable int id) {
+        boolean deleted = vehiculoService.deleteById(id);
+        return deleted ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/deleteporpatente/{patente}")
+    public ResponseEntity<Void> deleteByPatente(@PathVariable String patente) {
+        boolean deleted = vehiculoService.deleteByPatente(patente);
+        return deleted ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
 }

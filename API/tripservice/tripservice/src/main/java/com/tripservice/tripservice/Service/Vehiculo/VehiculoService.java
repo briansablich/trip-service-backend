@@ -32,6 +32,9 @@ class VehiculoService implements IVehiculoService{
 
     @Override
     public VehiculoDto findByPatente(String patente) {
+        if(vehiculoRepository.findByPatente(patente)==null){
+            throw new RuntimeException("Vehiculo con patente " +patente+" no encontrado");
+        }
         Vehiculo v = vehiculoRepository.findByPatente(patente);
         return vehiculoMapper.toDto(v);
     }

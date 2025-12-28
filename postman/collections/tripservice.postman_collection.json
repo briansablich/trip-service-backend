@@ -391,6 +391,18 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "New Request",
+          "id": "84019507-ed38-41e3-9ec2-2382fa2910f5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
         }
       ],
       "id": "22684d76-45b5-4af3-b7cb-8e0717f197fc"
@@ -399,7 +411,7 @@
       "name": "Vehiculo",
       "item": [
         {
-          "name": "vehiculoFindById",
+          "name": "VehiculoFindById",
           "id": "1a6629fe-9201-46a3-9bad-0c187046654e",
           "request": {
             "auth": {
@@ -408,13 +420,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "localhost:8080/prueba/2",
+              "raw": "localhost:8080/vehiculo/getporid/2",
               "host": [
                 "localhost"
               ],
               "port": "8080",
               "path": [
-                "prueba",
+                "vehiculo",
+                "getporid",
                 "2"
               ]
             }
@@ -422,20 +435,110 @@
           "response": []
         },
         {
-          "name": "vehiculoDelete",
-          "id": "bbaa7f93-ea77-42f6-b492-5c0f27767a40",
+          "name": "VehiculoGetAll",
+          "id": "d25017ef-73dc-4217-81ad-529f47847fdc",
           "request": {
-            "method": "DELETE",
+            "method": "GET",
             "header": [],
             "url": {
-              "raw": "localhost:8080/vehiculos/6",
+              "raw": "localhost:8080/vehiculo/getall",
               "host": [
                 "localhost"
               ],
               "port": "8080",
               "path": [
-                "vehiculos",
-                "6"
+                "vehiculo",
+                "getall"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VehiculoGetPorPatente",
+          "id": "87d0074f-0801-49d1-95b5-d94ece3b6e0b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehiculo/getporpatente/GHI789",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehiculo",
+                "getporpatente",
+                "GHI789"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VehiculoGetPorTipo",
+          "id": "78ef1bad-a994-4a82-9916-b21df4a2779f",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehiculo/getportipo?tipo=1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehiculo",
+                "getportipo"
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "1",
+                  "uuid": "5a70fd87-767d-4638-bf09-95d5f241c925"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VehiculoDeletePorId",
+          "id": "bbaa7f93-ea77-42f6-b492-5c0f27767a40",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehiculo/delete/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehiculo",
+                "delete",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VehiculoDeletePorPatente",
+          "id": "baf0e848-ee36-42be-b779-020c8797c3c9",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehiculo/deleteporpatente/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehiculo",
+                "deleteporpatente",
+                "1"
               ]
             }
           },
