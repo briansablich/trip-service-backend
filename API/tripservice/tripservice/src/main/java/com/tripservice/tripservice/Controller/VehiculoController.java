@@ -1,8 +1,10 @@
 package com.tripservice.tripservice.Controller;
 
 import com.tripservice.tripservice.Dto.VehiculoDto;
+import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
 import com.tripservice.tripservice.Service.Vehiculo.IVehiculoService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -54,5 +56,16 @@ class VehiculoController {
     public ResponseEntity<Boolean> deleteByPatente(@PathVariable String patente) {
         boolean deleted = vehiculoService.deleteByPatente(patente);
         return ResponseEntity.ok(deleted);
+    }
+
+    @PostMapping("/guardar")
+    public ResponseEntity<Boolean> saveVehiculo(@RequestBody VehiculoDto vehiculoDto) {
+        boolean result = vehiculoService.save(vehiculoDto);
+        if (result) {
+            // 201 Created es más preciso para un POST exitoso
+            return ResponseEntity.status(HttpStatus.CREATED).body(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(false);
+        }
     }
 }

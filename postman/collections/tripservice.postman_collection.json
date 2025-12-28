@@ -530,7 +530,7 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "localhost:8080/vehiculo/deleteporpatente/1",
+              "raw": "localhost:8080/vehiculo/deleteporpatente/ABC123",
               "host": [
                 "localhost"
               ],
@@ -538,7 +538,27 @@
               "path": [
                 "vehiculo",
                 "deleteporpatente",
-                "1"
+                "ABC123"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VehiculoSave",
+          "id": "b98374ba-6c9a-47ff-97fc-9b53fd4da551",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehiculo/guardar",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehiculo",
+                "guardar"
               ]
             }
           },
