@@ -163,28 +163,6 @@
           "response": []
         },
         {
-          "name": "viajeDelete",
-          "id": "4fab3a61-5fde-4161-8e69-32762e99f00b",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/viaje/deleteporid/2",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "viaje",
-                "deleteporid",
-                "2"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "viajexChofer",
           "id": "713e418b-90a6-4eb2-8160-0e73c1afe536",
           "request": {
@@ -223,6 +201,28 @@
                 "viaje",
                 "getpageporidcliente",
                 "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viajeDelete",
+          "id": "4fab3a61-5fde-4161-8e69-32762e99f00b",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/viaje/deleteporid/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "viaje",
+                "deleteporid",
+                "2"
               ]
             }
           },
