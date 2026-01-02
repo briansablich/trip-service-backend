@@ -729,6 +729,36 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "EmpresaGuardar",
+          "id": "4bbe841a-11b1-4513-83c6-48be4a6c896c",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Empresa 4\",\r\n    \"domicilio\": {\r\n        \"direccion\": \"Belgrano 1600\",\r\n        \"localidad\": \"Cordoba\",\r\n        \"provincia\": {\r\n            \"id\": 4\r\n        },\r\n        \"ubicacion\": \"Lat:-34.69, Long:-58.58\",\r\n        \"observaciones\": \"Edificio inteligente\",\r\n        \"idsistema\": {\r\n            \"id\": 1\r\n        }\r\n    },\r\n    \"cuit\": \"30-11779333-9\",\r\n    \"email\": \"empresa4@transaaa.com\",\r\n    \"observaciones\": \"Nueva empresa inteligente\",\r\n    \"estado\": true,\r\n    \"idsistema\": {\r\n        \"id\": 1\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/empresa/guardar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "empresa",
+                "guardar"
+              ]
+            }
+          },
+          "response": []
         }
       ],
       "id": "e72b838a-6309-425a-9bae-325d9cdf1c30"
