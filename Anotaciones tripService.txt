@@ -8,16 +8,12 @@
 -----------QUE SE PUEDE HACER Y NO HACER------------------
 -Se tiene que poder hacer una rendición eligiendo por viaje
 
-----------------
-ChoferService, ClienteService faltan probar los Saves. Faltan ver relaciones entre clases y clases de composición. ¿Debo rellenar cada clase con cada clase de composición?
-
 
 --------COSAS A MEJORAR ANTES DE SEGUIR----------------------
 
 
-26/12 Faltan probar todos los saves de todos los controllers (menos de vehiculo, chofer)
+01/2026 Faltan probar saves de usuario. Chequear bien los get de rendicioxchofer y rendiciónxviaje (probablemente armar mas métodos)
 
-----------cosas a probar-------------------
-CHOFER: guardar
+
 
 

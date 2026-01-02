@@ -4,15 +4,20 @@ import com.tripservice.tripservice.Dto.RendicionesxchoferDto;
 import com.tripservice.tripservice.Dto.RendicionxviajeDto;
 import com.tripservice.tripservice.Entity.Chofer;
 import com.tripservice.tripservice.Entity.Rendicionesxchofer;
+import com.tripservice.tripservice.Entity.Rendicionxviaje;
+import com.tripservice.tripservice.Entity.Viaje;
 import com.tripservice.tripservice.Exception.ResourceNotFoundException;
 import com.tripservice.tripservice.Mapper.RendicionesxchoferMapper;
 import com.tripservice.tripservice.Mapper.RendicionxviajeMapper;
 import com.tripservice.tripservice.Repository.RendicionesxchoferRepository;
 import com.tripservice.tripservice.Repository.ChoferRepository;
+import com.tripservice.tripservice.Repository.RendicionxviajeRepository;
+import com.tripservice.tripservice.Repository.ViajeRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -23,30 +28,67 @@ class RendicionService implements  IRendicionService {
     private final RendicionesxchoferRepository rendicionesxchoferRepository;
     private final RendicionesxchoferMapper rendicionesxchoferMapper;
     private final ChoferRepository choferRepository;
+    private final ViajeRepository viajeRepository;
+    private final RendicionxviajeRepository rendicionxviajeRepository;
 
     RendicionService(
             RendicionesxchoferRepository rendicionesxchoferRepository
-            ,RendicionesxchoferMapper rendicionesxchoferMapper
-            ,ChoferRepository choferRepository) {
+            , RendicionesxchoferMapper rendicionesxchoferMapper
+            , ChoferRepository choferRepository, ViajeRepository viajeRepository, RendicionxviajeRepository rendicionxviajeRepository) {
         this.rendicionesxchoferRepository = rendicionesxchoferRepository;
         this.rendicionesxchoferMapper = rendicionesxchoferMapper;
         this.choferRepository = choferRepository;
+        this.viajeRepository = viajeRepository;
+        this.rendicionxviajeRepository = rendicionxviajeRepository;
     }
 
     @Override
-    public Boolean save(RendicionesxchoferDto rendicionesxchoferDto) {
-        try{
-            rendicionesxchoferRepository.save(rendicionesxchoferMapper.toEntity(rendicionesxchoferDto));
+    @Transactional // Si falla un nexo, se borra la rendición principal
+    public Boolean save(RendicionesxchoferDto dto) {
+        try {
+            // 1. Mapear y guardar la Rendición Principal
+            Rendicionesxchofer rendicion = rendicionesxchoferMapper.toEntity(dto);
+
+            // Seteamos el chofer y sistema (puedes usar getReferenceById para no ir a la DB)
+            rendicion.setChofer(choferRepository.getReferenceById(dto.getChofer().getId()));
+
+            // Guardamos para obtener el ID de la rendición
+            Rendicionesxchofer rendicionGuardada = rendicionesxchoferRepository.save(rendicion);
+
+            // 2. Procesar la tabla nexo (Rendicionxviaje)
+            for (Long viajeId : dto.getViajesIds()) {
+                // Buscamos el viaje
+                Viaje viaje = viajeRepository.findById(viajeId)
+                        .orElseThrow(() -> new RuntimeException("Viaje no encontrado: " + viajeId));
+
+                if(viaje.getChofer() != rendicionGuardada.getChofer()){
+                    throw new RuntimeException("El viaje " +  viajeId + " es de otro chofer");
+                }
+
+                // Creamos la entidad de nexo
+                Rendicionxviaje nexo = new Rendicionxviaje();
+
+                // Si usas una clave compuesta (EmbeddedId), asegúrate de setearla
+                // nexo.setId(new RendicionxviajeId(rendicion.getId(), viaje.getId()));
+
+                nexo.setViajes(viaje);
+                nexo.setIdrendicion(rendicionGuardada);
+                nexo.setIdsistema(rendicionGuardada.getIdsistema());
+
+                // 3. Guardar el nexo
+                rendicionxviajeRepository.save(nexo);
+            }
             return true;
-        }
-        catch(Exception e){
-            System.err.println(e.getMessage());
-            return false;
+
+        } catch (Exception e) {
+            System.err.println("Error en rendición: " + e.getMessage());
+            throw new RuntimeException("Error al procesar la rendición, se aplica rollback", e);
         }
     }
 
     //rendicionxchofer es la entidad principal (autogenera su id)
     @Override
+    @Transactional
     public RendicionesxchoferDto findById(Long id) {
         Rendicionesxchofer rendicionesxchofer = rendicionesxchoferRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe la rendicion con el id: " + id));
@@ -54,11 +96,13 @@ class RendicionService implements  IRendicionService {
     }
 
     @Override
+    @Transactional
     public Page<RendicionesxchoferDto> findPage(Pageable pageable) {
         return rendicionesxchoferRepository.findAllByOrderByFechaHoraActualizacionDesc(pageable).map(rendicionesxchoferMapper::toDto);
     }
 
     @Override
+    @Transactional
     public Page<RendicionesxchoferDto> findByChoferId(Integer idChofer, Pageable pageable) {
         if (!choferRepository.existsById(idChofer)) {
             throw new ResourceNotFoundException("No existe el chofer con id: " + idChofer);
@@ -70,6 +114,7 @@ class RendicionService implements  IRendicionService {
     }
 
     @Override
+    @Transactional
     public List<RendicionesxchoferDto> findAll() {
         return rendicionesxchoferRepository.findAll()
                 .stream()

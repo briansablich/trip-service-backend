@@ -32,7 +32,7 @@ public class RendicionxchoferController {
     }
 
     @PostMapping("/guardar")
-    public ResponseEntity<Boolean> saveCliente(@RequestBody RendicionesxchoferDto rendicionesxchoferDto) {
+    public ResponseEntity<Boolean> save(@RequestBody RendicionesxchoferDto rendicionesxchoferDto) {
         Boolean result = rendicionService.save(rendicionesxchoferDto);
         if (result) {
             return ResponseEntity.ok(true);

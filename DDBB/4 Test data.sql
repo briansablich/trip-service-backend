@@ -63,7 +63,17 @@ VALUES
     (1, 1, 'Normal', 1300.00, 150.00, 'FINALIZADO', NOW(), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
     (1, 3, 'Normal', 1800.00, 150.00, 'FINALIZADO', DATE_ADD(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
     (2, 2, 'Premium', 2000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1005, 'Tarjeta', 1),
-    (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1006, 'Efectivo', 1);
+    (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1006, 'Efectivo', 1),
+    (2, 1, 'Premium', 2800.00, 280.00, 'ASIGNADO', NOW(), NOW(), NOW(), 1, 1007, 'Tarjeta', 1),
+	(3, 2, 'Normal', 1200.00, 120.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 3 HOUR), NOW(), NOW(), 0, 1008, 'Efectivo', 1),
+    (1, 3, 'Normal', 950.00, 95.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1009, 'Efectivo', 1),
+    (2, 4, 'Normal', 3500.00, 350.00, 'CANCELADO_CON_COSTO', DATE_ADD(NOW(), INTERVAL 12 HOUR), NOW(), NOW(), 0, 1010, 'Transferencia', 1),
+    (3, 5, 'Normal', 1750.00, 175.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1011, 'Efectivo', 1),
+    (1, 1, 'Premium', 4200.00, 420.00, 'FINALIZADO', NOW(), NOW(), NOW(), 0, 1012, 'Tarjeta', 1),
+    (2, 3, 'Normal', 600.00, 60.00, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1013, 'Efectivo', 1),
+    (1, 5, 'Normal', 2200.00, 220.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1014, 'Tarjeta', 1),
+    (3, 4, 'Normal', 1100.00, 110.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 5 HOUR), NOW(), NOW(), 0, 1015, 'Efectivo', 1),
+    (2, 2, 'Premium', 3100.00, 310.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1016, 'Transferencia', 1);
     
 INSERT INTO rendicionesxchofer 
     (CHOFER, FECHAHORACREACION, FECHAHORAACTUALIZACION, TOTALRENDIDO, OBSERVACIONES, IDSISTEMA)
