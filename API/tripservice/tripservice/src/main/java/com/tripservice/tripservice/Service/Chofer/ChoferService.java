@@ -52,19 +52,26 @@ class ChoferService implements IChoferService {
             }
 
             // 3. Manejar el Domicilio (Aquí estaba el error)
-            Domicilio domicilio = chofer.getDomicilio();
-            if (domicilio != null) {
-                // Opcional: Aplicar lógica de "buscar si ya existe" para no duplicar
-                Optional<Domicilio> domExistente = domicilioRepository
-                        .findByDireccionAndLocalidadAndProvinciaId(domicilio.getDireccion(), domicilio.getLocalidad(), domicilio.getProvincia().getId());
+            if (chofer.getDomicilio() != null) {
+                Domicilio domicilio = chofer.getDomicilio();
+
+                Optional<Domicilio> domExistente = domicilioRepository.findByDireccionAndLocalidadAndProvinciaId(
+                        domicilio.getDireccion(),
+                        domicilio.getLocalidad(),
+                        domicilio.getProvincia().getId()
+                );
 
                 if (domExistente.isPresent()) {
+                    // IMPORTANTE: Si existe, reemplazamos el objeto entero por el de la BD
                     chofer.setDomicilio(domExistente.get());
                 } else {
-                    // Si es nuevo, LO GUARDAMOS MANUALMENTE
+                    // Si no existe, nos aseguramos de que el ID sea null antes de guardar
+                    // por si el mapper le puso un 0 o algo que confunda a Hibernate
+                    domicilio.setId(null);
                     domicilioRepository.save(domicilio);
                 }
             }
+
 
             // 4. Ahora que Persona y Domicilio tienen ID, guardamos el Chofer
             choferRepository.save(chofer);

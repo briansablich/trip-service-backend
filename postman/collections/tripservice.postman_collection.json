@@ -299,6 +299,36 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "clienteGuardar",
+          "id": "98a0bfe0-56c5-4fab-be75-2e18dafab65c",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"persona\": {\r\n        \"nombres\": \"Marcos\",\r\n        \"apellidos\": \"Gimenez\",\r\n        \"dni\": \"4502222\"\r\n    },\r\n    \"empresa\": {\r\n        \"id\": 2\r\n    },\r\n    \"domicilio\": {\r\n        \"direccion\": \"Avenida Del Bajo 33\",\r\n        \"localidad\": \"Bs As\",\r\n        \"provincia\": {\r\n            \"id\": 1\r\n        },\r\n        \"ubicacion\": \"Lat:-34.9, Long:-62.6\",\r\n        \"observaciones\": \"Timbre blanco\",\r\n        \"idsistema\": {\r\n            \"id\": 1\r\n        }\r\n    },\r\n    \"telefono\": \"35124212\",\r\n    \"email\": \"marcos@ejemplo.com\",\r\n    \"observaciones\": \"Cliente llano\",\r\n    \"estado\": true,\r\n    \"idsistema\": {\r\n        \"id\": 1\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/cliente/guardar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cliente",
+                "guardar"
+              ]
+            }
+          },
+          "response": []
         }
       ],
       "id": "276be9d4-705c-43ac-aa6b-a0bb4c793c79"
@@ -398,6 +428,15 @@
           "request": {
             "method": "POST",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"persona\": {\r\n        \"nombres\": \"Rocky cliente\",\r\n        \"apellidos\": \"Bebe\",\r\n        \"dni\": \"747474\"\r\n    },\r\n    \"vehiculo\": {\r\n        \"id\": 1\r\n    },\r\n    \"domicilio\": {\r\n        \"direccion\": \"Calle Verdadera 123\",\r\n        \"localidad\": \"San Martín\",\r\n        \"provincia\": {\r\n            \"id\": 1\r\n        },\r\n        \"ubicacion\": \"Lat:-35.5, Long:-59.5\",\r\n        \"observaciones\": \"Casa de inco pisos\",\r\n        \"idsistema\": {\r\n            \"id\": 1\r\n        }\r\n    },\r\n    \"telefono\": \"1147555\",\r\n    \"email\": \"rocky.bebe@mail.com\",\r\n    \"saldo\": 1500.0,\r\n    \"observaciones\": \"Chofer michi - Vago\",\r\n    \"estado\": true,\r\n    \"idsistema\": {\r\n        \"id\": 1\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "http://localhost:8080/chofer/guardar",
               "protocol": "http",
