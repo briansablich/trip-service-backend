@@ -17,7 +17,7 @@
     <description>Sistema de gestión de viajes</description>
 
     <properties>
-        <java.version>17</java.version>
+        <java.version>25</java.version>
         <!-- El driver 26.x que trae Spring Boot 4.2 requiere MySQL 8.4+ -->
         <mysql.version>9.2.0</mysql.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
