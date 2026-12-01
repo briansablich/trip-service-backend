@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw compile)",
+      "Bash(./mvnw clean compile)",
+      "Bash(./mvnw test *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "PowerShell(.\\mvnw.cmd compile)",
+      "PowerShell(.\\mvnw.cmd clean compile)",
+      "PowerShell(.\\mvnw.cmd test *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)"
+    ],
+    "ask": [
+      "Bash(mysql *)",
+      "Bash(git push *)",
+      "PowerShell(mysql *)",
+      "PowerShell(git push *)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  }
+}

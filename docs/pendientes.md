@@ -1,19 +1,34 @@
--En imagen vehiculo chequear el numero de orden antes de agregar, si ya hay imagen hay que asignar el siguiente numero
--Falta agregar la lógica de ID SISTEMA en todo
+# Pendientes
 
-----------------API-----------------------------
--Luego configurar variables de entorno DB_USER, DB_PASSWORD
+## Notas propias
 
+- En imagen de vehículo, chequear el número de orden antes de agregar; si ya hay
+  imagen, asignar el siguiente número.
+- Falta agregar la lógica de ID SISTEMA en todo.
+- Configurar variables de entorno `DB_USER` y `DB_PASSWORD`.
+- Se tiene que poder hacer una rendición eligiendo por viaje.
+- (01/2026) Faltan probar saves de usuario. Chequear bien los get de rendiciónxchofer
+  y rendiciónxviaje (probablemente armar más métodos).
 
------------QUE SE PUEDE HACER Y NO HACER------------------
--Se tiene que poder hacer una rendición eligiendo por viaje
+## Seguridad
 
+- [ ] `/usuario/loguear` ignora el resultado y responde 201 aunque falle.
+- [ ] `SecurityConfig` permite todas las peticiones.
+- [ ] `UsuarioService.registrarUsuario` imprime el hash de la contraseña.
 
---------COSAS A MEJORAR ANTES DE SEGUIR----------------------
+## Datos y reglas
 
+- [ ] Las consultas no filtran por sistema.
+- [ ] La rendición no calcula el total ni valida el estado del viaje.
+- [ ] `ChoferService.save` atrapa excepciones y puede dejar datos a medias.
+- [ ] `Chofer.estado` es `false` por defecto en Java y `TRUE` en SQL.
+- [ ] Los filtros por fecha usan UTC.
 
-01/2026 Faltan probar saves de usuario. Chequear bien los get de rendicioxchofer y rendiciónxviaje (probablemente armar mas métodos)
+## Base técnica
 
-
-
-
+- [ ] Migraciones con Flyway.
+- [ ] Tests con Testcontainers.
+- [ ] Unificar mayúsculas de tablas y base entre SQL y entidades.
+- [ ] Reemplazar el procedure `GetViajesRendidos` por una consulta JPQL.
+- [ ] Manejo global de errores y validaciones.
+- [ ] Paquetes por módulo.

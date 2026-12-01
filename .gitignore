@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local ###
+.env
+CLAUDE.local.md
+.claude/settings.local.json
