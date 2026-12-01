@@ -36,3 +36,4 @@ build/
 .env
 CLAUDE.local.md
 .claude/settings.local.json
+scripts/pruebas/resultados/

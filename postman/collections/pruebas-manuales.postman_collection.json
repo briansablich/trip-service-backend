@@ -1,0 +1,969 @@
+{
+  "info": {
+    "name": "tripservice - pruebas manuales",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Chofer",
+      "item": [
+        {
+          "name": "01 Chofer nuevo -> 200 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: choferes 4, personas 9, domicilios 7",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {\n    \"nombres\": \"Prueba\",\n    \"apellidos\": \"Chofer\",\n    \"dni\": \"90000001\"\n  },\n  \"vehiculo\": {\n    \"id\": 1\n  },\n  \"domicilio\": {\n    \"direccion\": \"Calle Prueba 1\",\n    \"localidad\": \"CABA\",\n    \"idsistema\": {\n      \"id\": 1\n    },\n    \"provincia\": {\n      \"id\": 1\n    }\n  },\n  \"saldo\": 0,\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Mismo chofer repetido -> 500",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500\nBase: Sin cambios: 4, 9, 7",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {\n    \"nombres\": \"Prueba\",\n    \"apellidos\": \"Chofer\",\n    \"dni\": \"90000001\"\n  },\n  \"vehiculo\": {\n    \"id\": 1\n  },\n  \"domicilio\": {\n    \"direccion\": \"Calle Prueba 1\",\n    \"localidad\": \"CABA\",\n    \"idsistema\": {\n      \"id\": 1\n    },\n    \"provincia\": {\n      \"id\": 1\n    }\n  },\n  \"saldo\": 0,\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Domicilio sin provincia -> 500 false",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500 false\nBase: Queda la persona sin chofer: choferes 4, personas 10, domicilios 7\nOJO: refleja un problema actual.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {\n    \"nombres\": \"Prueba\",\n    \"apellidos\": \"Chofer\",\n    \"dni\": \"90000002\"\n  },\n  \"vehiculo\": {\n    \"id\": 1\n  },\n  \"domicilio\": {\n    \"direccion\": \"Calle Prueba 2\",\n    \"localidad\": \"CABA\",\n    \"idsistema\": {\n      \"id\": 1\n    }\n  },\n  \"saldo\": 0,\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Cambiar estado del chofer 3 -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chofer/deleteporid/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chofer",
+                "deleteporid",
+                "3"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Chofer 3 con ESTADO 0"
+          },
+          "response": []
+        },
+        {
+          "name": "05 Cambiar estado otra vez -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chofer/deleteporid/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chofer",
+                "deleteporid",
+                "3"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Chofer 3 con ESTADO 1"
+          },
+          "response": []
+        },
+        {
+          "name": "06 Chofer inexistente -> 404 false",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chofer/deleteporid/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chofer",
+                "deleteporid",
+                "9999"
+              ]
+            },
+            "description": "Esperado: 404 false\nBase: Sin cambios"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2 Cliente",
+      "item": [
+        {
+          "name": "07 Cliente nuevo -> 200 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cliente/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: clientes 6, personas 11, domicilios 8",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {\n    \"nombres\": \"Prueba\",\n    \"apellidos\": \"Cliente\",\n    \"dni\": \"90000003\"\n  },\n  \"empresa\": {\n    \"id\": 2\n  },\n  \"domicilio\": {\n    \"direccion\": \"Calle Cliente 100\",\n    \"localidad\": \"CABA\",\n    \"idsistema\": {\n      \"id\": 1\n    },\n    \"provincia\": {\n      \"id\": 1\n    }\n  },\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Mismo cliente repetido -> 500 false",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cliente/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500 false\nBase: Sin cambios: 6, 11, 8",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {\n    \"nombres\": \"Prueba\",\n    \"apellidos\": \"Cliente\",\n    \"dni\": \"90000003\"\n  },\n  \"empresa\": {\n    \"id\": 2\n  },\n  \"domicilio\": {\n    \"direccion\": \"Calle Cliente 100\",\n    \"localidad\": \"CABA\",\n    \"idsistema\": {\n      \"id\": 1\n    },\n    \"provincia\": {\n      \"id\": 1\n    }\n  },\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Cambiar estado del cliente 5 -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cliente/deleteporid/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente",
+                "deleteporid",
+                "5"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Cliente 5 con ESTADO 0"
+          },
+          "response": []
+        },
+        {
+          "name": "10 Cambiar estado otra vez -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cliente/deleteporid/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente",
+                "deleteporid",
+                "5"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Cliente 5 con ESTADO 1"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3 Empresa",
+      "item": [
+        {
+          "name": "11 Empresa nueva -> 200 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empresa/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empresa",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: 3 empresas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Empresa Prueba\",\n  \"domicilio\": {\n    \"direccion\": \"Calle Empresa 200\",\n    \"localidad\": \"CABA\",\n    \"idsistema\": {\n      \"id\": 1\n    },\n    \"provincia\": {\n      \"id\": 1\n    }\n  },\n  \"cuit\": \"30-00000000-1\",\n  \"email\": \"prueba@empresa.test\",\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 Misma empresa repetida -> 200 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/empresa/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empresa",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: 4 empresas: se duplica, mismo CUIT\nOJO: refleja un problema actual.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Empresa Prueba\",\n  \"domicilio\": {\n    \"direccion\": \"Calle Empresa 200\",\n    \"localidad\": \"CABA\",\n    \"idsistema\": {\n      \"id\": 1\n    },\n    \"provincia\": {\n      \"id\": 1\n    }\n  },\n  \"cuit\": \"30-00000000-1\",\n  \"email\": \"prueba@empresa.test\",\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 Cambiar estado de la empresa 1 -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empresa/deleteporid/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empresa",
+                "deleteporid",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Empresa 1 con ESTADO 0"
+          },
+          "response": []
+        },
+        {
+          "name": "14 Cambiar estado otra vez -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empresa/deleteporid/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "empresa",
+                "deleteporid",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Empresa 1 con ESTADO 1"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4 Vehiculo",
+      "item": [
+        {
+          "name": "15 Vehículo nuevo -> 201 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculo/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculo",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 201 true\nBase: 6 vehículos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": {\n    \"id\": 2\n  },\n  \"modelo\": 2024,\n  \"nombremodelo\": \"Prueba\",\n  \"marca\": \"Prueba\",\n  \"patente\": \"PRB001\",\n  \"taxi\": true,\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16 Patente repetida -> 500 false",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculo/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculo",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500 false\nBase: Siguen 6",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": {\n    \"id\": 2\n  },\n  \"modelo\": 2024,\n  \"nombremodelo\": \"Prueba\",\n  \"marca\": \"Prueba\",\n  \"patente\": \"ABC123\",\n  \"taxi\": true,\n  \"estado\": true,\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17 Cambiar estado por id -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculo/delete/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculo",
+                "delete",
+                "4"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Vehículo 4 con ESTADO 0"
+          },
+          "response": []
+        },
+        {
+          "name": "18 Cambiar estado por patente -> 200 true",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculo/deleteporpatente/JKL012",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculo",
+                "deleteporpatente",
+                "JKL012"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Vehículo 4 con ESTADO 1"
+          },
+          "response": []
+        },
+        {
+          "name": "19 Vehículo inexistente -> 200 false",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculo/delete/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculo",
+                "delete",
+                "9999"
+              ]
+            },
+            "description": "Esperado: 200 false\nBase: Sin cambios (responde 200, no 404)\nOJO: refleja un problema actual."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5 Rendicion",
+      "item": [
+        {
+          "name": "20 Incluye un viaje de otro chofer -> 500",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rendicionxchofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rendicionxchofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500\nBase: Solo la rendición 1 (viajes 1, 2, 4). El viaje 5 sigue sin rendir",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chofer\": {\n    \"id\": 1\n  },\n  \"totalrendido\": 100,\n  \"observaciones\": \"otro chofer\",\n  \"viajesIds\": [\n    5,\n    6\n  ],\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21 Viaje ya rendido -> 500",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rendicionxchofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rendicionxchofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500\nBase: Sin cambios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chofer\": {\n    \"id\": 1\n  },\n  \"totalrendido\": 100,\n  \"observaciones\": \"ya rendido\",\n  \"viajesIds\": [\n    2\n  ],\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22 Viaje inexistente -> 500",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rendicionxchofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rendicionxchofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500\nBase: Sin cambios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chofer\": {\n    \"id\": 1\n  },\n  \"totalrendido\": 100,\n  \"observaciones\": \"inexistente\",\n  \"viajesIds\": [\n    9999\n  ],\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23 Válida, con total arbitrario -> 200 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rendicionxchofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rendicionxchofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Nueva rendición con viajes 5 y 10 y TOTALRENDIDO 1.00 (los viajes suman 2750)\nOJO: refleja un problema actual.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chofer\": {\n    \"id\": 1\n  },\n  \"totalrendido\": 1,\n  \"observaciones\": \"total arbitrario\",\n  \"viajesIds\": [\n    5,\n    10\n  ],\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "24 Viaje cancelado -> 200 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rendicionxchofer/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rendicionxchofer",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 200 true\nBase: Se rinde el viaje 3, que está CANCELADO\nOJO: refleja un problema actual.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chofer\": {\n    \"id\": 3\n  },\n  \"totalrendido\": 500.75,\n  \"observaciones\": \"viaje cancelado\",\n  \"viajesIds\": [\n    3\n  ],\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6 Viaje",
+      "item": [
+        {
+          "name": "25 Viaje nuevo -> 201 true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/viaje/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "viaje",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 201 true\nBase: Aparece la factura 9001",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chofer\": {\n    \"id\": 1\n  },\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"tipoviaje\": \"Normal\",\n  \"importe\": 1000,\n  \"comision\": 100,\n  \"estado\": \"ASIGNADO\",\n  \"fechahoraviaje\": \"2030-01-15T15:00:00Z\",\n  \"pagado\": false,\n  \"factura\": 9001,\n  \"mediodepago\": \"Efectivo\",\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "26 Sin importe -> 500",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/viaje/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "viaje",
+                "guardar"
+              ]
+            },
+            "description": "Esperado: 500\nBase: No aparece la factura 9002",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chofer\": {\n    \"id\": 1\n  },\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"tipoviaje\": \"Normal\",\n  \"comision\": 100,\n  \"estado\": \"ASIGNADO\",\n  \"fechahoraviaje\": \"2030-01-15T15:00:00Z\",\n  \"pagado\": false,\n  \"factura\": 9002,\n  \"mediodepago\": \"Efectivo\",\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "27 Borrar viaje sin rendir -> 204 sin cuerpo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/viaje/deleteporid/17",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "viaje",
+                "deleteporid",
+                "17"
+              ]
+            },
+            "description": "Esperado: 204 sin cuerpo\nBase: El viaje 17 desaparece"
+          },
+          "response": []
+        },
+        {
+          "name": "28 Borrar viaje rendido -> 500",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/viaje/deleteporid/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "viaje",
+                "deleteporid",
+                "2"
+              ]
+            },
+            "description": "Esperado: 500\nBase: El viaje 2 sigue"
+          },
+          "response": []
+        },
+        {
+          "name": "29 Borrar viaje inexistente -> 500",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/viaje/deleteporid/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "viaje",
+                "deleteporid",
+                "9999"
+              ]
+            },
+            "description": "Esperado: 500\nBase: Sin cambios (debería ser 404)\nOJO: refleja un problema actual."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7 Usuario",
+      "item": [
+        {
+          "name": "30 Registrar -> 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuario/registrar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuario",
+                "registrar"
+              ]
+            },
+            "description": "Esperado: 201\nBase: 1 usuario, largo_hash 60",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"prueba@correo.test\",\n  \"contrasenia\": \"Clave123\",\n  \"rol\": {\n    \"id\": 1\n  },\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "31 Email repetido -> 500",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuario/registrar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuario",
+                "registrar"
+              ]
+            },
+            "description": "Esperado: 500\nBase: Sigue 1 usuario",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"prueba@correo.test\",\n  \"contrasenia\": \"Clave123\",\n  \"rol\": {\n    \"id\": 1\n  },\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "32 Login correcto -> 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuario/loguear",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuario",
+                "loguear"
+              ]
+            },
+            "description": "Esperado: 201\nBase: Sin cambios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"prueba@correo.test\",\n  \"contrasenia\": \"Clave123\",\n  \"rol\": {\n    \"id\": 1\n  },\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "33 Login con clave incorrecta -> 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuario/loguear",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuario",
+                "loguear"
+              ]
+            },
+            "description": "Esperado: 201\nBase: Responde igual que el correcto\nOJO: refleja un problema actual.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"prueba@correo.test\",\n  \"contrasenia\": \"incorrecta\",\n  \"rol\": {\n    \"id\": 1\n  },\n  \"idsistema\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
