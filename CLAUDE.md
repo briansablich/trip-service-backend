@@ -1,7 +1,7 @@
 # Trip Service
 
 Backend de gestión de viajes: choferes, vehículos, clientes, empresas, comisiones
-y rendiciones. Java 17, Spring Boot 3.5, MySQL 8, MapStruct, Lombok, Maven.
+y rendiciones. Java 17, Spring Boot 4.2, MySQL 8, MapStruct, Lombok, Maven.
 
 ## Documentación
 

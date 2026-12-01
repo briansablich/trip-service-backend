@@ -32,3 +32,4 @@
 - [ ] Reemplazar el procedure `GetViajesRendidos` por una consulta JPQL.
 - [ ] Manejo global de errores y validaciones.
 - [ ] Paquetes por módulo.
+- [ ] Actualizar a MySQL 8.4
