@@ -23,6 +23,8 @@
 - [ ] `ChoferService.save` atrapa excepciones y puede dejar datos a medias.
 - [ ] `Chofer.estado` es `false` por defecto en Java y `TRUE` en SQL.
 - [ ] Los filtros por fecha usan UTC.
+- [ ] Desempate en `/viaje/findpage` (`findAllByOrderByFechahoraviajeDescIdDesc`).
+- [ ] Orden estable de `viajesIds` y de `findAll`/`findByChofer` en rendiciones.
 
 ## Base técnica
 
