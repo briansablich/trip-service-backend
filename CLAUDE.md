@@ -6,7 +6,11 @@ y rendiciones. Java 25, Spring Boot 4.2, MySQL 8, MapStruct, Lombok, Maven.
 ## Documentación
 
 - Reglas de negocio: `docs/dominio.md`. Leerlo antes de tocar viajes, comisiones,
-  saldos o rendiciones. Si una regla falta o dice COMPLETAR, preguntar: no inventarla.
+  saldos, rendiciones, usuarios o roles. Si una regla falta o dice ABIERTO, preguntar:
+  no inventarla.
+- Visión y etapas del producto: `docs/vision.md`.
+- Decisiones ya tomadas y su motivo: `docs/decisiones.md`. No contradecirlas; si hay
+  que cambiar una, proponerlo y agregar una decisión nueva.
 - Tareas y problemas conocidos: `docs/pendientes.md`.
 - Pruebas antes y después de un cambio: `docs/pruebas.md`.
 - Instalación: `README.md`.
@@ -50,9 +54,23 @@ sin que se pida.
 Parte del código existente no cumple estas convenciones. Seguirlas en lo nuevo y
 no corregir lo viejo fuera del alcance de la tarea.
 
+## El negocio en pocas líneas
+
+Agencia de viajes con choferes independientes. Los viajes (reservas o de momento)
+los paga una empresa o un cliente particular. La agencia se queda una comisión
+(importe por viaje, normalmente 20 %). Cada tanto se hace una **rendición** con cada
+chofer para dejar su saldo en cero. Detalle y ejemplos en `docs/dominio.md`.
+
+Reglas que no se pueden romper:
+- Un viaje rendido no se modifica. Nada se borra: los viajes se cancelan.
+- Todo cambio de un viaje guarda fecha y autor.
+- El saldo y el total de una rendición los calcula el sistema, no llegan en el pedido.
+- El chofer solo ve sus propios viajes y saldo; el admin solo ve los últimos 2 meses.
+- Solo el dueño crea usuarios y asigna roles.
+
 ## Hacia dónde va el producto
 
-Contexto para decidir, no tareas a hacer ahora:
+Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 - Uso principal: despachadores (el dueño y empleados); después, choferes (unos 200,
   de los cuales unos 20 son los principales); el pasajero recibe solo avisos.
 - Previstos: reservas, geolocalización, despacho por cercanía (primero sugerido al
@@ -82,6 +100,15 @@ Contexto para decidir, no tareas a hacer ahora:
   no soporta MySQL 8.0. Con MySQL 8.4 o superior se puede quitar.
 - `capturar.ps1` guarda sus resultados en `scripts/pruebas/resultados/`, que no se
   sube al repositorio.
+
+## Cómo trabajar una tarea
+
+1. Leer lo que corresponda de `docs/` y el código involucrado.
+2. Proponer un plan corto y esperar aprobación antes de cambiar código si la tarea
+   toca reglas de negocio, el esquema o la seguridad.
+3. Hacer cambios chicos, en una rama por tarea; no mezclar con actualizaciones de versiones.
+4. Si cambia el comportamiento, correr capturar/comparar y mostrar las diferencias.
+5. Si algo del negocio no está definido, preguntar.
 
 ## Antes de dar una tarea por terminada
 

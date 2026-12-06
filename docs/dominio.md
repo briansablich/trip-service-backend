@@ -1,70 +1,217 @@
-# ==============  revisar y ver todo esto ============================ #
-# ==================================================================== #
 # Reglas de negocio
 
-"Hoy" describe lo que se ve en el código y el SQL. Lo marcado con **COMPLETAR**
-lo tiene que definir el dueño del proyecto.
+Define cómo funciona el negocio. Si el código y este documento se contradicen,
+manda este documento (o se pregunta). Lo marcado como **ABIERTO** todavía no está
+decidido: preguntar, no inventar.
 
-## Sistema
+Fuente: entrevista con el desarrollador (12/2026), basada en la operación real de
+una agencia de viajes con choferes independientes.
 
-Hoy: casi todos los datos pertenecen a un sistema (`IDSISTEMA`). La patente es
-única por sistema, igual que el email de usuario. Una persona puede ser chofer
-una sola vez y cliente una sola vez en cada sistema.
+## Glosario
 
-- COMPLETAR: ¿qué representa un sistema? (una agencia, un dueño, una flota)
-- COMPLETAR: ¿un chofer puede trabajar en varios? Existen `CHOFERES.IDSISTEMA` y
-  la tabla `CHOFERXSISTEMA`: ¿cuál vale?
+| Término | Significado |
+|---|---|
+| Sistema / agencia | Un negocio independiente (`IDSISTEMA`). Sus datos no se cruzan con los de otro. |
+| Dueño | Persona a cargo de la agencia. Uno por sistema. |
+| Admin / despachador | Empleado del dueño que carga y asigna viajes. |
+| Chofer | Conductor independiente, con auto propio, que toma viajes voluntariamente. |
+| Empresa | Quien contrata viajes en forma recurrente (clínica, hotel). Casi siempre paga con factura y a plazo. |
+| Cliente | Pasajero. Puede pertenecer a una empresa (paciente, personal) o ser un particular que paga por su cuenta. |
+| Pagador | Quien paga el viaje: una empresa o un cliente particular. |
+| Reserva | Viaje agendado con uno o varios días de anticipación. |
+| Viaje de momento | Viaje pedido para ya; se busca un chofer cercano. |
+| Tramo | Parte de un viaje: ida, vuelta, parada previa (ej. laboratorio). |
+| Comisión | Importe que se queda la agencia. Normalmente 20 % del total del viaje. |
+| Rendición | Liquidación entre la agencia y un chofer que deja su saldo en cero. |
+| Saldo | Lo que la agencia le debe al chofer, o él a la agencia, desde la última rendición. |
+
+## Sistema (agencia)
+
+- Cada agencia usa un `IDSISTEMA` distinto y son completamente independientes: misma
+  base de datos, ningún dato compartido ni visible entre agencias.
+- Hoy hay una sola agencia, pero el diseño debe permitir vender el sistema a otras.
+- Un mismo chofer o auto puede trabajar para dos agencias. Cada agencia tiene **su
+  propio registro** del chofer y del vehículo; no se reconocen entre sí.
+- El chofer ve sus agencias con **una sola cuenta** (email y contraseña globales) y
+  elige a cuál entrar. El vínculo lo hace el chofer aceptando la invitación de cada
+  agencia, nunca el sistema comparando DNI o patentes.
+- El sistema (`IDSISTEMA`) sale siempre del usuario autenticado, nunca del cuerpo del
+  pedido.
+- Estado actual del esquema (a corregir, ver `docs/pendientes.md`): `PERSONAS` no
+  tiene sistema; `CHOFERXSISTEMA` duplica a `CHOFERES.IDSISTEMA`; `USUARIOS` ata
+  una cuenta a un solo sistema.
 
 ## Usuarios y roles
 
-Hoy: roles OWNER, ADMIN y CHOFER. Un usuario puede estar vinculado a un chofer.
+Tres roles. Todos los cambios de datos del viaje guardan **fecha y autor**.
 
-- COMPLETAR: qué puede ver y hacer cada rol.
+| | Dueño | Admin | Chofer |
+|---|---|---|---|
+| Cantidad por sistema | 1 | varios | muchos (~200, unos 20 activos) |
+| Cargar y asignar viajes | sí | sí | no (en el MVP) |
+| Modificar importe y comisión | sí | sí | no |
+| Modificar viaje ya realizado | sí, salvo rendido | sí, salvo rendido | no |
+| Hacer rendiciones | sí | **ABIERTO** | no |
+| Crear usuarios y asignar roles | **sí, el único** | no | no |
+| Crear otros admins | sí | no | no |
+| Historia visible | completa | **solo los últimos 2 meses** | solo la propia |
+| Borrar viajes | no (se cancelan) | no | no |
+
+- El dueño también hace viajes como chofer y debe poder anotarlos; en esos casos la
+  comisión no importa (se puede dejar en 0).
+- El chofer entra al sistema en el MVP. Ve **solo sus viajes y su saldo**, con
+  importe y comisión de cada uno. Si la empresa le paga al dueño, ve el importe que
+  le corresponde a él. Nunca ve viajes ni saldos de otros choferes.
+- Aceptar o rechazar un viaje desde la app del chofer: **futuro**, no en el MVP.
+- Los clientes particulares y los pasajeros de empresas no entran al sistema.
+
+## Empresas y clientes
+
+- La empresa es quien contrata y casi siempre paga. Tiene muchos clientes (pacientes
+  que se repiten todos los meses, y a veces personal de la empresa).
+- Un cliente puede no estar ligado a ninguna empresa y pagar él mismo el viaje. No
+  necesita campos especiales.
+- Las direcciones **nunca son definitivamente fijas**: se guardan como valor
+  sugerido y se pueden modificar (una empresa se puede mudar). Cada viaje guarda la
+  dirección usada en ese momento, para que cambiar la ficha no altere viajes
+  pasados.
+- Los datos de pacientes pueden revelar información de salud: tratarlos como datos
+  sensibles (no loguear, no exponer de más).
 
 ## Viajes
 
-Hoy: tiene chofer y cliente (ambos opcionales), importe, comisión, fecha y hora,
-medio de pago, número de factura, indicador de pagado y varios domicilios ordenados.
+Un viaje es la unidad comercial. Tiene:
 
-Estados: `SIN_ASIGNAR` (inicial en SQL), `ASIGNADO`, `FINALIZADO`, `CANCELADO`,
-`CANCELADO_CON_COSTO`.
+- **Pagador:** una empresa o un cliente particular.
+- **Pasajero** (cliente), día, hora de búsqueda y hora de llegada a destino.
+- **Zona o barrio** de origen y destino (referencia, no dirección) y la dirección
+  concreta cuando se asigna.
+- **Tramos:** uno o más (ida, vuelta, parada previa). Cada tramo tiene chofer,
+  origen, destino y su parte del importe. Ver "Tramos".
+- **Importe total** y **comisión** (importe).
+- **Factura:** si lleva factura, número, si **ya está hecha o falta**, y quién la
+  emite (normalmente el chofer; para algunas empresas, la agencia).
+- **Cobro:** si el pagador ya pagó, fecha de cobro y quién cobró (agencia o chofer).
+- **Observaciones** libres.
+- Estado.
 
-- COMPLETAR: cambios de estado permitidos (de cuál a cuál).
-- COMPLETAR: qué datos son obligatorios en cada estado.
-- COMPLETAR: qué significa "pagado" (¿pagó el cliente? ¿se le pagó al chofer?).
-- COMPLETAR: valores posibles de tipo de viaje y medio de pago.
-- COMPLETAR: zona horaria en la que se guardan las fechas.
+### Estados
+
+`SIN_ASIGNAR` (inicial), `ASIGNADO`, `FINALIZADO`, `CANCELADO`, `CANCELADO_CON_COSTO`.
+
+- Una reserva puede estar `SIN_ASIGNAR` hasta cerca de la hora de búsqueda. Es común
+  confirmar el chofer la noche anterior, y los viajes cortos o baratos se asignan
+  sobre la hora.
+- Se puede **reasignar** el chofer (por ejemplo si le pasa algo yendo a buscar al
+  pasajero). Conservar quién estuvo asignado y cuándo.
+- Los viajes **no se borran**: se pasan a `CANCELADO`.
+- `CANCELADO_CON_COSTO` se cobra igual que un viaje hecho (mismas formas de pago); la
+  comisión es editable y puede ser 0.
+- Un viaje `FINALIZADO` se puede modificar, salvo que ya esté **rendido**: ahí no
+  se puede cambiar nada.
+- **ABIERTO:** transiciones permitidas entre estados y si hacen falta más estados.
+- **ABIERTO:** valores de tipo de viaje y de medio de pago.
+
+### Tramos
+
+- Un viaje de ida y vuelta es un solo viaje con dos tramos. Los tramos pueden tener
+  choferes distintos (viaje compartido).
+- El precio de cada tramo es el mismo si el destino es el mismo. Si el pasajero vuelve
+  a otra dirección, el precio puede cambiar.
+- Si hay una parada previa (laboratorio), el importe se divide en tres tramos según
+  distancia y demora.
+- Si solo se hace un tramo, cada chofer cobra su parte aunque la factura la haya hecho
+  el otro (ver ejemplo 2).
+- Los arreglos entre dos choferes que comparten viaje se anotan en observaciones. El
+  sistema **no** registra plata entre choferes; solo controla lo de cada chofer con la
+  agencia.
+
+### Precios
+
+Hoy el importe lo pone el dueño o el admin en cada viaje y puede variar según el
+cliente. Los precios viven en Google Docs, sin ser completos. Una tarifa por
+empresa/cliente o zona es posible a futuro (ver `docs/vision.md`); por ahora el
+importe se carga a mano.
 
 ## Comisiones
 
-Hoy: `comision` es un importe que se guarda en cada viaje.
+- Es un **importe por viaje**, que fija el dueño o el admin. Lo habitual es el 20 %
+  del total, pero puede variar en cada viaje.
+- Se calcula sobre el total del viaje, sin descontar peajes, combustible ni otros costos.
+- Solo el dueño y los admins pueden cambiarla, y cada cambio deja fecha y autor.
+- En viajes del dueño, no importa (puede ser 0).
 
-- COMPLETAR: cómo se calcula (porcentaje o fijo; según chofer, cliente o tipo).
-- COMPLETAR: quién la cobra a quién.
-- COMPLETAR: cuánto corresponde en `CANCELADO_CON_COSTO`.
-- COMPLETAR: un ejemplo con números.
+### Quién cobra y cómo se genera el saldo
+
+La factura la hace un chofer (o, para algunas empresas, la agencia). El pago llega a
+uno de los dos:
+
+| Quién cobra | Efecto en el saldo |
+|---|---|
+| El chofer (empresa le paga directo, o efectivo) | El chofer **debe** la comisión a la agencia: saldo a favor de la agencia. |
+| La agencia (la empresa le paga al dueño) | La agencia **debe** a cada chofer su parte neta (importe de sus tramos menos comisión): saldo a favor del chofer. |
+
+- Cuando dos choferes comparten un viaje y uno factura, **el que factura asume toda
+  la comisión** y le paga el neto al otro (menos movimiento de dinero).
+- El saldo no se guarda como un número suelto: se calcula sumando los movimientos
+  desde la última rendición.
+- Hay más casos de saldo a favor del chofer que de la agencia.
+
+### Ejemplos reales
+
+1. **Berazategui–Centro, ida y vuelta.** Factura 151.000, comisión 30.200 (20 %). El
+   chofer facturó y cobra la empresa. Pendiente de cobro y sin rendir: cuando cobre,
+   debe 30.200 a la agencia.
+2. **Morón–Centro, ida y vuelta, el chofer A hizo solo la ida.** Factura 146.000
+   (la hizo A), comisión 29.200, la asume A. A le transfirió al chofer B (vuelta)
+   58.400, que es la mitad del neto (146.000 − 29.200 = 116.800; ÷ 2).
+3. **Paternal–Centro, solo ida, la empresa le paga al dueño.** El chofer anota
+   23.500 a su favor: es su parte neta, ya sin comisión.
 
 ## Rendiciones
 
-Hoy: una rendición es de un chofer y agrupa viajes de ese chofer. Un viaje puede
-estar en una sola rendición. El total llega en el pedido.
-
-- Se tiene que poder rendir eligiendo viaje por viaje.
-- COMPLETAR: qué estados de viaje se pueden rendir.
-- COMPLETAR: fórmula del total, según el medio de pago.
-- COMPLETAR: un ejemplo con números.
-- COMPLETAR: ¿se puede anular o editar una rendición?
+- Es dejar el saldo de un chofer en cero. Hoy se calcula a mano barriendo el cuaderno
+  desde la última rendición y anotando "rendido en tal fecha".
+- No tiene frecuencia fija: cada chofer a su ritmo (semanal, mensual, o cuando junta
+  saldo). Se liquida en efectivo o por transferencia, y se compensa contra lo
+  pendiente del otro lado.
+- Es **de un chofer** y se hace eligiendo viaje por viaje.
+- El **total lo calcula el sistema** desde los movimientos; nunca llega del pedido.
+- Un viaje se puede rendir una sola vez. Una vez rendido, **no se puede modificar**.
+- Solo se rinden viajes cuyo cobro ya se resolvió (la empresa pagó, o se compensa).
+  **ABIERTO:** detalle exacto de qué viajes y qué estados entran.
+- **ABIERTO:** cómo anular o corregir una rendición (propuesta: no editar; revertir
+  con una rendición compensatoria con fecha y autor).
+- **ABIERTO:** si el admin puede hacer rendiciones.
 
 ## Saldo del chofer
 
-Hoy: existe el campo `saldo`; no se encontró lógica que lo actualice.
+- Positivo: la agencia le debe al chofer.
+- Negativo: el chofer le debe a la agencia.
+- Lo modifican: viajes cobrados por la agencia (suma la parte neta), viajes cobrados
+  por el chofer (resta la comisión), y rendiciones (lo dejan en cero).
 
-- COMPLETAR: qué significa un saldo positivo y uno negativo.
-- COMPLETAR: qué operaciones lo modifican.
+## Auditoría
+
+- Todo cambio de un dato de viaje guarda **fecha y autor**, y se puede consultar el
+  historial (qué cambió, quién y cuándo).
+- Las rendiciones guardan fecha y autor.
 
 ## Bajas
 
-Hoy: choferes, clientes, empresas y vehículos cambian de estado en vez de borrarse;
-los viajes se borran.
+- Nada de lo comercial se borra: viajes se cancelan; choferes, clientes, empresas y
+  vehículos cambian de estado.
 
-- COMPLETAR: qué se puede borrar de verdad.
+## Fechas y zona horaria
+
+- La operación es en Argentina (`America/Argentina/Buenos_Aires`).
+- **ABIERTO:** guardar en UTC y mostrar en hora local. Hoy los filtros por fecha usan UTC.
+
+## Canales de entrada (contexto)
+
+- Los viajes llegan casi siempre por WhatsApp (reservas y de momento); pocos por
+  llamada. Los datos (dirección, teléfono, nombre) vienen en mensajes reenviados.
+- Hoy las anotaciones están en un cuaderno físico, con una hoja por día. Columnas:
+  hora de llegada, cliente, chofer, zona de origen, destino, hora de búsqueda,
+  empresa, factura, observaciones, comisión, importe final. Se tilda la factura
+  cuando el chofer ya la hizo y la envió.

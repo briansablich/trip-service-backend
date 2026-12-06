@@ -26,6 +26,20 @@
 - [ ] Desempate en `/viaje/findpage` (`findAllByOrderByFechahoraviajeDescIdDesc`).
 - [ ] Orden estable de `viajesIds` y de `findAll`/`findByChofer` en rendiciones.
 
+## Modelo de datos (según `docs/dominio.md`)
+
+- [ ] Cuenta global + membresía por agencia (reemplaza `USUARIOS` atado a un sistema).
+- [ ] `PERSONAS` con `IDSISTEMA`; quitar `CHOFERXSISTEMA` (duplica `CHOFERES.IDSISTEMA`).
+- [ ] Tramos por viaje (chofer, origen, destino, parte del importe).
+- [ ] Pagador del viaje: empresa o cliente particular.
+- [ ] Factura: con/sin factura, hecha o falta, quién la emite.
+- [ ] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido".
+- [ ] Movimientos de saldo; saldo calculado; total de rendición calculado.
+- [ ] Auditoría de viajes (fecha, autor, qué cambió) y bloqueo de viajes rendidos.
+- [ ] Reasignación de chofer con historial.
+- [ ] Direcciones sugeridas en cliente/empresa y copia en el viaje.
+- [ ] Admin limitado a los últimos 2 meses; solo el dueño asigna roles.
+
 ## Base técnica
 
 - [ ] Migraciones con Flyway.

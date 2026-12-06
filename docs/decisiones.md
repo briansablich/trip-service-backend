@@ -1,0 +1,58 @@
+# Decisiones
+
+Registro de decisiones tomadas y por qué. Se agrega al final; no se reescribe el
+pasado (si algo cambia, se agrega una decisión nueva que reemplaza a la anterior).
+
+## D1. Una base de datos para todas las agencias
+Un solo esquema, columna `IDSISTEMA` en cada tabla. El sistema sale del usuario
+autenticado. Se evalúa `@TenantId` de Hibernate y pruebas que demuestren que una
+agencia no ve datos de otra. Una base por agencia solo si un cliente lo exige.
+
+## D2. Cuenta global y membresía por agencia
+Una persona tiene una sola cuenta (email, contraseña). Una membresía dice a qué
+agencia pertenece y con qué rol, y a qué chofer corresponde. El chofer que trabaja en
+varias agencias elige en cuál entrar.
+
+## D3. Agencias aisladas, sin reconocimiento mutuo
+Cada agencia tiene sus propios registros de personas, choferes y vehículos. Solo los
+une la cuenta del chofer, al aceptar cada invitación.
+
+## D4. Quién cobró, no "comisión negativa"
+Cuando la empresa le paga a la agencia en vez de al chofer, no se usa una comisión
+negativa: se registra quién cobró el viaje. De eso sale el saldo.
+
+## D5. Un viaje con tramos
+El viaje es la unidad comercial (pagador, importe, comisión, factura, cobro). Los
+tramos (ida, vuelta, parada previa) llevan chofer y su parte. Permite viajes
+compartidos entre dos choferes.
+
+## D6. La plata entre choferes no se modela
+Los arreglos entre choferes que comparten un viaje se anotan en observaciones. El
+sistema controla solo lo de cada chofer con la agencia. Se reevalúa si crece.
+
+## D7. Dos estados separados: cobrado y rendido
+"Cobrado" = el pagador pagó (con fecha). "Rendido" = ya se liquidó al chofer. Hoy un
+solo "pagado" mezcla ambos.
+
+## D8. Saldo calculado, no guardado
+El saldo de un chofer es la suma de sus movimientos desde la última rendición. El total
+de una rendición lo calcula el sistema.
+
+## D9. Lo rendido no se modifica
+Un viaje FINALIZADO se puede corregir; uno rendido, no. Todo cambio de un viaje
+guarda fecha y autor.
+
+## D10. Los viajes no se borran
+Se cancelan. Lo mismo para choferes, clientes, empresas y vehículos (cambio de estado).
+
+## D11. Roles
+Un dueño por sistema, que es el único que crea usuarios y asigna roles. Los admins no
+crean admins ni asignan roles, y ven solo los últimos 2 meses. El chofer ve solo lo suyo.
+
+## D12. Direcciones editables, con copia en el viaje
+Las fichas de cliente y empresa guardan una dirección sugerida. Cada viaje guarda la que
+se usó.
+
+## D13. Cuaderno primero
+El MVP reemplaza el cuaderno. Geolocalización, despacho por cercanía, voz y mensajes
+automáticos vienen después (ver `docs/vision.md`).
