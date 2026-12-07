@@ -73,3 +73,12 @@ implementa aparte del filtro normal por `IDSISTEMA`, con pruebas propias.
 
 ## D17. Avisos al cliente registrados
 Cada mensaje al pasajero queda guardado (texto, fecha, autor, resultado).
+
+## D18. Solo datos de prueba por ahora
+No hay datos reales cargados. Mientras sea así, el esquema se puede recrear. Cuando
+haya datos reales, solo migraciones nuevas con Flyway.
+
+## D19. Pruebas automáticas antes que seguridad y modelo nuevo
+Se construyen primero Flyway, Testcontainers y los tests que congelan el comportamiento
+actual, porque el login real y el modelo nuevo cambian las respuestas y rompen los
+scripts manuales. Los cálculos de plata se escriben primero como tests.

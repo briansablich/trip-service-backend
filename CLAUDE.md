@@ -11,6 +11,8 @@ y rendiciones. Java 25, Spring Boot 4.2, MySQL 8, MapStruct, Lombok, Maven.
 - Visión y etapas del producto: `docs/vision.md`.
 - Decisiones ya tomadas y su motivo: `docs/decisiones.md`. No contradecirlas; si hay
   que cambiar una, proponerlo y agregar una decisión nueva.
+- Plan y orden de trabajo: `docs/plan.md`. No saltear fases.
+- Pantallas: `docs/pantallas.md`.
 - Tareas y problemas conocidos: `docs/pendientes.md`.
 - Pruebas antes y después de un cambio: `docs/pruebas.md`.
 - Instalación: `README.md`.
@@ -31,6 +33,15 @@ Solo hacen `GET`. Las escrituras se prueban con la colección de Postman
 Hoy el orden de `viajesIds` en las rendiciones y de los viajes con la misma fecha en
 `/viaje/findpage` no es estable, así que esas diferencias aparecen sin ser errores.
 Una tarea que cambie código no debe mezclarse con una actualización de versiones.
+
+## Pruebas automáticas
+
+- Todo cálculo de importes, comisiones o saldos tiene tests con los ejemplos de
+  `docs/dominio.md`, escritos antes del código.
+- Las reglas de aislamiento entre agencias y de permisos por rol tienen tests.
+- Los tests que necesitan base usan Testcontainers (MySQL real, no una base en memoria).
+- Hasta que existan esos tests (Fase 1 del plan), los scripts `capturar` y `comparar`
+  son la red de seguridad.
 
 ## Estructura actual
 
@@ -90,6 +101,10 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 - No subir credenciales al repositorio.
 - Datos de pasajeros (teléfonos, direcciones, ubicaciones) son datos personales: no
   loguearlos ni devolverlos de más en la API.
+  - Hoy la base solo tiene datos de prueba. Nada real (nombres, DNI, teléfonos,
+  direcciones de pasajeros) va a `db/04-datos-prueba.sql` ni a ningún archivo del repo.
+- Desde que haya datos reales, los cambios de esquema son solo migraciones nuevas; no
+  se editan las ya aplicadas.
 
 ## Cuidados
 
