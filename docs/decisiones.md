@@ -92,3 +92,11 @@ Los datos de prueba viven en un archivo separado que cargan los tests, no en las
 migraciones, para que producción nunca los reciba. Se corrigen al empezar la Fase 1
 (sin mezclar agencias, sin facturas repetidas, sin totales que no coinciden) y se
 vuelven a capturar los resultados de referencia.
+
+## D22. Autenticación con JWT (JJWT)
+El login devuelve un token JWT firmado, generado y validado con la librería JJWT
+(`io.jsonwebtoken`). La API no guarda sesión: cada pedido lleva el token, y de él salen
+la cuenta, la agencia (membresía) con la que se entró y el rol. Por eso CSRF puede quedar
+desactivado. La clave de firma va en una variable de entorno, nunca en el repositorio.
+**ABIERTO:** duración del token, si hay token de renovación y cómo se cierra la sesión
+antes de que venza.

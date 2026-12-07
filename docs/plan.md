@@ -26,8 +26,7 @@ aprobación antes del siguiente.
 Los scripts `capturar` y `comparar` se retiran cuando existan los tests del paso 5.
 
 ## Fase 2. Seguridad y aislamiento
-- Login real y `SecurityConfig` que exija autenticación.
-- Dejar de imprimir el hash de la contraseña.
+- Login real con JWT (JJWT, D22) y `SecurityConfig` que exija autenticación.
 - `IDSISTEMA` siempre desde el usuario autenticado, nunca del cuerpo.
 - Filtrar por sistema en todas las consultas (evaluar `@TenantId`).
 - Tests: una agencia no ve datos de otra; cada rol solo ve lo suyo.
