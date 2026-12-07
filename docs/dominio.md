@@ -32,9 +32,12 @@ una agencia de viajes con choferes independientes.
 - Hoy hay una sola agencia, pero el diseño debe permitir vender el sistema a otras.
 - Un mismo chofer o auto puede trabajar para dos agencias. Cada agencia tiene **su
   propio registro** del chofer y del vehículo; no se reconocen entre sí.
-- El chofer ve sus agencias con **una sola cuenta** (email y contraseña globales) y
-  elige a cuál entrar. El vínculo lo hace el chofer aceptando la invitación de cada
-  agencia, nunca el sistema comparando DNI o patentes.
+- El chofer ve sus agencias con **una sola cuenta** (email y contraseña globales). No
+  acepta invitaciones: cuando una agencia lo da de alta con el email de su cuenta, la
+  agencia le aparece sola. Si todavía no tiene cuenta, se crea una y se le avisa.
+  La vinculación se hace por email verificado, nunca comparando DNI o patentes, y el
+  chofer puede ocultar una agencia de su lista.
+- La agencia nunca ve a qué otras agencias pertenece el chofer.
 - El sistema (`IDSISTEMA`) sale siempre del usuario autenticado, nunca del cuerpo del
   pedido.
 - Estado actual del esquema (a corregir, ver `docs/pendientes.md`): `PERSONAS` no
@@ -64,6 +67,16 @@ Tres roles. Todos los cambios de datos del viaje guardan **fecha y autor**.
   le corresponde a él. Nunca ve viajes ni saldos de otros choferes.
 - Aceptar o rechazar un viaje desde la app del chofer: **futuro**, no en el MVP.
 - Los clientes particulares y los pasajeros de empresas no entran al sistema.
+- Un **admin puede ser también chofer**: es común que quien queda a cargo cuando el
+  dueño no está sea un chofer. Se le asigna el rol ADMIN en su membresía y conserva su
+  ficha de chofer: hace viajes, tiene saldo y sus rendiciones son normales. Solo el
+  dueño puede dar o quitar el rol.
+- **ABIERTO:** si un admin-chofer puede hacer su propia rendición o debe hacerla otro.
+- El chofer con varias agencias entra a una **pantalla principal** con sus próximos
+  viajes ordenados por día, de todas las agencias juntas, indicando a cuál pertenece
+  cada uno. Además puede elegir una agencia (desplegable) para ver el detalle de sus
+  viajes hechos y su saldo con esa agencia. Los saldos y rendiciones nunca se suman
+  entre agencias.
 
 ## Empresas y clientes
 
@@ -190,6 +203,16 @@ uno de los dos:
 - Negativo: el chofer le debe a la agencia.
 - Lo modifican: viajes cobrados por la agencia (suma la parte neta), viajes cobrados
   por el chofer (resta la comisión), y rendiciones (lo dejan en cero).
+
+## Avisos al cliente
+
+- Se debe poder enviar al cliente (pasajero) los datos de su viaje: chofer, vehículo
+  y patente, hora de búsqueda, origen y destino. Por ahora puede ser manual y luego
+  automático; **ABIERTO:** canal (WhatsApp, SMS u otro) y qué dispara el aviso.
+- Cada aviso queda registrado: viaje, texto, fecha, quién lo mandó y resultado.
+- No se incluye el teléfono del chofer mientras se mantenga la regla de que choferes y
+  pasajeros no intercambian números.
+- Un aviso puede revelar información de salud (destino: una clínica). Tratarlo como dato sensible.
 
 ## Auditoría
 

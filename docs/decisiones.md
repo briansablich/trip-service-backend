@@ -14,8 +14,8 @@ agencia pertenece y con qué rol, y a qué chofer corresponde. El chofer que tra
 varias agencias elige en cuál entrar.
 
 ## D3. Agencias aisladas, sin reconocimiento mutuo
-Cada agencia tiene sus propios registros de personas, choferes y vehículos. Solo los
-une la cuenta del chofer, al aceptar cada invitación.
+Cada agencia tiene sus propios registros de personas, choferes y vehículos. Solo
+los une la cuenta del chofer (ver D14).
 
 ## D4. Quién cobró, no "comisión negativa"
 Cuando la empresa le paga a la agencia en vez de al chofer, no se usa una comisión
@@ -56,3 +56,20 @@ se usó.
 ## D13. Cuaderno primero
 El MVP reemplaza el cuaderno. Geolocalización, despacho por cercanía, voz y mensajes
 automáticos vienen después (ver `docs/vision.md`).
+
+## D14. El chofer se vincula sin invitación
+La agencia da de alta al chofer con el email de su cuenta y la agencia le aparece sola.
+Riesgo: un email mal escrito mostraría viajes de pasajeros a otra persona. Mitigación:
+email verificado, aviso al chofer de la nueva agencia y opción de ocultarla.
+
+## D15. Un admin puede ser chofer
+El rol ADMIN es de la membresía y es independiente de tener ficha de chofer. Solo el
+dueño lo asigna.
+
+## D16. Pantalla principal del chofer entre agencias
+Es la única consulta que cruza agencias: trae los próximos viajes de todas las
+membresías de la cuenta, y solo los viajes en los que ese chofer participa. Se
+implementa aparte del filtro normal por `IDSISTEMA`, con pruebas propias.
+
+## D17. Avisos al cliente registrados
+Cada mensaje al pasajero queda guardado (texto, fecha, autor, resultado).

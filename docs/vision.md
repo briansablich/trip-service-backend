@@ -40,6 +40,8 @@ Reemplazar el cuaderno:
 - Rendiciones con cálculo automático del saldo.
 - El chofer entra a ver sus viajes, saldo, importes y comisiones.
 - Ventana de 2 meses para admins.
+- Pantalla principal del chofer con sus próximos viajes de todas sus agencias.
+- Aviso al cliente con los datos del viaje (primero manual; el envío automático es de la etapa 3).
 
 ### 3. Después
 
