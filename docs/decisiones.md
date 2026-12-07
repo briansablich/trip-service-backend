@@ -82,3 +82,13 @@ haya datos reales, solo migraciones nuevas con Flyway.
 Se construyen primero Flyway, Testcontainers y los tests que congelan el comportamiento
 actual, porque el login real y el modelo nuevo cambian las respuestas y rompen los
 scripts manuales. Los cálculos de plata se escriben primero como tests.
+
+## D20. Codificación `utf8mb4`
+La V1 de Flyway crea la base en `utf8mb4`, para soportar emojis y texto pegado de
+WhatsApp. Se decide ahora porque no hay datos reales.
+
+## D21. Datos de prueba aparte de las migraciones
+Los datos de prueba viven en un archivo separado que cargan los tests, no en las
+migraciones, para que producción nunca los reciba. Se corrigen al empezar la Fase 1
+(sin mezclar agencias, sin facturas repetidas, sin totales que no coinciden) y se
+vuelven a capturar los resultados de referencia.

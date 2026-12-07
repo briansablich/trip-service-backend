@@ -11,13 +11,19 @@ con migraciones nuevas (Flyway), sin editar las ya aplicadas.
 - Proponer el orden de arreglo. No cambiar código.
 
 ## Fase 1. Red de seguridad
-- Flyway: la migración V1 es el esquema actual.
-- Testcontainers con MySQL 8.4 (decidir si se quita `mysql.version` del `pom.xml`).
-- Tests que congelan el comportamiento actual de los GET y de las escrituras
-  principales. Reemplazan a `scripts/pruebas` y a la colección manual.
-- Orden estable en `/viaje/findpage` y en las rendiciones.
-- Credenciales de la base por variables de entorno (`DB_USER`, `DB_PASSWORD`).
-- GitHub Actions: compilar y correr tests en cada push y pull request.
+Una rama y un pedido por paso. Al terminar cada paso, mostrar el resultado y esperar
+aprobación antes del siguiente.
+1. Credenciales de la base por variables de entorno (`DB_USER`, `DB_PASSWORD`). Quitar
+   el `System.out` y el hash impreso en `UsuarioService` (S4, no cambia respuestas).
+2. Corregir los datos de prueba (E6, A5) y volver a capturar la referencia.
+3. Flyway: V1 = esquema actual, incluido el procedure, en `utf8mb4`.
+4. Testcontainers con MySQL 8.4; decidir si se quita `mysql.version` del `pom.xml`.
+5. Tests que congelan el comportamiento actual, incluidos los casos marcados en
+   `docs/pruebas.md`. Más tests que confirmen o descarten V6, V7, A3 (`findByDni` con
+   DNI vacío) y U2.
+6. Orden estable (V15, P7).
+7. GitHub Actions.
+Los scripts `capturar` y `comparar` se retiran cuando existan los tests del paso 5.
 
 ## Fase 2. Seguridad y aislamiento
 - Login real y `SecurityConfig` que exija autenticación.
