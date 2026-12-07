@@ -17,16 +17,19 @@ Maven no hace falta instalarlo: el proyecto incluye el wrapper (`mvnw`).
 
 ## Base de datos
 
-> `db/01-schema.sql` **borra y vuelve a crear** la base `tripServiceDB`.
+El esquema lo crea **Flyway** al levantar la aplicación, con las migraciones de
+`src/main/resources/db/migration/` (tablas, procedimiento y datos fijos: provincias,
+roles y tipos de vehículo). Solo hay que crear la base vacía:
 
-Ejecutar en este orden, desde MySQL Workbench o la consola:
+```sql
+CREATE DATABASE tripServiceDB CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+```
 
-| Script | Contenido |
-|---|---|
-| `db/01-schema.sql` | Tablas y restricciones |
-| `db/02-functions.sql` | Procedimientos almacenados |
-| `db/03-datos-fijos.sql` | Provincias, roles y tipos de vehículo |
-| `db/04-datos-prueba.sql` | Datos de ejemplo (opcional) |
+Si la base ya tiene tablas creadas sin Flyway, la aplicación no arranca: hay que
+borrarla y crearla vacía (mientras solo haya datos de prueba).
+
+Datos de ejemplo (opcional): con la aplicación levantada al menos una vez, ejecutar
+`db/04-datos-prueba.sql`.
 
 ## Configuración
 
@@ -78,10 +81,10 @@ completo, con la copia y restauración de la base, está en [`docs/pruebas.md`](
 ## Estructura
 
 ```
-db/                  scripts SQL
+db/                  datos de prueba
 docs/                reglas de negocio, pendientes, pruebas y pantallas
 postman/             colecciones de Postman
 scripts/pruebas/     captura y comparación de respuestas de la API
 src/main/java/       código de la aplicación
-src/main/resources/  configuración
+src/main/resources/  configuración y migraciones (db/migration)
 ```

@@ -79,8 +79,8 @@ un test en la Fase 1.
   `anyRequest().permitAll()`).
 - **Dominio:** tres roles con permisos distintos; el chofer solo ve lo suyo; el admin,
   los últimos 2 meses; solo el dueño crea usuarios (`dominio.md:47-73`, D11).
-- **Decisión:** mecanismo de autenticación (sesión o token, por ejemplo JWT). De eso
-  depende si CSRF puede quedar desactivado.
+- **Decisión:** resuelta en D22: JWT con JJWT, sin sesión; CSRF puede quedar
+  desactivado.
 
 ### S2. El login responde 201 aunque la clave sea incorrecta — Alta
 - **Evidencia:** `Controller/UsuarioController.java:22-26` ignora el `boolean` de
@@ -101,8 +101,7 @@ un test en la Fase 1.
 ### S4. Se imprime el hash de la contraseña — Alta
 - **Evidencia:** `Service/Usuario/UsuarioService.java:28`; además `:36` usa `System.out`.
 - **Dominio:** `CLAUDE.md`: nunca loguear contraseñas ni hashes.
-- **Decisión:** el plan lo pone en la Fase 2. Es una línea y no cambia ninguna
-  respuesta de la API: ¿lo adelantamos a la Fase 1 o respetamos el orden?
+- **Decisión:** se adelantó a la Fase 1, paso 1. Resuelto.
 
 ### S5. La API devuelve datos personales de más — Alta
 - **Evidencia:** `Dto/ViajeDto.java:28-29` incrusta el `ChoferDto` y el `ClienteDto`

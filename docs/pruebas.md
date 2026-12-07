@@ -11,8 +11,12 @@ tu línea base. Avisá si la diferencia parece un error de esta guía.
 
 > Usar solo con la base local de pruebas: estos pasos la borran.
 
-1. Cargar la base desde cero con los scripts de `db/`, en orden (01 a 04).
-2. Guardar una copia de ese estado. En PowerShell, desde la raíz del proyecto:
+1. Borrar la base y crearla vacía:
+   `DROP DATABASE IF EXISTS tripServiceDB; CREATE DATABASE tripServiceDB CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;`
+2. Levantar la aplicación una vez: Flyway crea las tablas, el procedimiento y los datos
+   fijos. Detenerla.
+3. Cargar `db/04-datos-prueba.sql`.
+4. Guardar una copia de ese estado. En PowerShell, desde la raíz del proyecto:
 
 ```powershell
 mkdir scripts\pruebas\resultados -Force
