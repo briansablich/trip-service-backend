@@ -22,7 +22,6 @@
     ],
     "deny": [
       "Read(./.env)",
-      "Read(./src/main/resources/application.properties)",
       "Bash(git push --force*)",
       "Bash(git push -f *)",
       "Bash(rm -rf *)",
