@@ -191,7 +191,9 @@ uno de los dos:
 - Es **de un chofer** y se hace eligiendo viaje por viaje.
 - El **total lo calcula el sistema** desde los movimientos; nunca llega del pedido.
 - Un viaje se puede rendir una sola vez. Una vez rendido, **no se puede modificar**.
-- Solo se rinden viajes cuyo cobro ya se resolvió (la empresa pagó, o se compensa).
+- Cobrado y rendido son independientes (D7). Lo normal es rendir viajes cuyo cobro ya
+  se resolvió (la empresa pagó, o se compensa), pero en casos menores se rinde un viaje
+  que el pagador todavía no abonó.
   **ABIERTO:** detalle exacto de qué viajes y qué estados entran.
 - **ABIERTO:** cómo anular o corregir una rendición (propuesta: no editar; revertir
   con una rendición compensatoria con fecha y autor).
