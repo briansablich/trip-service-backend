@@ -16,9 +16,9 @@ INSERT INTO DOMICILIOS (DIRECCION, LOCALIDAD, PROVINCIA, UBICACION, OBSERVACIONE
 VALUES
 ('Av. Corrientes 1234', 'CABA', 1, 'Lat:-34.6037, Long:-58.3816', 'Frente a la plaza', 1),
 ('Calle San Martín 456', 'Rosario', 2, 'Lat:-32.9468, Long:-60.6393', NULL, 1),
-('Ruta 9 Km 45', 'Campana', 3, NULL, 'Galpón grande', 2),
+('Ruta 9 Km 45', 'Campana', 3, NULL, 'Galpón grande', 1),
 ('Belgrano 789', 'Mendoza', 4, 'Lat:-32.8895, Long:-68.8458', NULL, 1),
-('Mitre 2345', 'Bahía Blanca', 5, NULL, 'Entrada por calle lateral', 3),
+('Mitre 2345', 'Bahía Blanca', 5, NULL, 'Entrada por calle lateral', 1),
 ('Av. Libertador 987', 'San Isidro', 6, 'Lat:-34.4721, Long:-58.5281', NULL, 1);
 
 -- Ahora 6 personas
@@ -34,11 +34,13 @@ VALUES
 ('Marta', 'Góz', '30200333');
 
 -- 3 choferes (Juan, María y Carlos)
+-- SALDO en 0: provisorio, sin regla de negocio. El saldo real se calcula desde los
+-- movimientos en la Fase 3.4 (D8); hoy el modelo no guarda quién cobró.
 INSERT INTO CHOFERES (PERSONA, VEHICULO, SALDO, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL)
 VALUES
-(1, 1, 1000.00, 'Chofer con experiencia en viajes ejecutivos', 1, TRUE, 1, '1160000001', 'juan.perez@mail.com'),
-(2, 2, 1500.50, 'Especialista en viajes largos', 1, TRUE, 2, '1160000002', 'maria.gomez@mail.com'),
-(3, 5, 750.75, 'Disponible solo en horario nocturno', 1, TRUE, 3, '1160000003', 'carlos.lopez@mail.com');
+(1, 1, 0.00, 'Chofer con experiencia en viajes ejecutivos', 1, TRUE, 1, '1160000001', 'juan.perez@mail.com'),
+(2, 2, 0.00, 'Especialista en viajes largos', 1, TRUE, 2, '1160000002', 'maria.gomez@mail.com'),
+(3, 5, 0.00, 'Disponible solo en horario nocturno', 1, TRUE, 3, '1160000003', 'carlos.lopez@mail.com');
 
 -- 3 clientes (Lucía, Pedro y Sofía), los dos primeros asociados a empresas
 INSERT INTO EMPRESAS (NOMBRE, DOMICILIO, CUIT, EMAIL, OBSERVACIONES, IDSISTEMA, ESTADO)
@@ -62,7 +64,7 @@ VALUES
     (1, 2, 'Premium', 3000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1002, 'Tarjeta', 1),
     (3, 3, 'Normal', 500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1003, 'Efectivo', 1),
     (1, 1, 'Normal', 1300.00, 150.00, 'FINALIZADO', NOW(), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
-    (1, 3, 'Normal', 1800.00, 150.00, 'FINALIZADO', DATE_ADD(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
+    (1, 3, 'Normal', 1800.00, 150.00, 'FINALIZADO', DATE_ADD(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 1017, 'Efectivo', 1),
     (2, 2, 'Premium', 2000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1005, 'Tarjeta', 1),
     (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1006, 'Efectivo', 1),
     (2, 1, 'Premium', 2800.00, 280.00, 'ASIGNADO', NOW(), NOW(), NOW(), 1, 1007, 'Tarjeta', 1),
@@ -76,10 +78,13 @@ VALUES
     (3, 4, 'Normal', 1100.00, 110.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 5 HOUR), NOW(), NOW(), 0, 1015, 'Efectivo', 1),
     (2, 2, 'Premium', 3100.00, 310.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1016, 'Transferencia', 1);
     
-INSERT INTO RENDICIONESXCHOFER 
+-- TOTALRENDIDO provisorio, sin regla de negocio: suma de los importes de los viajes
+-- rendidos (1, 2 y 4): 1500.00 + 3000.50 + 1300.00 = 5800.50. El total real lo
+-- calcula el sistema en la Fase 3.4 (D8).
+INSERT INTO RENDICIONESXCHOFER
     (CHOFER, FECHAHORACREACION, FECHAHORAACTUALIZACION, TOTALRENDIDO, OBSERVACIONES, IDSISTEMA)
 VALUES
-    (1, NOW(), NOW(), 19900.00,'SIN OBSERVACIONES', 1);
+    (1, NOW(), NOW(), 5800.50,'SIN OBSERVACIONES', 1);
     
 INSERT INTO RENDICIONXVIAJES
 	(VIAJE, IDRENDICION, IDSISTEMA)
