@@ -94,10 +94,10 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 
 - Multi-sistema: cada dato pertenece a un sistema (`IDSISTEMA`). Toda consulta
   nueva debe filtrar por sistema. Las existentes todavía no lo hacen.
-- El esquema se define en `db/` y `ddl-auto=none`. Si cambia una entidad, cambiar
-  también el SQL.
-- IMPORTANTE: `db/01-schema.sql` borra la base completa. No ejecutar scripts
-  contra ninguna base sin confirmación.
+- El esquema se define en las migraciones de Flyway
+  (`src/main/resources/db/migration/`) y `ddl-auto=none`. Si cambia una entidad, agregar
+  una migración nueva; nunca editar una ya aplicada.
+- IMPORTANTE: no ejecutar scripts ni migraciones contra ninguna base sin confirmación.
 - No subir credenciales al repositorio.
 - Datos de pasajeros (teléfonos, direcciones, ubicaciones) son datos personales: no
   loguearlos ni devolverlos de más en la API.
@@ -110,7 +110,7 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 
 - El SQL crea las tablas en mayúsculas (`tripServiceDB`) y las entidades usan
   minúsculas (`tripservicedb`). En Windows funciona; en Linux o Docker puede fallar.
-- `findViajesRendidos` depende del procedure de `db/02-functions.sql`.
+- `findViajesRendidos` depende del procedure `GetViajesRendidos` (migración V1).
 - `pom.xml` fija `mysql.version` en 9.2.0 porque el driver 26.x de Spring Boot 4.2
   no soporta MySQL 8.0. Con MySQL 8.4 o superior se puede quitar.
 - `capturar.ps1` guarda sus resultados en `scripts/pruebas/resultados/`, que no se

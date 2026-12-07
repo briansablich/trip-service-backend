@@ -1,4 +1,4 @@
-USE tripServiceDB;
+-- V2: datos fijos (provincias, tipos de vehiculo y roles), de db/03-datos-fijos.sql.
 INSERT INTO PROVINCIAS (IDPROVINCIA, NOMBRE) VALUES
 (1, 'CABA'),
 (2, 'Buenos Aires'),
