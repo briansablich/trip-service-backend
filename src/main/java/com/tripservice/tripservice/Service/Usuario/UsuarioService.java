@@ -4,10 +4,12 @@ import com.tripservice.tripservice.Dto.UsuarioDto;
 import com.tripservice.tripservice.Entity.Usuario;
 import com.tripservice.tripservice.Mapper.UsuarioMapper;
 import com.tripservice.tripservice.Repository.UsuarioRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class UsuarioService implements IUsuarioService{
 
@@ -25,7 +27,6 @@ public class UsuarioService implements IUsuarioService{
     public void registrarUsuario(UsuarioDto dto) {
         Usuario u =  usuarioMapper.toEntity(dto);
         u.setContrasenia(passwordEncoder.encode(dto.getContrasenia())); //hasheo
-        System.out.println(u.getContrasenia()); //prueba
         usuarioRepository.save(u);
     }
 
@@ -33,7 +34,7 @@ public class UsuarioService implements IUsuarioService{
     public boolean loguear(String email, String contraseniaIngresada) {
         Usuario u = (Usuario) usuarioRepository.findByEmail(email);
         if (u == null) {
-            System.out.println("Usuario no encontrado");
+            log.debug("Login rechazado: usuario no encontrado");
             return false;
         } else return passwordEncoder.matches(contraseniaIngresada, u.getContrasenia());
     }
