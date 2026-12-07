@@ -1,8 +1,8 @@
 USE tripServiceDB;
 INSERT INTO SISTEMA (IDSISTEMA, NOMBRE, ESTADO) VALUES
-(1, 'ROCKY', TRUE),
-(2, 'BRIAN', TRUE),
-(3, 'ESTEFI', TRUE);
+(1, 'AGENCIA 1', TRUE),
+(2, 'AGENCIA 2', TRUE),
+(3, 'AGENCIA 3', TRUE);
 
 INSERT INTO VEHICULOS (TIPO, MODELO, NOMBREMODELO, MARCA, PATENTE, TAXI, IDSISTEMA, ESTADO) VALUES
 (1, 2020, 'FIESTA', 'FORD', 'ABC123', TRUE, 1, TRUE),
@@ -15,11 +15,11 @@ INSERT INTO VEHICULOS (TIPO, MODELO, NOMBREMODELO, MARCA, PATENTE, TAXI, IDSISTE
 INSERT INTO DOMICILIOS (DIRECCION, LOCALIDAD, PROVINCIA, UBICACION, OBSERVACIONES, IDSISTEMA)
 VALUES
 ('Av. Corrientes 1234', 'CABA', 1, 'Lat:-34.6037, Long:-58.3816', 'Frente a la plaza', 1),
-('Calle San Martín 456', 'Rosario', 2, 'Lat:-32.9468, Long:-60.6393', NULL, 1),
-('Ruta 9 Km 45', 'Campana', 3, NULL, 'Galpón grande', 1),
-('Belgrano 789', 'Mendoza', 4, 'Lat:-32.8895, Long:-68.8458', NULL, 1),
-('Mitre 2345', 'Bahía Blanca', 5, NULL, 'Entrada por calle lateral', 1),
-('Av. Libertador 987', 'San Isidro', 6, 'Lat:-34.4721, Long:-58.5281', NULL, 1);
+('Calle San Martín 456', 'Rosario', 20, 'Lat:-32.9468, Long:-60.6393', NULL, 1),
+('Ruta 9 Km 45', 'Campana', 2, NULL, 'Galpón grande', 1),
+('Belgrano 789', 'Mendoza', 12, 'Lat:-32.8895, Long:-68.8458', NULL, 1),
+('Mitre 2345', 'Bahía Blanca', 2, NULL, 'Entrada por calle lateral', 1),
+('Av. Libertador 987', 'San Isidro', 2, 'Lat:-34.4721, Long:-58.5281', NULL, 1);
 
 -- Ahora 6 personas
 INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI)
@@ -60,11 +60,11 @@ VALUES
 INSERT INTO VIAJES 
     (CHOFER, CLIENTE, TIPOVIAJE, IMPORTE, COMISION, ESTADO, FECHAHORAVIAJE, FECHAHORACREACION, FECHAHORAACTUALIZACION, PAGADO, FACTURA, MEDIODEPAGO, IDSISTEMA)
 VALUES
-    (1, 1, 'Normal', 1500.00, 150.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1001, 'Efectivo', 1),
+    (1, 1, 'Normal', 1500.00, 150.00, 'ASIGNADO', DATE_SUB(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1001, 'Efectivo', 1),
     (1, 2, 'Premium', 3000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1002, 'Tarjeta', 1),
     (3, 3, 'Normal', 500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1003, 'Efectivo', 1),
     (1, 1, 'Normal', 1300.00, 150.00, 'FINALIZADO', NOW(), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
-    (1, 3, 'Normal', 1800.00, 150.00, 'FINALIZADO', DATE_ADD(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 1017, 'Efectivo', 1),
+    (1, 3, 'Normal', 1800.00, 150.00, 'FINALIZADO', DATE_SUB(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 1017, 'Efectivo', 1),
     (2, 2, 'Premium', 2000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1005, 'Tarjeta', 1),
     (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1006, 'Efectivo', 1),
     (2, 1, 'Premium', 2800.00, 280.00, 'ASIGNADO', NOW(), NOW(), NOW(), 1, 1007, 'Tarjeta', 1),
