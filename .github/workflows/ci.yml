@@ -1,0 +1,41 @@
+# Compila y corre todos los tests (Fase 1, paso 7).
+# Los tests levantan su propio MySQL 8.4 con Testcontainers: el runner ya trae Docker.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Si llega un push nuevo a la misma rama, se cancela la corrida anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Compilar y testear
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Compilar y correr los tests
+        run: ./mvnw -B clean verify
+
+      - name: Guardar los reportes de los tests si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-de-tests
+          path: target/surefire-reports/
+          retention-days: 7

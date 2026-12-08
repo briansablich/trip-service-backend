@@ -22,7 +22,7 @@ aprobación antes del siguiente.
    `docs/pruebas.md`. Más tests que confirmen o descarten V6, V7, A3 (`findByDni` con
    DNI vacío) y U2.
 6. Orden estable (V15, P7).
-7. GitHub Actions.
+7. GitHub Actions: en cada pull request y en cada push a `main`.
 Los scripts `capturar` y `comparar` se retiran cuando existan los tests del paso 5. Hecho en el paso 5,
 con la colección `pruebas-manuales`.
 

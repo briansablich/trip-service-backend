@@ -18,6 +18,13 @@ la colección de Postman `pruebas-manuales`, que se retiraron en la Fase 1 (paso
 - Corren con la zona horaria `America/Argentina/Buenos_Aires` (configurada en el
   `pom.xml`), así el resultado no depende de la máquina.
 
+## En GitHub
+
+`.github/workflows/ci.yml` corre `./mvnw -B clean verify` en cada pull request y en cada
+push a `main`, en Linux con Java 25. Si algo falla, los reportes quedan como artefacto
+`reportes-de-tests` en la corrida (7 días). La protección de `main` exige que pase antes
+de mergear.
+
 ## Qué cubren
 
 | Clase | Qué prueba |
