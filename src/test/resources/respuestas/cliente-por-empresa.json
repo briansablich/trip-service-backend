@@ -29,33 +29,8 @@
       "observaciones": "Cliente VIP",
       "id": 1,
       "empresa": {
-        "estado": true,
-        "domicilio": {
-          "ubicacion": "Lat:-34.6037, Long:-58.3816",
-          "direccion": "Av. Corrientes 1234",
-          "observaciones": "Frente a la plaza",
-          "localidad": "CABA",
-          "id": 1,
-          "provincia": {
-            "id": 1,
-            "nombre": "CABA"
-          },
-          "idsistema": {
-            "estado": true,
-            "id": 1,
-            "nombre": "AGENCIA 1"
-          }
-        },
-        "cuit": "30-12345678-9",
-        "observaciones": "Cliente corporativo",
         "id": 1,
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        },
-        "nombre": "Empresa Uno",
-        "email": "contacto@empresauno.com"
+        "nombre": "Empresa Uno"
       },
       "idsistema": {
         "estado": true,
@@ -92,33 +67,8 @@
       "observaciones": "Cliente Bueno",
       "id": 4,
       "empresa": {
-        "estado": true,
-        "domicilio": {
-          "ubicacion": "Lat:-34.6037, Long:-58.3816",
-          "direccion": "Av. Corrientes 1234",
-          "observaciones": "Frente a la plaza",
-          "localidad": "CABA",
-          "id": 1,
-          "provincia": {
-            "id": 1,
-            "nombre": "CABA"
-          },
-          "idsistema": {
-            "estado": true,
-            "id": 1,
-            "nombre": "AGENCIA 1"
-          }
-        },
-        "cuit": "30-12345678-9",
-        "observaciones": "Cliente corporativo",
         "id": 1,
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        },
-        "nombre": "Empresa Uno",
-        "email": "contacto@empresauno.com"
+        "nombre": "Empresa Uno"
       },
       "idsistema": {
         "estado": true,

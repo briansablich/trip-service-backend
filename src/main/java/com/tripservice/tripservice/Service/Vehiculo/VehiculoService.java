@@ -4,13 +4,14 @@ import com.tripservice.tripservice.Repository.ChoferRepository;
 import com.tripservice.tripservice.Config.Permisos;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Exception.ResourceNotFoundException;
-import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
 import com.tripservice.tripservice.Entity.Vehiculo;
 import com.tripservice.tripservice.Mapper.VehiculoMapper;
 import com.tripservice.tripservice.Repository.VehiculoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -72,7 +73,8 @@ class VehiculoService implements IVehiculoService{
             vehiculoDto.setEstado(!vehiculoDto.getEstado());
             this.save(vehiculoDto);
             return true;
-        } else return false;
+        }
+        throw new ResourceNotFoundException("No existe el vehículo con el id: " + id);
     }
 
     @Override
@@ -82,17 +84,13 @@ class VehiculoService implements IVehiculoService{
             vehiculoDto.setEstado(!vehiculoDto.getEstado());
             this.save(vehiculoDto);
             return true;
-        } else return false;
+        }
+        throw new ResourceNotFoundException("No existe el vehículo con la patente: " + patente);
     }
 
     @Override
-    public List<VehiculoDto> findAll() {
-        List<Vehiculo> list = this.vehiculoRepository.findAll();
-        List<VehiculoDto> listDto = new ArrayList<>();
-        for (Vehiculo v : list) {
-            listDto.add(vehiculoMapper.toDto(v));
-        }
-        return listDto;
+    public Page<VehiculoDto> findPage(Pageable pageable) {
+        return vehiculoRepository.findAllByOrderByIdAsc(pageable).map(vehiculoMapper::toDto);
     }
 
     @Override

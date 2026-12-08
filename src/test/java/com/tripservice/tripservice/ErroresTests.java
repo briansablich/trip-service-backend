@@ -1,9 +1,13 @@
 package com.tripservice.tripservice;
 
+import com.tripservice.tripservice.Exception.ManejadorDeErrores;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.mock.web.MockHttpServletRequest;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -50,10 +54,21 @@ class ErroresTests extends PruebaApi {
                 "El método DELETE no está permitido en esta ruta.", "/viaje/getporid/1");
     }
 
-    /** Un error no previsto (aquí, la clave foránea al borrar un viaje rendido) no muestra detalles internos. */
+    /**
+     * Un error no previsto no muestra detalles internos. Ya no queda en la API un caso que lo
+     * provoque a propósito (el borrado de viajes se quitó en la Fase 2, paso 5), así que se
+     * llama al manejador directamente.
+     */
     @Test
     void errorInternoSinDetalles() throws JSONException {
-        problema(delete("/viaje/deleteporid/2"), 500, "Error interno", "Ocurrió un error interno.",
-                "/viaje/deleteporid/2");
+        MockHttpServletRequest pedido = new MockHttpServletRequest("GET", "/viaje/getporid/1");
+        ResponseEntity<ProblemDetail> r = new ManejadorDeErrores()
+                .errorNoPrevisto(new IllegalStateException("detalle interno que no debe salir"), pedido);
+
+        assertThat(r.getStatusCode().value()).isEqualTo(500);
+        assertThat(r.getBody().getTitle()).isEqualTo("Error interno");
+        assertThat(r.getBody().getDetail()).isEqualTo("Ocurrió un error interno.");
+        assertThat(r.getBody().getInstance()).hasToString("/viaje/getporid/1");
+        assertThat(r.getBody().getProperties()).isNullOrEmpty();
     }
 }

@@ -11,7 +11,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/rendicionxchofer")
@@ -21,12 +20,6 @@ public class RendicionxchoferController {
 
     public RendicionxchoferController(IRendicionService rendicionService) {
         this.rendicionService = rendicionService;
-    }
-
-    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/getall")
-    public ResponseEntity<List<RendicionesxchoferDto>> rendicionxchoferAll(){
-        return ResponseEntity.ok(rendicionService.findAll());
     }
 
     @PreAuthorize(Permisos.CUALQUIER_ROL)

@@ -37,7 +37,6 @@ class ConsultasGetTests extends PruebaApi {
 
     static Stream<Arguments> consultas() {
         return Stream.of(
-                arguments("viaje-findall", "/viaje/findall", CON_ORDEN),
                 arguments("viaje-findpage", "/viaje/findpage", CON_ORDEN),
                 arguments("viaje-findpage-pagina1", "/viaje/findpage?page=1", CON_ORDEN),
                 arguments("viaje-entre-fechas", "/viaje/getentrefecha/2000-01-01/2100-01-01?size=50", CON_ORDEN),
@@ -51,7 +50,6 @@ class ConsultasGetTests extends PruebaApi {
                 arguments("viaje-rendidos-chofer1", "/viaje/getallrendicionporchofer/1/true", CON_ORDEN),
                 arguments("viaje-sin-rendir-chofer1", "/viaje/getallrendicionporchofer/1/false", CON_ORDEN),
                 arguments("viaje-sin-rendir-chofer2", "/viaje/getallrendicionporchofer/2/false", CON_ORDEN),
-                arguments("chofer-getall", "/chofer/getall", CON_ORDEN),
                 arguments("chofer-getpage", "/chofer/getpage", CON_ORDEN),
                 arguments("chofer-por-id", "/chofer/getporid/1", CON_ORDEN),
                 arguments("chofer-por-id-inexistente", "/chofer/getporid/9999", CON_ORDEN),
@@ -60,15 +58,14 @@ class ConsultasGetTests extends PruebaApi {
                 arguments("cliente-por-id-inexistente", "/cliente/getporid/9999", CON_ORDEN),
                 arguments("cliente-por-empresa", "/cliente/getporempresa/1", CON_ORDEN),
                 arguments("cliente-empresa-inexistente", "/cliente/getporempresa/9999", CON_ORDEN),
-                arguments("empresa-getall", "/empresa/getall", CON_ORDEN),
+                arguments("empresa-getpage", "/empresa/getpage", CON_ORDEN),
                 arguments("empresa-por-id", "/empresa/getporid/1", CON_ORDEN),
                 arguments("empresa-por-id-inexistente", "/empresa/getporid/9999", CON_ORDEN),
-                arguments("vehiculo-getall", "/vehiculo/getall", CON_ORDEN),
+                arguments("vehiculo-getpage", "/vehiculo/getpage", CON_ORDEN),
                 arguments("vehiculo-por-id", "/vehiculo/getporid/2", CON_ORDEN),
                 arguments("vehiculo-por-id-inexistente", "/vehiculo/getporid/9999", CON_ORDEN),
                 arguments("vehiculo-por-patente", "/vehiculo/getporpatente/GHI789", CON_ORDEN),
                 arguments("vehiculo-por-tipo", "/vehiculo/getportipo?tipo=1", CON_ORDEN),
-                arguments("rendicion-getall", "/rendicionxchofer/getall", CON_ORDEN),
                 arguments("rendicion-findpage", "/rendicionxchofer/findpage", CON_ORDEN),
                 arguments("rendicion-por-id", "/rendicionxchofer/getporid/1", CON_ORDEN),
                 arguments("rendicion-por-id-inexistente", "/rendicionxchofer/getporid/9999", CON_ORDEN),

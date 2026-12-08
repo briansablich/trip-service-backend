@@ -8,12 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 
 @Repository
 public interface RendicionesxchoferRepository extends JpaRepository<Rendicionesxchofer, Long>, JpaSpecificationExecutor<Rendicionesxchofer> {
     // Más recientes primero, con desempate por id (P7).
     Page<Rendicionesxchofer> findAllByOrderByFechaHoraActualizacionDescIdDesc(Pageable pageable);
     Page<Rendicionesxchofer> findByChoferOrderByFechaHoraActualizacionDescIdDesc(Chofer chofer, Pageable pageable);
-    List<Rendicionesxchofer> findAllByOrderByFechaHoraActualizacionDescIdDesc();
 }

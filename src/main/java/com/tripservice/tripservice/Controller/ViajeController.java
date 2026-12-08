@@ -25,12 +25,6 @@ class ViajeController {
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/findall")
-    public ResponseEntity<List<ViajeDto>> findAll() {
-        return ResponseEntity.ok(viajeService.findAll());
-    }
-
-    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/findpage")
     public ResponseEntity<Page<ViajeDto>> getViajes(@PageableDefault(page = 0, size = 10) Pageable pageable) {
         return ResponseEntity.ok(viajeService.findPageOrderByFechahoraviaje(pageable));
@@ -71,14 +65,6 @@ class ViajeController {
     @GetMapping("/getporid/{id}")
     public ResponseEntity<ViajeDto> findById(@PathVariable Long id) {
         return ResponseEntity.ok(viajeService.findById(id));
-    }
-
-    @PreAuthorize(Permisos.DUENIO)
-    @DeleteMapping("/deleteporid/{id}")
-    public ResponseEntity<Void> deleteViajeById(@PathVariable Long id) {
-        viajeService.deleteById(id);
-        // 204 No Content es el estándar para borrado exitoso
-        return ResponseEntity.noContent().build();
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN + " or @permisos.esSuFicha(#idchofer)")

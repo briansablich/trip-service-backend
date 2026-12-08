@@ -111,7 +111,15 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** `CLAUDE.md`: nunca loguear contraseñas ni hashes.
 - **Decisión:** se adelantó a la Fase 1, paso 1. Resuelto.
 
-### S5. La API devuelve datos personales de más — Alta
+### S5. La API devuelve datos personales de más — Alta (resuelto en la Fase 2)
+- **Resuelto (Fase 2, paso 5):** un viaje muestra del chofer solo `id`, `nombres` y
+  `apellidos`, y del cliente lo mismo más la empresa (`id` y `nombre`). La rendición
+  muestra el chofer igual, y el cliente, su empresa como `{id, nombre}`. Los pedidos
+  siguen mandando `{"id": N}`. Se quitaron `/viaje/findall`, `/chofer/getall`,
+  `/empresa/getall`, `/vehiculo/getall` y `/rendicionxchofer/getall`; se agregaron
+  `/empresa/getpage` y `/vehiculo/getpage`. Test: `FichasTests.DatosPersonalesEnViajes`.
+  Quedan para la Fase 4 los DTOs por pantalla (por ejemplo, el teléfono del pasajero
+  cuando haya datos del servicio).
 - **Evidencia:** `Dto/ViajeDto.java:28-29` incrusta el `ChoferDto` y el `ClienteDto`
   completos (DNI, teléfono, email y domicilio: `Dto/ChoferDto.java:22-30`,
   `Dto/ClienteDto.java:21-28`). `/viaje/findall` (`Controller/ViajeController.java:25-28`)
@@ -153,9 +161,17 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** el sistema sale siempre del usuario autenticado (`dominio.md:41-42`, D1).
 - **Decisión:** ninguna nueva; depende de S1.
 
-### A3. Personas y domicilios se reutilizan entre agencias y fichas — Alta
-- **En parte (Fase 2, paso 3):** los domicilios ya solo se reutilizan dentro de la misma
-  agencia. Las personas (sin `IDSISTEMA`) siguen compartiéndose por DNI: paso 5.
+### A3. Personas y domicilios se reutilizan entre agencias y fichas — Alta (resuelto)
+- **Resuelto (Fase 2, paso 5),** en `Service/Comun/DatosDeFicha.java`:
+  - Persona, al crear: se reusa solo si ya es chofer o cliente de la misma agencia con
+    ese DNI (`PersonaRepository.findDeLaAgenciaPorDni`, filtrada por `@TenantId` en las
+    subconsultas). Sin DNI siempre se crea una nueva. Al editar se actualiza la persona
+    de la ficha.
+  - Domicilio: nunca se modifica uno guardado. Al crear se guarda uno nuevo; al editar,
+    si no cambió se deja el mismo y, si cambió, se guarda uno nuevo.
+  - Tests: `FichasTests` y `ConfirmacionesAuditoriaTests.a3_…`. Efecto conocido: el alta
+    de un cliente repetido deja un domicilio suelto porque `ClienteService` no es
+    transaccional (E1, prueba p08).
 - **Evidencia:**
   - `PERSONAS` no tiene `IDSISTEMA` (`db/01-schema.sql:62-67`).
     `Service/Chofer/ChoferService.java:47-52` y `Service/Cliente/ClienteService.java:48-53`
@@ -230,7 +246,10 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 
 ## Viajes
 
-### V1. Los viajes se borran físicamente — Alta
+### V1. Los viajes se borran físicamente — Alta (resuelto)
+- **Resuelto (Fase 2, paso 5):** se quitó `DELETE /viaje/deleteporid/{id}` y
+  `ViajeService.deleteById`. Cancelar un viaje queda para la Fase 3.5. Test:
+  `EscriturasTests.Viaje.p27_borrarUnViajeYaNoEsPosible`.
 - **Evidencia:** `Service/Viaje/ViajeService.java:139-148` y
   `Controller/ViajeController.java:66-71`. Un viaje rendido no se borra solo porque lo
   impide la clave foránea de `RENDICIONXVIAJES` (prueba 28 de `docs/pruebas.md`).
@@ -428,7 +447,11 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** —
 - **Decisión:** confirmar que un alta nace activa (lo que dice el SQL).
 
-### B3. Queda un borrado físico de vehículos sin usar — Baja
+### B3. Queda un borrado físico de vehículos sin usar — Baja (resuelto)
+- **Resuelto (Fase 2, paso 5):** se quitó `VehiculoRepository.deleteByPatente`.
+  `/vehiculo/delete/{id}` y `/vehiculo/deleteporpatente/{patente}` (que solo activan o
+  desactivan) responden 404 si el vehículo no existe o es de otra agencia, en vez de
+  200 `false`. Renombrar esas rutas queda para la Fase 4 (`docs/pendientes.md`).
 - **Evidencia:** `Repository/VehiculoRepository.java:18` (`deleteByPatente`), y
   `ON DELETE CASCADE` de imágenes (`db/01-schema.sql:38`, `Entity/Imagenxvehiculo.java:23`).
 - **Dominio:** los vehículos no se borran (D10).

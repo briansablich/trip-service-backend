@@ -59,7 +59,11 @@ class EscriturasTests extends PruebaApi {
             assertThat(List.of(choferes(), personas(), domicilios())).containsExactly(4, 9, 7);
         }
 
-        /** Comportamiento actual incorrecto: queda la persona sin chofer (E1). */
+        /**
+         * Responde 500 (debería ser 400; E1, Fase 3). Desde la Fase 2, paso 5 el domicilio se inserta y
+         * falla dentro de la transacción del chofer: se deshace todo y ya no queda la persona
+         * sin chofer (antes, E1). El cuerpo pasa de {@code false} al error genérico.
+         */
         @Test
         void p03_domicilioSinProvincia() {
             Respuesta r = post("/chofer/guardar", """
@@ -69,8 +73,8 @@ class EscriturasTests extends PruebaApi {
                                    "idsistema": {"id": 1}},
                      "saldo": 0, "estado": true, "idsistema": {"id": 1}}""");
 
-            assertThat(r).isEqualTo(new Respuesta(500, "false"));
-            assertThat(List.of(choferes(), personas(), domicilios())).containsExactly(3, 9, 6);
+            assertThat(r.estado()).isEqualTo(500);
+            assertThat(List.of(choferes(), personas(), domicilios())).containsExactly(3, 8, 6);
         }
 
         @Test
@@ -126,6 +130,10 @@ class EscriturasTests extends PruebaApi {
             assertThat(List.of(clientes(), personas(), domicilios())).containsExactly(6, 9, 7);
         }
 
+        /**
+         * Comportamiento actual incorrecto: desde A3 (Fase 2, paso 5) el alta guarda un domicilio
+         * nuevo antes de fallar, y sin transacción queda suelto (E1, Fase 3).
+         */
         @Test
         void p08_mismoClienteRepetido() {
             post("/cliente/guardar", CLIENTE_NUEVO);
@@ -133,7 +141,7 @@ class EscriturasTests extends PruebaApi {
             Respuesta r = post("/cliente/guardar", CLIENTE_NUEVO);
 
             assertThat(r).isEqualTo(new Respuesta(500, "false"));
-            assertThat(List.of(clientes(), personas(), domicilios())).containsExactly(6, 9, 7);
+            assertThat(List.of(clientes(), personas(), domicilios())).containsExactly(6, 9, 8);
         }
 
         @Test
@@ -264,12 +272,13 @@ class EscriturasTests extends PruebaApi {
             assertThat(estadoVehiculo4()).isTrue();
         }
 
-        /** Comportamiento actual incorrecto: responde 200 en vez de 404 (E2). */
+        /** Corregido en la Fase 2, paso 5 (B3): antes respondía 200 false. */
         @Test
         void p19_vehiculoInexistente() {
             Respuesta r = delete("/vehiculo/delete/9999");
 
-            assertThat(r).isEqualTo(new Respuesta(200, "false"));
+            assertThat(r.estado()).isEqualTo(404);
+            assertThat(delete("/vehiculo/deleteporpatente/NOEXISTE").estado()).isEqualTo(404);
             assertThat(vehiculos()).isEqualTo(5);
         }
     }
@@ -389,28 +398,16 @@ class EscriturasTests extends PruebaApi {
             assertThat(viajesConFactura(9002)).isZero();
         }
 
-        /** Comportamiento actual incorrecto: el viaje se borra en vez de cancelarse (V1). */
+        /**
+         * V1, Fase 2, paso 5: los viajes no se borran (se cancelan). La ruta de borrado ya no
+         * existe; reemplaza a p27, p28 y p29.
+         */
         @Test
-        void p27_borrarViajeSinRendir() {
+        void p27_borrarUnViajeYaNoEsPosible() {
             Respuesta r = delete("/viaje/deleteporid/17");
 
-            assertThat(r).isEqualTo(new Respuesta(204, ""));
-            assertThat(viajeExiste(17)).isZero();
-        }
-
-        @Test
-        void p28_borrarViajeRendido() {
-            Respuesta r = delete("/viaje/deleteporid/2");
-
-            assertThat(r.estado()).isEqualTo(500);
-            assertThat(viajeExiste(2)).isEqualTo(1);
-        }
-
-        @Test
-        void p29_borrarViajeInexistente() {
-            Respuesta r = delete("/viaje/deleteporid/9999");
-
             assertThat(r.estado()).isEqualTo(404);
+            assertThat(viajeExiste(17)).isEqualTo(1);
             assertThat(contar("SELECT COUNT(*) FROM VIAJES")).isEqualTo(17);
         }
     }

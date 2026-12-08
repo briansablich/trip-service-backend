@@ -18,7 +18,5 @@ public interface IRendicionService {
     Page<RendicionesxchoferDto> findPage(Pageable pageable);
     Page<RendicionesxchoferDto> findByChoferId(Integer idChofer, Pageable pageable);
 
-    //find all
-    List<RendicionesxchoferDto> findAll();
 
 }

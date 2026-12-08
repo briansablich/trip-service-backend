@@ -11,5 +11,4 @@ public interface IChoferService {
     Boolean cambiarEstado (Integer id);
     ChoferDto findChoferById(Integer id);
     Page<ChoferDto> findPageChofers(Pageable page);
-    List<ChoferDto> findAllChofers();
 }

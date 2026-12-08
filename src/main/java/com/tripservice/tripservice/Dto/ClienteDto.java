@@ -19,7 +19,7 @@ import java.io.Serializable;
 public class ClienteDto implements Serializable {
     private Integer id;
     private PersonaDto persona;
-    private EmpresaDto empresa;
+    private EmpresaResumenDto empresa;
     private String observaciones;
     private Boolean estado = false;
     private SistemaDto idsistema;

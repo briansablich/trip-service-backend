@@ -15,7 +15,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/viaje/findall",
+              "raw": "http://localhost:8080/viaje/findpage",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -23,7 +23,7 @@
               "port": "8080",
               "path": [
                 "viaje",
-                "findall"
+                "findpage"
               ]
             }
           },
@@ -205,28 +205,6 @@
             }
           },
           "response": []
-        },
-        {
-          "name": "viajeDelete",
-          "id": "4fab3a61-5fde-4161-8e69-32762e99f00b",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/viaje/deleteporid/2",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "viaje",
-                "deleteporid",
-                "2"
-              ]
-            }
-          },
-          "response": []
         }
       ],
       "id": "768e5ba6-14a3-42ea-93d0-c73b8d60d110"
@@ -387,7 +365,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/chofer/getall",
+              "raw": "http://localhost:8080/chofer/getpage",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -395,7 +373,7 @@
               "port": "8080",
               "path": [
                 "chofer",
-                "getall"
+                "getpage"
               ]
             }
           },
@@ -489,14 +467,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "localhost:8080/vehiculo/getall",
+              "raw": "localhost:8080/vehiculo/getpage",
               "host": [
                 "localhost"
               ],
               "port": "8080",
               "path": [
                 "vehiculo",
-                "getall"
+                "getpage"
               ]
             }
           },
@@ -672,7 +650,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/empresa/getall",
+              "raw": "http://localhost:8080/empresa/getpage",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -680,7 +658,7 @@
               "port": "8080",
               "path": [
                 "empresa",
-                "getall"
+                "getpage"
               ]
             }
           },
@@ -773,7 +751,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/rendicionxchofer/getall",
+              "raw": "http://localhost:8080/rendicionxchofer/findpage",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -781,7 +759,7 @@
               "port": "8080",
               "path": [
                 "rendicionxchofer",
-                "getall"
+                "findpage"
               ]
             }
           },
