@@ -1,5 +1,7 @@
 package com.tripservice.tripservice.Service.Viaje;
 
+import com.tripservice.tripservice.Repository.EmpresaRepository;
+import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.Chofer;
 import com.tripservice.tripservice.Entity.Cliente;
@@ -27,13 +29,18 @@ import java.util.List;
 @Service
 class ViajeService implements IViajeService {
 
+    private final VerificadorDeAgencia verificador;
+
     private final ViajeRepository viajeRepository;
     private final ViajeMapper viajeMapper;
     private final ChoferRepository choferRepository;
     private final ClienteRepository clienteRepository;
+    private final EmpresaRepository empresaRepository;
 
     @Autowired
-    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository) {
+    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository, EmpresaRepository empresaRepository, VerificadorDeAgencia verificador) {
+        this.empresaRepository = empresaRepository;
+        this.verificador = verificador;
         this.viajeRepository = viajeRepository;
         this.viajeMapper = viajeMapper;
         this.choferRepository = choferRepository;
@@ -88,6 +95,9 @@ class ViajeService implements IViajeService {
 
     @Override
     public Page<ViajeDto> findByEmpresa(Integer idEmpresa, Pageable pageable) {
+        if (!empresaRepository.existsById(idEmpresa)) {
+            throw new ResourceNotFoundException("No existe la empresa con id: " + idEmpresa);
+        }
         // Validar empresa si es necesario
         return viajeRepository.findByEmpresa(idEmpresa, pageable).map(viajeMapper::toDto);
     }
@@ -102,12 +112,15 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    @Transactional(readOnly = false)
+    @Transactional(readOnly = true)
     public List<ViajeDto> findViajesRendidos(Integer idChofer, boolean incluir) {
         if (!choferRepository.existsById(idChofer)) {
             throw new ResourceNotFoundException("No existe el chofer con id: " + idChofer);
         }
-        return viajeRepository.getViajesRendidos(idChofer, incluir)
+        List<Viaje> viajes = incluir
+                ? viajeRepository.findRendidosByChofer(idChofer)
+                : viajeRepository.findSinRendirByChofer(idChofer);
+        return viajes
                 .stream()
                 .map(viajeMapper::toDto)
                 .toList();
@@ -124,6 +137,18 @@ class ViajeService implements IViajeService {
     @Override
     @Transactional
     public Boolean save(ViajeDto viajeDto) {
+        verificador.viajeAEditar(viajeDto.getId());
+        if (viajeDto.getChofer() != null) {
+            verificador.chofer(viajeDto.getChofer().getId());
+        }
+        if (viajeDto.getCliente() != null) {
+            verificador.cliente(viajeDto.getCliente().getId());
+        }
+        if (viajeDto.getDomiciliosxviajes() != null) {
+            viajeDto.getDomiciliosxviajes().stream()
+                    .filter(d -> d.getDomicilio() != null)
+                    .forEach(d -> verificador.domicilio(d.getDomicilio().getId()));
+        }
         // Es mejor dejar que las excepciones de BD (como FK violada)
         // suban para que el GlobalExceptionHandler las capture.
         try {

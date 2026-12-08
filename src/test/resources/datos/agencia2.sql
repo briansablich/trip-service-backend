@@ -1,0 +1,37 @@
+-- Agencia 2 (Fase 2, paso 3): un juego chico para probar que las agencias no se ven
+-- entre sí. Se carga después de db/04-datos-prueba.sql, solo en AislamientoTests y
+-- ConsultasGetConOtraAgenciaTests, para no cambiar ids ni conteos de los demás tests.
+-- Los ids de los comentarios suponen que 04 se cargó justo antes.
+-- El vehículo repite la patente DEF456 del vehículo 2 de la agencia 1 (A4).
+INSERT INTO VEHICULOS (TIPO, MODELO, NOMBREMODELO, MARCA, PATENTE, TAXI, IDSISTEMA, ESTADO) VALUES
+(2, 2020, 'ETIOS', 'TOYOTA', 'DEF456', FALSE, 2, TRUE);                        -- vehículo 6
+
+INSERT INTO DOMICILIOS (DIRECCION, LOCALIDAD, PROVINCIA, UBICACION, OBSERVACIONES, IDSISTEMA) VALUES
+('Calle Falsa 100', 'Córdoba', 5, NULL, NULL, 2);                             -- domicilio 7
+
+INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI) VALUES
+('Ana', 'Sosa', '40111222'),                                                   -- persona 9
+('Luis', 'Díaz', '40222333');                                                  -- persona 10
+
+INSERT INTO CHOFERES (PERSONA, VEHICULO, SALDO, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL) VALUES
+(9, 6, 0.00, 'Chofer de la agencia 2', 2, TRUE, 7, '1170000001', 'ana.sosa@mail.com');         -- chofer 4
+
+INSERT INTO EMPRESAS (NOMBRE, DOMICILIO, CUIT, EMAIL, OBSERVACIONES, IDSISTEMA, ESTADO) VALUES
+('Empresa Agencia Dos', 7, '30-11111111-1', 'info@empresaagencia2.com', NULL, 2, TRUE);      -- empresa 3
+
+INSERT INTO CLIENTES (PERSONA, EMPRESA, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL) VALUES
+(10, 3, 'Cliente de la agencia 2', 2, TRUE, 7, '1170000002', 'luis.diaz@mail.com');          -- cliente 6
+
+INSERT INTO VIAJES
+    (CHOFER, CLIENTE, TIPOVIAJE, IMPORTE, COMISION, ESTADO, FECHAHORAVIAJE, FECHAHORACREACION, FECHAHORAACTUALIZACION, PAGADO, FACTURA, MEDIODEPAGO, IDSISTEMA)
+VALUES
+    (4, 6, 'Normal', 5000.00, 1000.00, 'FINALIZADO', DATE_SUB(NOW(), INTERVAL 3 DAY), NOW(), NOW(), 1, 2001, 'Efectivo', 2),  -- viaje 18
+    (4, 6, 'Normal', 2500.00, 500.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 2002, 'Efectivo', 2);     -- viaje 19
+
+INSERT INTO RENDICIONESXCHOFER
+    (CHOFER, FECHAHORACREACION, FECHAHORAACTUALIZACION, TOTALRENDIDO, OBSERVACIONES, IDSISTEMA)
+VALUES
+    (4, NOW(), NOW(), 5000.00, 'Rendición de la agencia 2', 2);                -- rendición 2
+
+INSERT INTO RENDICIONXVIAJES (VIAJE, IDRENDICION, IDSISTEMA) VALUES
+    (18, 2, 2);

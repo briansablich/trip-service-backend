@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Chofer;
 
+import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Entity.Chofer;
 import com.tripservice.tripservice.Entity.Domicilio;
@@ -23,12 +24,15 @@ import java.util.Optional;
 @Service
 class ChoferService implements IChoferService {
 
+    private final VerificadorDeAgencia verificador;
+
     private final ChoferRepository choferRepository;
     private final ChoferMapper choferMapper;
     private final PersonaRepository personaRepository;
     private final DomicilioRepository domicilioRepository;
 
-    ChoferService(ChoferRepository choferRepository, ChoferMapper choferMapper, PersonaRepository personaRepository, DomicilioRepository domicilioRepository) {
+    ChoferService(ChoferRepository choferRepository, ChoferMapper choferMapper, PersonaRepository personaRepository, DomicilioRepository domicilioRepository, VerificadorDeAgencia verificador) {
+        this.verificador = verificador;
         this.choferRepository = choferRepository;
         this.choferMapper = choferMapper;
         this.personaRepository = personaRepository;
@@ -38,6 +42,10 @@ class ChoferService implements IChoferService {
     @Override
     @Transactional
     public Boolean save(ChoferDto choferDto) {
+        verificador.choferAEditar(choferDto.getId());
+        if (choferDto.getVehiculo() != null) {
+            verificador.vehiculo(choferDto.getVehiculo().getId());
+        }
         try {
             // 1. Mapear DTO a Entidad
             Chofer chofer = choferMapper.toEntity(choferDto);

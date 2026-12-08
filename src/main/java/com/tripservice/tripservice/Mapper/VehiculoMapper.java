@@ -8,13 +8,16 @@ import org.mapstruct.*;
         uses = {SistemaMapper.class, TiposVehiculoMapper.class})
 public interface VehiculoMapper {
 
-    @Mapping(source = "idsistema", target = "idsistema")
+    // La agencia no sale del pedido: la pone Hibernate con la del usuario (D1).
+    @Mapping(target = "idsistema", ignore = true)
+    @Mapping(target = "agencia", ignore = true)
     @Mapping(source = "tipo", target = "tipo")
-
     Vehiculo toEntity(VehiculoDto vehiculoDto);
 
     VehiculoDto toDto(Vehiculo vehiculo);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "idsistema", ignore = true)
+    @Mapping(target = "agencia", ignore = true)
     Vehiculo partialUpdate(VehiculoDto vehiculoDto, @MappingTarget Vehiculo vehiculo);
 }

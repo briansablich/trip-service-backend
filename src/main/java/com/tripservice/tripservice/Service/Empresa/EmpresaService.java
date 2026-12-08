@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Empresa;
 
+import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.EmpresaDto;
 import com.tripservice.tripservice.Entity.Domicilio;
 import com.tripservice.tripservice.Entity.Empresa;
@@ -17,12 +18,15 @@ import java.util.Optional;
 @Service
 public class EmpresaService implements IEmpresaService{
 
+    private final VerificadorDeAgencia verificador;
+
     private final EmpresaRepository empresaRepository;
     private final EmpresaMapper empresaMapper;
     private final DomicilioRepository domicilioRepository;
 
     @Autowired
-    public EmpresaService(EmpresaRepository empresaRepository, EmpresaMapper empresaMapper, DomicilioRepository domicilioRepository) {
+    public EmpresaService(EmpresaRepository empresaRepository, EmpresaMapper empresaMapper, DomicilioRepository domicilioRepository, VerificadorDeAgencia verificador) {
+        this.verificador = verificador;
         this.empresaRepository = empresaRepository;
         this.empresaMapper = empresaMapper;
         this.domicilioRepository = domicilioRepository;
@@ -30,6 +34,7 @@ public class EmpresaService implements IEmpresaService{
 
     @Override
     public Boolean save(EmpresaDto empresaDto) {
+        verificador.empresaAEditar(empresaDto.getId());
         try{
             Empresa empresa = empresaMapper.toEntity(empresaDto);
             if (empresa.getDomicilio() != null) {

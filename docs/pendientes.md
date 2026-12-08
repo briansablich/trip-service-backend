@@ -21,7 +21,7 @@
 
 ## Datos y reglas
 
-- [ ] Las consultas no filtran por sistema.
+- [x] Las consultas no filtran por sistema (`@TenantId`, Fase 2, paso 3).
 - [ ] La rendición no calcula el total ni valida el estado del viaje.
 - [ ] `ChoferService.save` atrapa excepciones y puede dejar datos a medias.
 - [ ] `Chofer.estado` es `false` por defecto en Java y `TRUE` en SQL.
@@ -54,7 +54,7 @@
 - [x] Migraciones con Flyway.
 - [x] Tests con Testcontainers.
 - [ ] Unificar mayúsculas de tablas y base entre SQL y entidades.
-- [ ] Reemplazar el procedure `GetViajesRendidos` por una consulta JPQL.
+- [x] Reemplazar el procedure `GetViajesRendidos` por una consulta JPQL (V4).
 - [x] Manejo global de errores (`ProblemDetail`).
 - [ ] Validaciones de los pedidos.
 - [ ] Paquetes por módulo.

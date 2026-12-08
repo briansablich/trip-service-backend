@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Rendicion;
 
+import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.RendicionesxchoferDto;
 import com.tripservice.tripservice.Dto.RendicionxviajeDto;
 import com.tripservice.tripservice.Entity.Chofer;
@@ -25,6 +26,8 @@ import java.util.List;
 @Service
 class RendicionService implements  IRendicionService {
 
+    private final VerificadorDeAgencia verificador;
+
     private final RendicionesxchoferRepository rendicionesxchoferRepository;
     private final RendicionesxchoferMapper rendicionesxchoferMapper;
     private final ChoferRepository choferRepository;
@@ -34,7 +37,8 @@ class RendicionService implements  IRendicionService {
     RendicionService(
             RendicionesxchoferRepository rendicionesxchoferRepository
             , RendicionesxchoferMapper rendicionesxchoferMapper
-            , ChoferRepository choferRepository, ViajeRepository viajeRepository, RendicionxviajeRepository rendicionxviajeRepository) {
+            , ChoferRepository choferRepository, ViajeRepository viajeRepository, RendicionxviajeRepository rendicionxviajeRepository, VerificadorDeAgencia verificador) {
+        this.verificador = verificador;
         this.rendicionesxchoferRepository = rendicionesxchoferRepository;
         this.rendicionesxchoferMapper = rendicionesxchoferMapper;
         this.choferRepository = choferRepository;
@@ -45,6 +49,13 @@ class RendicionService implements  IRendicionService {
     @Override
     @Transactional // Si falla un nexo, se borra la rendición principal
     public Boolean save(RendicionesxchoferDto dto) {
+        verificador.rendicionAEditar(dto.getId());
+        if (dto.getChofer() != null) {
+            verificador.chofer(dto.getChofer().getId());
+        }
+        if (dto.getViajesIds() != null) {
+            dto.getViajesIds().forEach(verificador::viaje);
+        }
         try {
             // 1. Mapear y guardar la Rendición Principal
             Rendicionesxchofer rendicion = rendicionesxchoferMapper.toEntity(dto);
@@ -73,7 +84,6 @@ class RendicionService implements  IRendicionService {
 
                 nexo.setViajes(viaje);
                 nexo.setIdrendicion(rendicionGuardada);
-                nexo.setIdsistema(rendicionGuardada.getIdsistema());
 
                 // 3. Guardar el nexo
                 rendicionxviajeRepository.save(nexo);

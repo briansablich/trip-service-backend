@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Vehiculo;
 
+import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Exception.ResourceNotFoundException;
 import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
@@ -16,11 +17,14 @@ import java.util.List;
 @Service
 class VehiculoService implements IVehiculoService{
 
+    private final VerificadorDeAgencia verificador;
+
     private final VehiculoRepository vehiculoRepository;
     private final VehiculoMapper vehiculoMapper;
 
     @Autowired
-    VehiculoService(VehiculoRepository vehiculoRepository, VehiculoMapper vehiculoMapper) {
+    VehiculoService(VehiculoRepository vehiculoRepository, VehiculoMapper vehiculoMapper, VerificadorDeAgencia verificador) {
+        this.verificador = verificador;
         this.vehiculoMapper = vehiculoMapper;
         this.vehiculoRepository = vehiculoRepository;
     }
@@ -83,6 +87,7 @@ class VehiculoService implements IVehiculoService{
 
     @Override
     public Boolean save(VehiculoDto vehiculoDto) {
+        verificador.vehiculoAEditar(vehiculoDto.getId());
         try{
             vehiculoRepository.save(vehiculoMapper.toEntity(vehiculoDto));
             return true;

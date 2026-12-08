@@ -308,11 +308,12 @@ class EscriturasTests extends PruebaApi {
             assertThat(rendiciones()).isEqualTo(1);
         }
 
+        /** Antes respondía 500; desde la Fase 2, paso 3, 400 con el viaje que falta. */
         @Test
         void p22_viajeInexistente() {
             Respuesta r = post("/rendicionxchofer/guardar", RENDICION.formatted(1, "100", "inexistente", "[9999]"));
 
-            assertThat(r.estado()).isEqualTo(500);
+            assertThat(r.estado()).isEqualTo(400);
             assertThat(rendiciones()).isEqualTo(1);
         }
 
