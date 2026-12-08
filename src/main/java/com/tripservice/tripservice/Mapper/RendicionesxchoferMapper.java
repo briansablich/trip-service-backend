@@ -3,8 +3,10 @@ package com.tripservice.tripservice.Mapper;
 import com.tripservice.tripservice.Dto.RendicionesxchoferDto;
 import com.tripservice.tripservice.Entity.Rendicionesxchofer;
 import com.tripservice.tripservice.Entity.Rendicionxviaje;
+import com.tripservice.tripservice.Entity.Viaje;
 import org.mapstruct.*;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -21,7 +23,11 @@ public interface RendicionesxchoferMapper {
     default List<Long> mapRendicionesToIds(Set<Rendicionxviaje> nexos) {
         if (nexos == null) return null;
         return nexos.stream()
-                .map(nexo -> nexo.getViajes().getId()) // Extraemos el ID del viaje
+                .map(Rendicionxviaje::getViajes)
+                // Orden cronológico por fecha del viaje, con desempate por id (P7)
+                .sorted(Comparator.comparing(Viaje::getFechahoraviaje, Comparator.nullsLast(Comparator.naturalOrder()))
+                        .thenComparing(Viaje::getId))
+                .map(Viaje::getId)
                 .collect(Collectors.toList());
     }
 

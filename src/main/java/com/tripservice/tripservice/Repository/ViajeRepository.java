@@ -18,7 +18,8 @@ import java.util.List;
 @Repository
 public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecificationExecutor<Viaje> {
     Page<Viaje> findByChofer(Chofer chofer, Pageable pageable);
-    Page<Viaje> findAllByOrderByFechahoraviajeDesc(Pageable pageable);
+    // Desempate por id: varios viajes pueden tener la misma fecha (V15).
+    Page<Viaje> findAllByOrderByFechahoraviajeDescIdDesc(Pageable pageable);
     Page<Viaje> findAllByCliente(Cliente cliente, Pageable pageable);
 
     @Query("SELECT v FROM Viaje v INNER JOIN Cliente c ON c.id = v.cliente.id WHERE c.empresa.id = :idempresa")

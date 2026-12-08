@@ -62,7 +62,7 @@ class ViajeService implements IViajeService {
 
     @Override
     public Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable) {
-        Page<Viaje> viajesPage = viajeRepository.findAllByOrderByFechahoraviajeDesc(pageable);
+        Page<Viaje> viajesPage = viajeRepository.findAllByOrderByFechahoraviajeDescIdDesc(pageable);
         // En paginación, si la página está vacía no solemos lanzar excepción,
         // simplemente devolvemos la página vacía para que el front lo maneje.
         return viajesPage.map(viajeMapper::toDto);
