@@ -12,9 +12,12 @@
 
 ## Seguridad
 
-- [ ] `/usuario/loguear` ignora el resultado y responde 201 aunque falle.
-- [ ] `SecurityConfig` permite todas las peticiones.
-- [ ] `UsuarioService.registrarUsuario` imprime el hash de la contraseña.
+- [x] `/usuario/loguear` ignora el resultado y responde 201 aunque falle.
+- [x] `SecurityConfig` permite todas las peticiones (JWT, Fase 2, paso 2).
+- [x] `UsuarioService.registrarUsuario` imprime el hash de la contraseña.
+- [ ] Límite de intentos de login (fuerza bruta).
+- [ ] Cambiar la contraseña propia y recuperar la contraseña olvidada.
+- [ ] Borrar las filas viejas de `SESIONES` (anuladas o vencidas) cada tanto.
 
 ## Datos y reglas
 

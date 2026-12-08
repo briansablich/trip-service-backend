@@ -3,7 +3,8 @@
 API REST para la gestión de viajes: choferes, vehículos, clientes, empresas,
 comisiones y rendiciones.
 
-**Estado:** en desarrollo. Todavía no tiene autenticación; no exponerla en producción.
+**Estado:** en desarrollo. Tiene login con JWT, pero todavía no separa los datos por
+agencia ni los permisos por rol (Fase 2 de `docs/plan.md`); no exponerla en producción.
 
 **Tecnología:** Java 25, Spring Boot 4.2, MySQL 8, MapStruct, Lombok y Maven.
 
@@ -30,7 +31,10 @@ Si la base ya tiene tablas creadas sin Flyway, la aplicación no arranca: hay qu
 borrarla y crearla vacía (mientras solo haya datos de prueba).
 
 Datos de ejemplo (opcional): con la aplicación levantada al menos una vez, ejecutar
-`db/04-datos-prueba.sql`.
+`db/04-datos-prueba.sql`. Trae usuarios de prueba (por ejemplo `duenio@agencia1.test`),
+todos con la clave `clave-de-prueba`.
+
+Para una agencia real con su dueño, seguir [`docs/alta-agencia.md`](docs/alta-agencia.md).
 
 ## Configuración
 
@@ -38,6 +42,27 @@ La conexión está en `src/main/resources/application.properties`. Por defecto u
 `localhost:3307`, la base `tripservicedb` y el usuario `root`. Ajustá el puerto y
 las credenciales a tu instalación de MySQL, y no subas credenciales reales al
 repositorio.
+
+Variables de entorno:
+
+| Variable | Para qué |
+|---|---|
+| `DB_USER`, `DB_PASSWORD` | Usuario y clave de MySQL |
+| `JWT_CLAVE` | Clave de firma de los tokens: Base64 de al menos 32 bytes al azar. **Obligatoria**: sin ella la aplicación no arranca |
+
+Generar una `JWT_CLAVE` (una vez por instalación; si cambia, todos los tokens dejan de
+valer y hay que volver a iniciar sesión):
+
+```bash
+openssl rand -base64 32          # Git Bash
+```
+
+```powershell
+$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+```
+
+Opcionales: `JWT_DURACIONACCESO` (por defecto `30m`) y `JWT_DURACIONSESION` (por
+defecto `90d`).
 
 ## Ejecución
 
@@ -54,8 +79,25 @@ En PowerShell, reemplazar `./mvnw` por `.\mvnw.cmd`.
 Recursos: `/viaje`, `/chofer`, `/cliente`, `/empresa`, `/vehiculo`,
 `/rendicionxchofer` y `/usuario`.
 
+**Autenticación** (D22, D25):
+
+1. `POST /usuario/loguear` con `{"email", "contrasenia"}` devuelve `tokenAcceso`
+   (vale 30 minutos), `tokenRenovacion` y `venceSesion` (90 días desde el login).
+2. Cada pedido lleva `Authorization: Bearer <tokenAcceso>`. Sin token, o con uno
+   vencido o inválido, la respuesta es 401.
+3. Cuando el token de acceso vence, `POST /usuario/renovar` con `{"tokenRenovacion"}`
+   devuelve tokens nuevos. El token de renovación usado deja de valer: guardar siempre
+   el último. Pasados los 90 días hay que volver a iniciar sesión.
+4. `POST /usuario/salir` con `{"tokenRenovacion"}` cierra la sesión.
+
+`POST /usuario/registrar` (solo el dueño) crea usuarios `ADMIN` o `CHOFER` de su agencia:
+`{"email", "contrasenia", "rol", "idChofer"}`.
+
+Los errores siguen el formato `ProblemDetail`: `title`, `status`, `detail` e `instance`.
+
 Para probarlos a mano, importar en Postman
-`postman/collections/tripservice.postman_collection.json`.
+`postman/collections/tripservice.postman_collection.json`, hacer login y poner el
+`tokenAcceso` como *Bearer Token* en la autorización de la colección.
 
 ## Pruebas
 
@@ -71,6 +113,7 @@ request y en cada push a `main`. Un PR con los tests en rojo no se mergea.
 - [`docs/dominio.md`](docs/dominio.md): reglas de negocio (con puntos por completar)
 - [`docs/pendientes.md`](docs/pendientes.md): tareas y problemas conocidos
 - [`docs/pruebas.md`](docs/pruebas.md): tests automáticos
+- [`docs/alta-agencia.md`](docs/alta-agencia.md): cómo crear una agencia y su dueño
 - `CLAUDE.md`: instrucciones para Claude Code
 
 ## Estructura

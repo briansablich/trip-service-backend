@@ -22,7 +22,8 @@ y rendiciones. Java 25, Spring Boot 4.2, MySQL 8, MapStruct, Lombok, Maven.
 - Compilar: `./mvnw clean compile`
 - Tests: `./mvnw test` (necesita Docker corriendo; usan un MySQL 8.4 descartable,
   no la base local)
-- Levantar: `./mvnw spring-boot:run` (puerto 8080; la base está en el puerto 3307)
+- Levantar: `./mvnw spring-boot:run` (puerto 8080; la base está en el puerto 3307;
+  necesita `JWT_CLAVE`, ver `README.md`)
 
 ## Cambios grandes (versiones, reorganizaciones, refactors)
 

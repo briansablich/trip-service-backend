@@ -17,12 +17,12 @@ class MigracionesFlywayTests extends PruebaIntegracion {
     private JdbcTemplate jdbc;
 
     @Test
-    void aplicaV1yV2() {
+    void aplicaTodasLasMigraciones() {
         List<String> versiones = jdbc.queryForList(
                 "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank",
                 String.class);
 
-        assertThat(versiones).containsExactly("1", "2");
+        assertThat(versiones).containsExactly("1", "2", "3");
     }
 
     @Test
