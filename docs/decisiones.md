@@ -133,3 +133,13 @@ referencias del cuerpo (por ejemplo, el chofer de un viaje) se verifican con
 `VerificadorDeAgencia` (400). El SQL nativo y los procedures no se filtran, por eso no
 se usan para datos de agencias. Sin usuario autenticado (login, renovación, alta de
 agencia) no se filtra; la seguridad no deja pasar ningún otro pedido sin token.
+
+## D27. Permisos por rol en cada endpoint
+Cada método de los controllers declara con `@PreAuthorize` qué roles lo usan, con las
+constantes de `Config/Permisos`; un test falla si alguno no lo declara o si falta en la
+tabla de `PermisosTests`. Dueño: todo. Admin: todo salvo crear usuarios, crear
+rendiciones (D24) y borrar viajes. Chofer: solo lo suyo (sus viajes, su ficha con el
+saldo, el vehículo de su ficha y sus rendiciones). Si el chofer pide por id un dato que
+no es suyo (un viaje, un vehículo, una rendición), se responde 404, como si no
+existiera; si pide los datos de otro chofer por el id del chofer, 403. La ventana de 2
+meses del admin es la Fase 3.8.

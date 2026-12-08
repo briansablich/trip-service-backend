@@ -1,5 +1,7 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Config.Permisos;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Service.Viaje.IViajeService;
 import org.springframework.data.domain.Page;
@@ -22,47 +24,56 @@ class ViajeController {
         this.viajeService = viajeService;
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/findall")
     public ResponseEntity<List<ViajeDto>> findAll() {
         return ResponseEntity.ok(viajeService.findAll());
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/findpage")
     public ResponseEntity<Page<ViajeDto>> getViajes(@PageableDefault(page = 0, size = 10) Pageable pageable) {
         return ResponseEntity.ok(viajeService.findPageOrderByFechahoraviaje(pageable));
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/getentrefecha/{fecha1}/{fecha2}")
     public ResponseEntity<Page<ViajeDto>> findById(@PathVariable LocalDate fecha1, @PathVariable LocalDate fecha2, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByEntreFechahoraviaje(fecha1, fecha2, pageable));
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/getenfecha/{fecha1}")
     public ResponseEntity<Page<ViajeDto>> findById(@PathVariable LocalDate fecha1, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByFechahoraviajeEspecifica(fecha1, pageable));
     }
 
     // Este devuelve List porque no recibe Pageable en los parámetros
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN + " or @permisos.esSuFicha(#idchofer)")
     @GetMapping("/getallrendicionporchofer/{idchofer}/{incluir}")
     public ResponseEntity<List<ViajeDto>> findRendicionByChoferId(@PathVariable Integer idchofer, @PathVariable boolean incluir) {
         return ResponseEntity.ok(viajeService.findViajesRendidos(idchofer, incluir));
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/getpageporidempresa/{id}")
     public ResponseEntity<Page<ViajeDto>> findByEmpresa(@PathVariable Integer id, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByEmpresa(id, pageable));
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/getpageporidcliente/{id}")
     public ResponseEntity<Page<ViajeDto>> findById(@PathVariable Integer id, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findAllByCliente(id, pageable));
     }
 
+    @PreAuthorize(Permisos.CUALQUIER_ROL)
     @GetMapping("/getporid/{id}")
     public ResponseEntity<ViajeDto> findById(@PathVariable Long id) {
         return ResponseEntity.ok(viajeService.findById(id));
     }
 
+    @PreAuthorize(Permisos.DUENIO)
     @DeleteMapping("/deleteporid/{id}")
     public ResponseEntity<Void> deleteViajeById(@PathVariable Long id) {
         viajeService.deleteById(id);
@@ -70,11 +81,13 @@ class ViajeController {
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN + " or @permisos.esSuFicha(#idchofer)")
     @GetMapping("/getpageporchofer/{idchofer}")
     public ResponseEntity<Page<ViajeDto>> getViajesByChofer(@PathVariable Integer idchofer, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByChofer(idchofer, pageable));
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @PostMapping("/guardar")
     public ResponseEntity<Boolean> saveViaje(@RequestBody ViajeDto viajeDto) {
         boolean result = viajeService.save(viajeDto);

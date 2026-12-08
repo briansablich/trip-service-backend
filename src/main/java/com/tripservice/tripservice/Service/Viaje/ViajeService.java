@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Viaje;
 
+import com.tripservice.tripservice.Config.Permisos;
 import com.tripservice.tripservice.Repository.EmpresaRepository;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.ViajeDto;
@@ -29,6 +30,8 @@ import java.util.List;
 @Service
 class ViajeService implements IViajeService {
 
+    private final Permisos permisos;
+
     private final VerificadorDeAgencia verificador;
 
     private final ViajeRepository viajeRepository;
@@ -38,7 +41,8 @@ class ViajeService implements IViajeService {
     private final EmpresaRepository empresaRepository;
 
     @Autowired
-    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository, EmpresaRepository empresaRepository, VerificadorDeAgencia verificador) {
+    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository, EmpresaRepository empresaRepository, VerificadorDeAgencia verificador, Permisos permisos) {
+        this.permisos = permisos;
         this.empresaRepository = empresaRepository;
         this.verificador = verificador;
         this.viajeRepository = viajeRepository;
@@ -49,7 +53,9 @@ class ViajeService implements IViajeService {
 
     @Override
     public ViajeDto findById(Long id) {
+        // El chofer solo ve sus viajes; uno de otro chofer, como si no existiera.
         return viajeRepository.findById(id)
+                .filter(v -> permisos.puedeVerDatoDelChofer(v.getChofer() == null ? null : v.getChofer().getId()))
                 .map(viajeMapper::toDto)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe el viaje con el id: " + id));
     }

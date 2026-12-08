@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Exception;
 
+import org.springframework.security.access.AccessDeniedException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.TypeMismatchException;
@@ -55,6 +56,12 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ConflictoException.class)
     public ResponseEntity<ProblemDetail> conflicto(ConflictoException ex, HttpServletRequest pedido) {
         return responder(HttpStatus.CONFLICT, ex.getMessage(), pedido);
+    }
+
+    /** Un {@code @PreAuthorize} rechazó el pedido: el rol no alcanza. */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ProblemDetail> sinPermiso(AccessDeniedException ex, HttpServletRequest pedido) {
+        return responder(HttpStatus.FORBIDDEN, "No tiene permiso para esta operación.", pedido);
     }
 
     @ExceptionHandler(NoAutenticadoException.class)

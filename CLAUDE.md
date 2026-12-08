@@ -60,6 +60,9 @@ sin que se pida.
   No devolver `false` ni atrapar excepciones para ocultarlas.
 - Logs con SLF4J, sin `System.out`. Nunca loguear contraseñas ni hashes.
 - Operaciones que escriben en varias tablas: `@Transactional`.
+- Todo endpoint nuevo lleva `@PreAuthorize` con una constante de `Config/Permisos` y una
+  fila en la tabla de `PermisosTests` (el test falla si falta). Lo que el chofer solo
+  puede ver si es suyo se filtra en el servicio con `Permisos` (D27).
 
 Parte del código existente no cumple estas convenciones. Seguirlas en lo nuevo y
 no corregir lo viejo fuera del alcance de la tarea.

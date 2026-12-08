@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Config;
 
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import com.tripservice.tripservice.Service.Usuario.TokenService;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -17,11 +18,13 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * API sin sesión (D22): cada pedido trae su token de acceso. Solo el login y la
- * renovación son públicos; registrar usuarios es solo del dueño (D11). Los permisos
- * por rol del resto de la API llegan en la Fase 2, paso 4.
+ * renovación son públicos; registrar usuarios es solo del dueño (D11). Cada método
+ * de los controllers declara además quién lo puede usar con {@code @PreAuthorize}
+ * (constantes de {@link Permisos}); PermisosTests verifica que ninguno quede sin declarar.
  */
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 @EnableConfigurationProperties(PropiedadesJwt.class)
 public class SecurityConfig {
 

@@ -38,6 +38,7 @@ de mergear.
 | `SeguridadTests`, `ClaveJwtTests`, `AltaAgenciaTests` | Login, tokens, sesiones, registro y alta de agencia. |
 | `ConsultasGetConOtraAgenciaTests` | Los mismos 36 `GET` con la agencia 2 cargada: las respuestas no cambian. |
 | `AislamientoTests` | Una agencia no ve, no usa ni modifica datos de otra. |
+| `PermisosTests` | Cada endpoint con cada rol (dueño, admin, chofer), lo que el chofer solo ve si es suyo, y que ningún endpoint quede sin `@PreAuthorize`. |
 
 Los tests de la API llaman a la aplicación por HTTP, en un puerto aleatorio, igual que
 un cliente real. Así las respuestas de error son las mismas que en producción.

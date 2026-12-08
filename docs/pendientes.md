@@ -44,6 +44,8 @@
 - [ ] Reasignación de chofer con historial.
 - [ ] Direcciones sugeridas en cliente/empresa y copia en el viaje.
 - [ ] Admin limitado a los últimos 2 meses; solo el dueño asigna roles.
+- [ ] **Pregunta:** qué datos de su vehículo puede editar el chofer (pantalla C6). Hoy
+  solo lo ve.
 - [ ] Rol ADMIN en la membresía, independiente de la ficha de chofer.
 - [ ] Alta de chofer por email de cuenta, sin invitación (verificar email; aviso al chofer).
 - [ ] Consulta de próximos viajes del chofer entre agencias (cruza `IDSISTEMA`, con pruebas).

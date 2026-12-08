@@ -3,8 +3,9 @@
 API REST para la gestión de viajes: choferes, vehículos, clientes, empresas,
 comisiones y rendiciones.
 
-**Estado:** en desarrollo. Tiene login con JWT y separa los datos por agencia, pero
-todavía no tiene permisos por rol (Fase 2 de `docs/plan.md`); no exponerla en producción.
+**Estado:** en desarrollo. Tiene login con JWT, datos separados por agencia y permisos
+por rol, pero todavía devuelve datos personales de más (Fase 2 de `docs/plan.md`); no
+exponerla en producción.
 
 **Tecnología:** Java 25, Spring Boot 4.2, MySQL 8, MapStruct, Lombok y Maven.
 
