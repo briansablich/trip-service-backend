@@ -1,0 +1,23 @@
+{
+  "estado": 200,
+  "ruta": "\/vehiculo\/getporpatente\/GHI789",
+  "cuerpo": {
+    "marca": "FORD",
+    "tipo": {
+      "tipo": "Camioneta",
+      "cantAsientos": 4,
+      "id": 3
+    },
+    "estado": false,
+    "nombremodelo": "GALAXY",
+    "taxi": true,
+    "id": 3,
+    "idsistema": {
+      "estado": true,
+      "id": 1,
+      "nombre": "AGENCIA 1"
+    },
+    "modelo": 2021,
+    "patente": "GHI789"
+  }
+}

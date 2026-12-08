@@ -1,0 +1,76 @@
+{
+  "estado": 200,
+  "ruta": "\/rendicionxchofer\/getall",
+  "cuerpo": [
+    {
+      "chofer": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Pérez",
+          "id": 1,
+          "dni": "30111222",
+          "nombres": "Juan"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-34.6037, Long:-58.3816",
+          "direccion": "Av. Corrientes 1234",
+          "observaciones": "Frente a la plaza",
+          "localidad": "CABA",
+          "id": 1,
+          "provincia": {
+            "id": 1,
+            "nombre": "CABA"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Chofer con experiencia en viajes ejecutivos",
+        "id": 1,
+        "vehiculo": {
+          "marca": "FORD",
+          "tipo": {
+            "tipo": "Ejecutivo",
+            "cantAsientos": 4,
+            "id": 1
+          },
+          "estado": true,
+          "nombremodelo": "FIESTA",
+          "taxi": true,
+          "id": 1,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "modelo": 2020,
+          "patente": "ABC123"
+        },
+        "saldo": 0,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000001",
+        "email": "juan.perez@mail.com"
+      },
+      "viajesIds": [
+        2,
+        4,
+        1
+      ],
+      "observaciones": "SIN OBSERVACIONES",
+      "id": 1,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "totalrendido": 5800.5,
+      "fecharendicion": null
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "estado": 500,
+  "ruta": "\/cliente\/getporempresa\/9999",
+  "cuerpo": {
+    "path": "\/cliente\/getporempresa\/9999",
+    "error": "Internal Server Error",
+    "timestamp": "(no se compara)",
+    "status": 500
+  }
+}

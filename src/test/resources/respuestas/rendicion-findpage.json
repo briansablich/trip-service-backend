@@ -1,0 +1,103 @@
+{
+  "estado": 200,
+  "ruta": "\/rendicionxchofer\/findpage",
+  "cuerpo": {
+    "number": 0,
+    "last": true,
+    "numberOfElements": 1,
+    "size": 10,
+    "totalPages": 1,
+    "pageable": {
+      "paged": true,
+      "pageNumber": 0,
+      "offset": 0,
+      "pageSize": 10,
+      "unpaged": false,
+      "sort": {
+        "unsorted": true,
+        "sorted": false,
+        "empty": true
+      }
+    },
+    "sort": {
+      "unsorted": true,
+      "sorted": false,
+      "empty": true
+    },
+    "content": [
+      {
+        "chofer": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Pérez",
+            "id": 1,
+            "dni": "30111222",
+            "nombres": "Juan"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-34.6037, Long:-58.3816",
+            "direccion": "Av. Corrientes 1234",
+            "observaciones": "Frente a la plaza",
+            "localidad": "CABA",
+            "id": 1,
+            "provincia": {
+              "id": 1,
+              "nombre": "CABA"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Chofer con experiencia en viajes ejecutivos",
+          "id": 1,
+          "vehiculo": {
+            "marca": "FORD",
+            "tipo": {
+              "tipo": "Ejecutivo",
+              "cantAsientos": 4,
+              "id": 1
+            },
+            "estado": true,
+            "nombremodelo": "FIESTA",
+            "taxi": true,
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "modelo": 2020,
+            "patente": "ABC123"
+          },
+          "saldo": 0,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000001",
+          "email": "juan.perez@mail.com"
+        },
+        "viajesIds": [
+          1,
+          2,
+          4
+        ],
+        "observaciones": "SIN OBSERVACIONES",
+        "id": 1,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "totalrendido": 5800.5,
+        "fecharendicion": null
+      }
+    ],
+    "first": true,
+    "empty": false,
+    "totalElements": 1
+  }
+}

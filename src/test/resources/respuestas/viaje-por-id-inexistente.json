@@ -1,0 +1,10 @@
+{
+  "estado": 500,
+  "ruta": "\/viaje\/getporid\/9999",
+  "cuerpo": {
+    "path": "\/viaje\/getporid\/9999",
+    "error": "Internal Server Error",
+    "timestamp": "(no se compara)",
+    "status": 500
+  }
+}

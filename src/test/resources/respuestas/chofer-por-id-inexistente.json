@@ -1,0 +1,10 @@
+{
+  "estado": 404,
+  "ruta": "\/chofer\/getporid\/9999",
+  "cuerpo": {
+    "path": "\/chofer\/getporid\/9999",
+    "error": "Not Found",
+    "timestamp": "(no se compara)",
+    "status": 404
+  }
+}

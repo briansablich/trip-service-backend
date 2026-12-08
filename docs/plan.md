@@ -23,7 +23,8 @@ aprobación antes del siguiente.
    DNI vacío) y U2.
 6. Orden estable (V15, P7).
 7. GitHub Actions.
-Los scripts `capturar` y `comparar` se retiran cuando existan los tests del paso 5.
+Los scripts `capturar` y `comparar` se retiran cuando existan los tests del paso 5. Hecho en el paso 5,
+con la colección `pruebas-manuales`.
 
 ## Fase 2. Seguridad y aislamiento
 - Login real con JWT (JJWT, D22) y `SecurityConfig` que exija autenticación.

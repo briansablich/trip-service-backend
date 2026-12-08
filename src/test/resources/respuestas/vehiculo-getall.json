@@ -1,0 +1,101 @@
+{
+  "estado": 200,
+  "ruta": "\/vehiculo\/getall",
+  "cuerpo": [
+    {
+      "marca": "FORD",
+      "tipo": {
+        "tipo": "Ejecutivo",
+        "cantAsientos": 4,
+        "id": 1
+      },
+      "estado": true,
+      "nombremodelo": "FIESTA",
+      "taxi": true,
+      "id": 1,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "modelo": 2020,
+      "patente": "ABC123"
+    },
+    {
+      "marca": "VW",
+      "tipo": {
+        "tipo": "Normal",
+        "cantAsientos": 4,
+        "id": 2
+      },
+      "estado": true,
+      "nombremodelo": "GOL",
+      "taxi": false,
+      "id": 2,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "modelo": 2019,
+      "patente": "DEF456"
+    },
+    {
+      "marca": "FORD",
+      "tipo": {
+        "tipo": "Camioneta",
+        "cantAsientos": 4,
+        "id": 3
+      },
+      "estado": false,
+      "nombremodelo": "GALAXY",
+      "taxi": true,
+      "id": 3,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "modelo": 2021,
+      "patente": "GHI789"
+    },
+    {
+      "marca": "FORD",
+      "tipo": {
+        "tipo": "Amplio",
+        "cantAsientos": 4,
+        "id": 4
+      },
+      "estado": true,
+      "nombremodelo": "KA",
+      "taxi": false,
+      "id": 4,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "modelo": 2022,
+      "patente": "JKL012"
+    },
+    {
+      "marca": "FORD",
+      "tipo": {
+        "tipo": "Ejecutivo",
+        "cantAsientos": 4,
+        "id": 1
+      },
+      "estado": true,
+      "nombremodelo": "FALCON",
+      "taxi": true,
+      "id": 5,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "modelo": 2023,
+      "patente": "MNO345"
+    }
+  ]
+}

@@ -57,26 +57,17 @@ Recursos: `/viaje`, `/chofer`, `/cliente`, `/empresa`, `/vehiculo`,
 Para probarlos a mano, importar en Postman
 `postman/collections/tripservice.postman_collection.json`.
 
-## Pruebas antes de un cambio grande
+## Pruebas
 
-Antes de actualizar versiones o reorganizar código, guardar el comportamiento actual
-y compararlo después. Con la aplicación levantada:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\pruebas\capturar.ps1 antes
-powershell -ExecutionPolicy Bypass -File scripts\pruebas\capturar.ps1 despues
-powershell -ExecutionPolicy Bypass -File scripts\pruebas\comparar.ps1 antes despues
-```
-
-Las escrituras se prueban con la colección
-`postman/collections/pruebas-manuales.postman_collection.json`. El procedimiento
-completo, con la copia y restauración de la base, está en [`docs/pruebas.md`](docs/pruebas.md).
+`./mvnw clean test` (con Docker corriendo) congela el comportamiento actual de la API:
+respuestas de los `GET`, escrituras principales y migraciones. Detalle, y cómo
+actualizar las respuestas de referencia, en [`docs/pruebas.md`](docs/pruebas.md).
 
 ## Documentación
 
 - [`docs/dominio.md`](docs/dominio.md): reglas de negocio (con puntos por completar)
 - [`docs/pendientes.md`](docs/pendientes.md): tareas y problemas conocidos
-- [`docs/pruebas.md`](docs/pruebas.md): pruebas antes y después de un cambio
+- [`docs/pruebas.md`](docs/pruebas.md): tests automáticos
 - `CLAUDE.md`: instrucciones para Claude Code
 
 ## Estructura
@@ -85,7 +76,7 @@ completo, con la copia y restauración de la base, está en [`docs/pruebas.md`](
 db/                  datos de prueba
 docs/                reglas de negocio, pendientes, pruebas y pantallas
 postman/             colecciones de Postman
-scripts/pruebas/     captura y comparación de respuestas de la API
 src/main/java/       código de la aplicación
 src/main/resources/  configuración y migraciones (db/migration)
+src/test/            tests, datos de cada test y respuestas de referencia
 ```

@@ -6,7 +6,8 @@ que dicen `docs/dominio.md` y `docs/decisiones.md`. Se hizo **solo leyendo el c�
 código ni `db/`, no se ejecutaron scripts SQL y no se tocó ninguna base.
 
 Lo marcado como **(no verificado)** sale de leer el código y conviene confirmarlo con
-un test en la Fase 1.
+un test en la Fase 1. Lo marcado como **(confirmado)** se comprobó con un test en la
+Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 
 ## Cómo leerlo
 
@@ -44,8 +45,8 @@ un test en la Fase 1.
 | V3 | Alta | No se guarda autor ni historial de cambios | 3.5 |
 | V4 | Alta | Un viaje tiene un solo chofer: no hay tramos | 3.3 |
 | V5 | Alta | `PAGADO` mezcla cobrado y rendido; no se sabe quién cobró | 3.3 |
-| V6 | Media | Editar un viaje probablemente falla | 1 / 3.5 |
-| V7 | Media | Un viaje sin estado probablemente falla | 1 |
+| V6 | Media | Editar un viaje falla (confirmado) | 3.5 |
+| V7 | Media | Un viaje sin estado falla (confirmado) | 3.3 |
 | V8 | Media | Factura reducida a un número | 3.3 |
 | V9 | Media | El pagador se deduce del pasajero | 3.3 |
 | V10 | Media | Faltan datos del viaje del dominio | 3.3 |
@@ -54,6 +55,7 @@ un test en la Fase 1.
 | V13 | Media | Filtros por fecha en UTC | Abierto |
 | V14 | Baja | Tipo de viaje y medio de pago como texto libre y obligatorio | 3.3 |
 | V15 | Baja | Orden no estable en `/viaje/findpage` | 1 |
+| V16 | Media | Crear un viaje sin `domiciliosxviajes` falla | 3.3 |
 | P1 | Alta | El saldo del chofer se guarda y llega del pedido | 3.4 |
 | P2 | Alta | El total de la rendición llega del pedido | 3.4 |
 | P3 | Alta | La rendición no valida estado ni cobro del viaje | 3.4 |
@@ -149,7 +151,8 @@ un test en la Fase 1.
     `Service/Chofer/ChoferService.java:47-52` y `Service/Cliente/ClienteService.java:48-53`
     buscan la persona por DNI en todas las agencias y, si existe, usan esa y **descartan
     el nombre enviado**. Si el DNI llega vacío, `findByDni(null)` busca `DNI IS NULL` y,
-    con más de una persona sin DNI, falla (no verificado).
+    con más de una persona sin DNI, falla (confirmado: "Query did not return a unique
+    result: 2 results"; el alta responde 500 `false`).
   - `Repository/DomicilioRepository.java:12` busca domicilio por dirección, localidad y
     provincia sin agencia; `ChoferService.java:58-66`, `ClienteService.java:59-73` y
     `EmpresaService.java:38-51` reutilizan esa fila. Un mismo domicilio queda
@@ -200,7 +203,8 @@ un test en la Fase 1.
 - **Evidencia:** SQL: único por `(IDSISTEMA, EMAIL)` (`db/01-schema.sql:233`). Entidad:
   único global (`Entity/Usuario.java:12`). `Repository/UsuarioRepository.java:10`
   devuelve `Object` y `UsuarioService.java:34` lo castea: con el mismo email en dos
-  agencias, el login falla (no verificado).
+  agencias, el login falla (confirmado: los dos registros se aceptan y el login da 500
+  por `NonUniqueResultException`).
 - **Dominio:** email global único (D2); la entidad está más cerca del dominio que el SQL.
 - **Decisión:** ninguna nueva; se resuelve con U1.
 
@@ -250,22 +254,21 @@ un test en la Fase 1.
   `dominio.md:157-171`). Sin esto no se puede calcular ningún saldo.
 - **Decisión:** ninguna nueva (Fase 3.3).
 
-### V6. Editar un viaje probablemente falla — Media (no verificado)
+### V6. Editar un viaje falla — Media (confirmado)
 - **Evidencia:** `ViajeDto` no tiene fecha de creación; al guardar con id, `save` hace
   `merge` y copia `fechaHoraCreacion = null` (`Entity/EntidadBase.java:21-23`, sin
-  `updatable = false`). La columna es `NOT NULL` (`db/01-schema.sql:127`), así que la
-  actualización debería fallar con 500. Además `ViajeDto.fechahorapedidoviaje`
+  `updatable = false`). La columna es `NOT NULL` (`db/01-schema.sql:127`). Confirmado:
+  responde 500 con `Column 'FECHAHORACREACION' cannot be null` y no cambia nada. Además `ViajeDto.fechahorapedidoviaje`
   (`Dto/ViajeDto.java:35`) no existe en la entidad: siempre sale vacío.
 - **Dominio:** un viaje finalizado y no rendido se puede corregir (`dominio.md:123-124`).
-- **Decisión:** confirmarlo con un test en la Fase 1. Si se confirma, ¿se congela como
-  está y se arregla en la 3.5?
+- **Decisión:** congelado en `v6_editarUnViajeFalla`; se arregla en la Fase 3.5.
 
-### V7. Un viaje sin estado probablemente falla — Media (no verificado)
-- **Evidencia:** `Entity/Viaje.java:63-65` no tiene valor por defecto en Java; si el
-  pedido no trae estado, se inserta `NULL` en una columna `NOT NULL`
-  (`db/01-schema.sql:125`).
+### V7. Un viaje sin estado falla — Media (confirmado)
+- **Evidencia:** `Entity/Viaje.java:63-65` no tiene valor por defecto en Java. Confirmado:
+  Hibernate rechaza el guardado (`not-null property references a null or transient
+  value ... Viaje.estado`), `ViajeService` lo atrapa y responde 500 `false`.
 - **Dominio:** el estado inicial es `SIN_ASIGNAR` (`dominio.md:113`).
-- **Decisión:** ninguna; confirmarlo con un test.
+- **Decisión:** ninguna; congelado en `v7_crearUnViajeSinEstadoFalla`.
 
 ### V8. Factura reducida a un número — Media
 - **Evidencia:** `FACTURA INT UNSIGNED NOT NULL DEFAULT 0` (`db/01-schema.sql:130`); 0
@@ -319,6 +322,16 @@ un test en la Fase 1.
   desempate que menciona `pendientes.md:26` todavía no existe.
 - **Dominio:** listas ordenadas por fecha (`pantallas.md:22-23`).
 - **Decisión:** ninguna (Fase 1).
+
+### V16. Crear un viaje sin `domiciliosxviajes` falla — Media (confirmado)
+- **Evidencia:** `Mapper/ViajeMapper.java:12-14` recorre `getDomiciliosxviajes()` sin
+  mirar si es nulo. Si el pedido no trae ese campo, queda nulo, da
+  `NullPointerException`, `ViajeService.save` lo atrapa (`:129-136`) y responde 500
+  `false`. Encontrado en la Fase 1, paso 5: la prueba manual 25 de Postman no mandaba el
+  campo y se esperaba 201. Con `"domiciliosxviajes": []` el alta funciona. Congelado en
+  `p25b_viajeNuevoSinDomicilios`.
+- **Dominio:** alta rápida con los datos mínimos (`pantallas.md:19-21`).
+- **Decisión:** ninguna nueva; se resuelve al rehacer el alta de viaje (Fase 3.3).
 
 ## Plata: saldo, comisión y rendiciones
 

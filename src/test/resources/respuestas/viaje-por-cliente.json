@@ -1,0 +1,573 @@
+{
+  "estado": 200,
+  "ruta": "\/viaje\/getpageporidcliente\/1",
+  "cuerpo": {
+    "number": 0,
+    "last": true,
+    "numberOfElements": 4,
+    "size": 20,
+    "totalPages": 1,
+    "pageable": {
+      "paged": true,
+      "pageNumber": 0,
+      "offset": 0,
+      "pageSize": 20,
+      "unpaged": false,
+      "sort": {
+        "unsorted": true,
+        "sorted": false,
+        "empty": true
+      }
+    },
+    "sort": {
+      "unsorted": true,
+      "sorted": false,
+      "empty": true
+    },
+    "content": [
+      {
+        "mediodepago": "Efectivo",
+        "estado": "ASIGNADO",
+        "tipoviaje": "Normal",
+        "domiciliosxviajes": [],
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "importe": 1500,
+        "cliente": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Martínez",
+            "id": 4,
+            "dni": "30444555",
+            "nombres": "Lucía"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-32.8895, Long:-68.8458",
+            "direccion": "Belgrano 789",
+            "observaciones": null,
+            "localidad": "Mendoza",
+            "id": 4,
+            "provincia": {
+              "id": 12,
+              "nombre": "Mendoza"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Cliente VIP",
+          "id": 1,
+          "empresa": {
+            "estado": true,
+            "domicilio": {
+              "ubicacion": "Lat:-34.6037, Long:-58.3816",
+              "direccion": "Av. Corrientes 1234",
+              "observaciones": "Frente a la plaza",
+              "localidad": "CABA",
+              "id": 1,
+              "provincia": {
+                "id": 1,
+                "nombre": "CABA"
+              },
+              "idsistema": {
+                "estado": true,
+                "id": 1,
+                "nombre": "AGENCIA 1"
+              }
+            },
+            "cuit": "30-12345678-9",
+            "observaciones": "Cliente corporativo",
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "nombre": "Empresa Uno",
+            "email": "contacto@empresauno.com"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000004",
+          "email": "lucia.martinez@mail.com"
+        },
+        "fechahorapedidoviaje": null,
+        "pagado": false,
+        "factura": 1001,
+        "chofer": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Pérez",
+            "id": 1,
+            "dni": "30111222",
+            "nombres": "Juan"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-34.6037, Long:-58.3816",
+            "direccion": "Av. Corrientes 1234",
+            "observaciones": "Frente a la plaza",
+            "localidad": "CABA",
+            "id": 1,
+            "provincia": {
+              "id": 1,
+              "nombre": "CABA"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Chofer con experiencia en viajes ejecutivos",
+          "id": 1,
+          "vehiculo": {
+            "marca": "FORD",
+            "tipo": {
+              "tipo": "Ejecutivo",
+              "cantAsientos": 4,
+              "id": 1
+            },
+            "estado": true,
+            "nombremodelo": "FIESTA",
+            "taxi": true,
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "modelo": 2020,
+            "patente": "ABC123"
+          },
+          "saldo": 0,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000001",
+          "email": "juan.perez@mail.com"
+        },
+        "comision": 150,
+        "id": 1,
+        "fechahoraviaje": "2026-06-14T12:00:00Z"
+      },
+      {
+        "mediodepago": "Efectivo",
+        "estado": "FINALIZADO",
+        "tipoviaje": "Normal",
+        "domiciliosxviajes": [],
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "importe": 1300,
+        "cliente": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Martínez",
+            "id": 4,
+            "dni": "30444555",
+            "nombres": "Lucía"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-32.8895, Long:-68.8458",
+            "direccion": "Belgrano 789",
+            "observaciones": null,
+            "localidad": "Mendoza",
+            "id": 4,
+            "provincia": {
+              "id": 12,
+              "nombre": "Mendoza"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Cliente VIP",
+          "id": 1,
+          "empresa": {
+            "estado": true,
+            "domicilio": {
+              "ubicacion": "Lat:-34.6037, Long:-58.3816",
+              "direccion": "Av. Corrientes 1234",
+              "observaciones": "Frente a la plaza",
+              "localidad": "CABA",
+              "id": 1,
+              "provincia": {
+                "id": 1,
+                "nombre": "CABA"
+              },
+              "idsistema": {
+                "estado": true,
+                "id": 1,
+                "nombre": "AGENCIA 1"
+              }
+            },
+            "cuit": "30-12345678-9",
+            "observaciones": "Cliente corporativo",
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "nombre": "Empresa Uno",
+            "email": "contacto@empresauno.com"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000004",
+          "email": "lucia.martinez@mail.com"
+        },
+        "fechahorapedidoviaje": null,
+        "pagado": false,
+        "factura": 1004,
+        "chofer": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Pérez",
+            "id": 1,
+            "dni": "30111222",
+            "nombres": "Juan"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-34.6037, Long:-58.3816",
+            "direccion": "Av. Corrientes 1234",
+            "observaciones": "Frente a la plaza",
+            "localidad": "CABA",
+            "id": 1,
+            "provincia": {
+              "id": 1,
+              "nombre": "CABA"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Chofer con experiencia en viajes ejecutivos",
+          "id": 1,
+          "vehiculo": {
+            "marca": "FORD",
+            "tipo": {
+              "tipo": "Ejecutivo",
+              "cantAsientos": 4,
+              "id": 1
+            },
+            "estado": true,
+            "nombremodelo": "FIESTA",
+            "taxi": true,
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "modelo": 2020,
+            "patente": "ABC123"
+          },
+          "saldo": 0,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000001",
+          "email": "juan.perez@mail.com"
+        },
+        "comision": 150,
+        "id": 4,
+        "fechahoraviaje": "2026-06-15T12:00:00Z"
+      },
+      {
+        "mediodepago": "Tarjeta",
+        "estado": "ASIGNADO",
+        "tipoviaje": "Premium",
+        "domiciliosxviajes": [],
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "importe": 2800,
+        "cliente": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Martínez",
+            "id": 4,
+            "dni": "30444555",
+            "nombres": "Lucía"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-32.8895, Long:-68.8458",
+            "direccion": "Belgrano 789",
+            "observaciones": null,
+            "localidad": "Mendoza",
+            "id": 4,
+            "provincia": {
+              "id": 12,
+              "nombre": "Mendoza"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Cliente VIP",
+          "id": 1,
+          "empresa": {
+            "estado": true,
+            "domicilio": {
+              "ubicacion": "Lat:-34.6037, Long:-58.3816",
+              "direccion": "Av. Corrientes 1234",
+              "observaciones": "Frente a la plaza",
+              "localidad": "CABA",
+              "id": 1,
+              "provincia": {
+                "id": 1,
+                "nombre": "CABA"
+              },
+              "idsistema": {
+                "estado": true,
+                "id": 1,
+                "nombre": "AGENCIA 1"
+              }
+            },
+            "cuit": "30-12345678-9",
+            "observaciones": "Cliente corporativo",
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "nombre": "Empresa Uno",
+            "email": "contacto@empresauno.com"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000004",
+          "email": "lucia.martinez@mail.com"
+        },
+        "fechahorapedidoviaje": null,
+        "pagado": true,
+        "factura": 1007,
+        "chofer": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Gómez",
+            "id": 2,
+            "dni": "30222333",
+            "nombres": "María"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-32.9468, Long:-60.6393",
+            "direccion": "Calle San Martín 456",
+            "observaciones": null,
+            "localidad": "Rosario",
+            "id": 2,
+            "provincia": {
+              "id": 20,
+              "nombre": "Santa Fe"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Especialista en viajes largos",
+          "id": 2,
+          "vehiculo": {
+            "marca": "VW",
+            "tipo": {
+              "tipo": "Normal",
+              "cantAsientos": 4,
+              "id": 2
+            },
+            "estado": true,
+            "nombremodelo": "GOL",
+            "taxi": false,
+            "id": 2,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "modelo": 2019,
+            "patente": "DEF456"
+          },
+          "saldo": 0,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000002",
+          "email": "maria.gomez@mail.com"
+        },
+        "comision": 280,
+        "id": 8,
+        "fechahoraviaje": "2026-06-15T12:00:00Z"
+      },
+      {
+        "mediodepago": "Tarjeta",
+        "estado": "FINALIZADO",
+        "tipoviaje": "Premium",
+        "domiciliosxviajes": [],
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "importe": 4200,
+        "cliente": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Martínez",
+            "id": 4,
+            "dni": "30444555",
+            "nombres": "Lucía"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-32.8895, Long:-68.8458",
+            "direccion": "Belgrano 789",
+            "observaciones": null,
+            "localidad": "Mendoza",
+            "id": 4,
+            "provincia": {
+              "id": 12,
+              "nombre": "Mendoza"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Cliente VIP",
+          "id": 1,
+          "empresa": {
+            "estado": true,
+            "domicilio": {
+              "ubicacion": "Lat:-34.6037, Long:-58.3816",
+              "direccion": "Av. Corrientes 1234",
+              "observaciones": "Frente a la plaza",
+              "localidad": "CABA",
+              "id": 1,
+              "provincia": {
+                "id": 1,
+                "nombre": "CABA"
+              },
+              "idsistema": {
+                "estado": true,
+                "id": 1,
+                "nombre": "AGENCIA 1"
+              }
+            },
+            "cuit": "30-12345678-9",
+            "observaciones": "Cliente corporativo",
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "nombre": "Empresa Uno",
+            "email": "contacto@empresauno.com"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000004",
+          "email": "lucia.martinez@mail.com"
+        },
+        "fechahorapedidoviaje": null,
+        "pagado": false,
+        "factura": 1012,
+        "chofer": {
+          "estado": true,
+          "persona": {
+            "apellidos": "Pérez",
+            "id": 1,
+            "dni": "30111222",
+            "nombres": "Juan"
+          },
+          "domicilio": {
+            "ubicacion": "Lat:-34.6037, Long:-58.3816",
+            "direccion": "Av. Corrientes 1234",
+            "observaciones": "Frente a la plaza",
+            "localidad": "CABA",
+            "id": 1,
+            "provincia": {
+              "id": 1,
+              "nombre": "CABA"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "observaciones": "Chofer con experiencia en viajes ejecutivos",
+          "id": 1,
+          "vehiculo": {
+            "marca": "FORD",
+            "tipo": {
+              "tipo": "Ejecutivo",
+              "cantAsientos": 4,
+              "id": 1
+            },
+            "estado": true,
+            "nombremodelo": "FIESTA",
+            "taxi": true,
+            "id": 1,
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            },
+            "modelo": 2020,
+            "patente": "ABC123"
+          },
+          "saldo": 0,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "telefono": "1160000001",
+          "email": "juan.perez@mail.com"
+        },
+        "comision": 420,
+        "id": 13,
+        "fechahoraviaje": "2026-06-15T12:00:00Z"
+      }
+    ],
+    "first": true,
+    "empty": false,
+    "totalElements": 4
+  }
+}

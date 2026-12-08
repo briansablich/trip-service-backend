@@ -26,13 +26,10 @@ y rendiciones. Java 25, Spring Boot 4.2, MySQL 8, MapStruct, Lombok, Maven.
 
 ## Cambios grandes (versiones, reorganizaciones, refactors)
 
-Antes y después, con la aplicación levantada y la base restaurada:
-`scripts/pruebas/capturar.ps1 <nombre>` y `scripts/pruebas/comparar.ps1 <a> <b>`.
-Solo hacen `GET`. Las escrituras se prueban con la colección de Postman
-`pruebas-manuales`. Detalle en `docs/pruebas.md`.
-
-Hoy el orden de `viajesIds` en las rendiciones y de los viajes con la misma fecha en
-`/viaje/findpage` no es estable, así que esas diferencias aparecen sin ser errores.
+Correr `./mvnw clean test` antes y después. Los tests congelan las respuestas de
+los `GET` y las escrituras principales (detalle en `docs/pruebas.md`). Si una respuesta
+cambia a propósito, regenerar las referencias y mostrar su diff; nunca regenerarlas
+para que un test pase sin entender por qué cambió.
 Una tarea que cambie código no debe mezclarse con una actualización de versiones.
 
 ## Pruebas automáticas
@@ -41,8 +38,8 @@ Una tarea que cambie código no debe mezclarse con una actualización de version
   `docs/dominio.md`, escritos antes del código.
 - Las reglas de aislamiento entre agencias y de permisos por rol tienen tests.
 - Los tests que necesitan base usan Testcontainers (MySQL real, no una base en memoria).
-- Hasta que existan esos tests (Fase 1 del plan), los scripts `capturar` y `comparar`
-  son la red de seguridad.
+- Los tests de la API extienden `PruebaApi`; los demás de integración, `PruebaIntegracion`
+  (un solo contexto y un solo contenedor para todos).
 
 ## Estructura actual
 
@@ -110,12 +107,11 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 ## Cuidados
 
 - El SQL crea las tablas en mayúsculas (`tripServiceDB`) y las entidades usan
-  minúsculas (`tripservicedb`). En Windows funciona; en Linux o Docker puede fallar.
+  minúsculas (`tripservicedb`). En Windows funciona; en Linux o Docker falla, por eso
+  el contenedor de los tests usa `--lower-case-table-names=1`.
 - `findViajesRendidos` depende del procedure `GetViajesRendidos` (migración V1).
 - `pom.xml` fija `mysql.version` en 9.2.0 porque el driver 26.x de Spring Boot 4.2
   no soporta MySQL 8.0. Con MySQL 8.4 o superior se puede quitar.
-- `capturar.ps1` guarda sus resultados en `scripts/pruebas/resultados/`, que no se
-  sube al repositorio.
 
 ## Cómo trabajar una tarea
 
@@ -123,7 +119,8 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 2. Proponer un plan corto y esperar aprobación antes de cambiar código si la tarea
    toca reglas de negocio, el esquema o la seguridad.
 3. Hacer cambios chicos, en una rama por tarea; no mezclar con actualizaciones de versiones.
-4. Si cambia el comportamiento, correr capturar/comparar y mostrar las diferencias.
+4. Si cambia el comportamiento, mostrar qué tests cambiaron y el diff de las respuestas
+   de referencia.
 5. Si algo del negocio no está definido, preguntar.
 
 ## Antes de dar una tarea por terminada
