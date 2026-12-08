@@ -11,6 +11,7 @@ comisiones y rendiciones.
 
 - JDK 25 (con `JAVA_HOME` apuntando a la carpeta del JDK, sin `\bin` al final)
 - MySQL 8.x
+- Docker Desktop corriendo, para los tests (levantan su propio MySQL 8.4)
 - Git (en Windows, con Git Bash o PowerShell)
 
 Maven no hace falta instalarlo: el proyecto incluye el wrapper (`mvnw`).
@@ -43,7 +44,7 @@ repositorio.
 ```bash
 ./mvnw clean compile      # compilar
 ./mvnw spring-boot:run    # levantar en http://localhost:8080
-./mvnw test               # tests (requiere la base levantada)
+./mvnw test               # tests (requiere Docker; no usan la base local)
 ```
 
 En PowerShell, reemplazar `./mvnw` por `.\mvnw.cmd`.

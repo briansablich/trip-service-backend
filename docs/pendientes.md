@@ -46,8 +46,8 @@
 
 ## Base técnica
 
-- [ ] Migraciones con Flyway.
-- [ ] Tests con Testcontainers.
+- [x] Migraciones con Flyway.
+- [x] Tests con Testcontainers.
 - [ ] Unificar mayúsculas de tablas y base entre SQL y entidades.
 - [ ] Reemplazar el procedure `GetViajesRendidos` por una consulta JPQL.
 - [ ] Manejo global de errores y validaciones.
