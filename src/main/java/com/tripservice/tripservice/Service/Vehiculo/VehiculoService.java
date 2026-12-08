@@ -1,5 +1,7 @@
 package com.tripservice.tripservice.Service.Vehiculo;
 
+import com.tripservice.tripservice.Repository.ChoferRepository;
+import com.tripservice.tripservice.Config.Permisos;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Exception.ResourceNotFoundException;
 import com.tripservice.tripservice.Dto.ChoferDto;
@@ -17,13 +19,19 @@ import java.util.List;
 @Service
 class VehiculoService implements IVehiculoService{
 
+    private final ChoferRepository choferRepository;
+
+    private final Permisos permisos;
+
     private final VerificadorDeAgencia verificador;
 
     private final VehiculoRepository vehiculoRepository;
     private final VehiculoMapper vehiculoMapper;
 
     @Autowired
-    VehiculoService(VehiculoRepository vehiculoRepository, VehiculoMapper vehiculoMapper, VerificadorDeAgencia verificador) {
+    VehiculoService(VehiculoRepository vehiculoRepository, VehiculoMapper vehiculoMapper, VerificadorDeAgencia verificador, Permisos permisos, ChoferRepository choferRepository) {
+        this.choferRepository = choferRepository;
+        this.permisos = permisos;
         this.verificador = verificador;
         this.vehiculoMapper = vehiculoMapper;
         this.vehiculoRepository = vehiculoRepository;
@@ -31,9 +39,21 @@ class VehiculoService implements IVehiculoService{
 
     @Override
     public VehiculoDto findById(Integer id) {
+        // El chofer solo ve el vehículo de su ficha; otro, como si no existiera.
         Vehiculo v = vehiculoRepository.findById(id)
+                .filter(this::puedeVer)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe el vehículo con el id: " + id));
         return vehiculoMapper.toDto(v);
+    }
+
+    private boolean puedeVer(Vehiculo vehiculo) {
+        if (!permisos.esChofer()) {
+            return true;
+        }
+        Integer ficha = permisos.fichaDelChofer();
+        return ficha != null && choferRepository.findById(ficha)
+                .map(c -> c.getVehiculo() != null && c.getVehiculo().getId().equals(vehiculo.getId()))
+                .orElse(false);
     }
 
     @Override

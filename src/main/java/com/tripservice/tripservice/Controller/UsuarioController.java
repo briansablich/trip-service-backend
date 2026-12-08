@@ -1,5 +1,7 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Config.Permisos;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.tripservice.tripservice.Config.UsuarioAutenticado;
 import com.tripservice.tripservice.Dto.LoginDto;
 import com.tripservice.tripservice.Dto.RegistroUsuarioDto;
@@ -24,16 +26,19 @@ class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
+    @PreAuthorize(Permisos.PUBLICO)
     @PostMapping("/loguear")
     public ResponseEntity<TokensDto> loguear(@RequestBody LoginDto login) {
         return ResponseEntity.ok(usuarioService.loguear(login));
     }
 
+    @PreAuthorize(Permisos.PUBLICO)
     @PostMapping("/renovar")
     public ResponseEntity<TokensDto> renovar(@RequestBody RenovacionDto renovacion) {
         return ResponseEntity.ok(usuarioService.renovar(renovacion));
     }
 
+    @PreAuthorize(Permisos.AUTENTICADO)
     @PostMapping("/salir")
     public ResponseEntity<Void> salir(@RequestBody RenovacionDto renovacion,
                                       @AuthenticationPrincipal UsuarioAutenticado usuario) {
@@ -41,6 +46,7 @@ class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize(Permisos.DUENIO)
     @PostMapping("/registrar")
     public ResponseEntity<Void> registrarUsuario(@RequestBody RegistroUsuarioDto registro,
                                                  @AuthenticationPrincipal UsuarioAutenticado duenio) {

@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Rendicion;
 
+import com.tripservice.tripservice.Config.Permisos;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.RendicionesxchoferDto;
 import com.tripservice.tripservice.Dto.RendicionxviajeDto;
@@ -26,6 +27,8 @@ import java.util.List;
 @Service
 class RendicionService implements  IRendicionService {
 
+    private final Permisos permisos;
+
     private final VerificadorDeAgencia verificador;
 
     private final RendicionesxchoferRepository rendicionesxchoferRepository;
@@ -37,7 +40,8 @@ class RendicionService implements  IRendicionService {
     RendicionService(
             RendicionesxchoferRepository rendicionesxchoferRepository
             , RendicionesxchoferMapper rendicionesxchoferMapper
-            , ChoferRepository choferRepository, ViajeRepository viajeRepository, RendicionxviajeRepository rendicionxviajeRepository, VerificadorDeAgencia verificador) {
+            , ChoferRepository choferRepository, ViajeRepository viajeRepository, RendicionxviajeRepository rendicionxviajeRepository, VerificadorDeAgencia verificador, Permisos permisos) {
+        this.permisos = permisos;
         this.verificador = verificador;
         this.rendicionesxchoferRepository = rendicionesxchoferRepository;
         this.rendicionesxchoferMapper = rendicionesxchoferMapper;
@@ -100,7 +104,9 @@ class RendicionService implements  IRendicionService {
     @Override
     @Transactional
     public RendicionesxchoferDto findById(Long id) {
+        // El chofer solo ve sus rendiciones; una de otro chofer, como si no existiera.
         Rendicionesxchofer rendicionesxchofer = rendicionesxchoferRepository.findById(id)
+                .filter(r -> permisos.puedeVerDatoDelChofer(r.getChofer().getId()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe la rendicion con el id: " + id));
         return rendicionesxchoferMapper.toDto(rendicionesxchofer);
     }

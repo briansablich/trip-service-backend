@@ -1,5 +1,7 @@
 package com.tripservice.tripservice.Controller;
 
+import com.tripservice.tripservice.Config.Permisos;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
@@ -20,6 +22,7 @@ class VehiculoController {
         this.vehiculoService = vehiculoService;
     }
 
+    @PreAuthorize(Permisos.CUALQUIER_ROL)
     @GetMapping("/getporid/{id}")
     public ResponseEntity<VehiculoDto> getById(@PathVariable int id) {
         VehiculoDto vehiculoDto = vehiculoService.findById(id);
@@ -27,6 +30,7 @@ class VehiculoController {
         return ResponseEntity.notFound().build();
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/getporpatente/{patente}")
     public ResponseEntity<VehiculoDto> getByPatente(@PathVariable String patente) {
         VehiculoDto vehiculoDto = vehiculoService.findByPatente(patente);
@@ -34,30 +38,35 @@ class VehiculoController {
         return ResponseEntity.notFound().build();
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/getall")
     public ResponseEntity<List<VehiculoDto>> getAll() {
         List<VehiculoDto> vehiculoDto = vehiculoService.findAll();
         return ResponseEntity.ok(vehiculoDto);
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @GetMapping("/getportipo")
     public ResponseEntity<List<VehiculoDto>> getByTipo(@RequestParam TiposVehiculo tipo) {
         List<VehiculoDto> vehiculoDto = vehiculoService.findByTipoVehiculo(tipo);
         return ResponseEntity.ok(vehiculoDto);
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Boolean> deleteById(@PathVariable int id) {
         boolean deleted = vehiculoService.deleteById(id);
         return ResponseEntity.ok(deleted);
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @DeleteMapping("/deleteporpatente/{patente}")
     public ResponseEntity<Boolean> deleteByPatente(@PathVariable String patente) {
         boolean deleted = vehiculoService.deleteByPatente(patente);
         return ResponseEntity.ok(deleted);
     }
 
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
     @PostMapping("/guardar")
     public ResponseEntity<Boolean> saveVehiculo(@RequestBody VehiculoDto vehiculoDto) {
         boolean result = vehiculoService.save(vehiculoDto);

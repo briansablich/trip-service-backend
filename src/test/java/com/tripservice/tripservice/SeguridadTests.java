@@ -177,7 +177,8 @@ class SeguridadTests extends PruebaApi {
             assertThat(segundo.getString("venceSesion")).isEqualTo(primero.getString("venceSesion"));
             assertThat(sesionesActivas()).isEqualTo(1);
             token = segundo.getString("tokenAcceso");
-            assertThat(get(RUTA_PROTEGIDA).estado()).isEqualTo(200);
+            // Es un chofer: prueba el token nuevo con su propia ficha.
+            assertThat(get("/chofer/getporid/1").estado()).isEqualTo(200);
         }
 
         @Test

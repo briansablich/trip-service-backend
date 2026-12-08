@@ -77,8 +77,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 ## Seguridad
 
 ### S1. Toda la API es pública — Alta (resuelto)
-- **Resuelto (Fase 2, paso 2):** la API pide un token JWT salvo login y renovación.
-  Los permisos por rol llegan en el paso 4.
+- **Resuelto (Fase 2, pasos 2 y 4):** la API pide un token JWT salvo login y renovación,
+  y cada endpoint declara qué roles lo pueden usar (D27). Falta la ventana de 2 meses
+  del admin (Fase 3.8).
 - **Evidencia:** `Config/SecurityConfig.java:22-26` (`csrf.disable()` y
   `anyRequest().permitAll()`).
 - **Dominio:** tres roles con permisos distintos; el chofer solo ve lo suyo; el admin,
