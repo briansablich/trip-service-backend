@@ -39,7 +39,8 @@ Un paso por rama, cada uno con sus tests.
 4. Permisos por rol (D11, D24). Tests: cada rol solo ve lo suyo.
 5. Respuestas sin datos personales de más y sin listas completas sin paginar (S5);
    domicilio propio por ficha (A3); quitar el borrado físico de viajes y vehículos
-   (V1, B3).
+   (V1, B3). Persona reutilizada solo si ya es chofer o cliente de la agencia con ese
+   DNI; nuevas rutas `/empresa/getpage` y `/vehiculo/getpage`.
 
 Errores silenciosos y estados (E1, B1, B2, E4) se corrigen cuando la Fase 3 toque cada
 servicio.

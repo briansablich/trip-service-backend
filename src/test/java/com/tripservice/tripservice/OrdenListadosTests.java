@@ -62,7 +62,6 @@ class OrdenListadosTests extends PruebaApi {
         // Misma fecha para las tres: decide el id.
         jdbc.update("UPDATE RENDICIONESXCHOFER SET FECHAHORAACTUALIZACION = '2026-06-15 12:00:00'");
 
-        assertThat(ids(new JSONArray(get("/rendicionxchofer/getall").cuerpo()))).containsExactly(3L, 2L, 1L);
         assertThat(ids(new JSONObject(get("/rendicionxchofer/findpage").cuerpo()).getJSONArray("content")))
                 .containsExactly(3L, 2L, 1L);
         assertThat(ids(new JSONObject(get("/rendicionxchofer/getpagexchofer/1").cuerpo()).getJSONArray("content")))

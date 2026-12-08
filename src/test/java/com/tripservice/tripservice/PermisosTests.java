@@ -48,7 +48,6 @@ class PermisosTests extends PruebaApi {
     static List<Endpoint> tabla() {
         return List.of(
                 // Viajes
-                e("GET", "/viaje/findall", "/viaje/findall", SI, SI, NO),
                 e("GET", "/viaje/findpage", "/viaje/findpage", SI, SI, NO),
                 e("GET", "/viaje/getentrefecha/{fecha1}/{fecha2}", "/viaje/getentrefecha/2000-01-01/2100-01-01", SI, SI, NO),
                 e("GET", "/viaje/getenfecha/{fecha1}", "/viaje/getenfecha/" + FECHA_DATOS, SI, SI, NO),
@@ -58,9 +57,7 @@ class PermisosTests extends PruebaApi {
                 e("GET", "/viaje/getallrendicionporchofer/{idchofer}/{incluir}", "/viaje/getallrendicionporchofer/1/true", SI, SI, SI),
                 e("GET", "/viaje/getporid/{id}", "/viaje/getporid/1", SI, SI, SI),
                 e("POST", "/viaje/guardar", "/viaje/guardar", SI, SI, NO),
-                e("DELETE", "/viaje/deleteporid/{id}", "/viaje/deleteporid/17", SI, NO, NO),
                 // Choferes
-                e("GET", "/chofer/getall", "/chofer/getall", SI, SI, NO),
                 e("GET", "/chofer/getpage", "/chofer/getpage", SI, SI, NO),
                 e("GET", "/chofer/getporid/{id}", "/chofer/getporid/1", SI, SI, SI),
                 e("POST", "/chofer/guardar", "/chofer/guardar", SI, SI, NO),
@@ -71,12 +68,12 @@ class PermisosTests extends PruebaApi {
                 e("POST", "/cliente/guardar", "/cliente/guardar", SI, SI, NO),
                 e("DELETE", "/cliente/deleteporid/{id}", "/cliente/deleteporid/5", SI, SI, NO),
                 // Empresas
-                e("GET", "/empresa/getall", "/empresa/getall", SI, SI, NO),
+                e("GET", "/empresa/getpage", "/empresa/getpage", SI, SI, NO),
                 e("GET", "/empresa/getporid/{idempresa}", "/empresa/getporid/1", SI, SI, NO),
                 e("POST", "/empresa/guardar", "/empresa/guardar", SI, SI, NO),
                 e("DELETE", "/empresa/deleteporid/{id}", "/empresa/deleteporid/1", SI, SI, NO),
                 // Vehículos
-                e("GET", "/vehiculo/getall", "/vehiculo/getall", SI, SI, NO),
+                e("GET", "/vehiculo/getpage", "/vehiculo/getpage", SI, SI, NO),
                 e("GET", "/vehiculo/getporid/{id}", "/vehiculo/getporid/1", SI, SI, SI),
                 e("GET", "/vehiculo/getporpatente/{patente}", "/vehiculo/getporpatente/ABC123", SI, SI, NO),
                 e("GET", "/vehiculo/getportipo", "/vehiculo/getportipo?tipo=1", SI, SI, NO),
@@ -84,7 +81,6 @@ class PermisosTests extends PruebaApi {
                 e("DELETE", "/vehiculo/delete/{id}", "/vehiculo/delete/3", SI, SI, NO),
                 e("DELETE", "/vehiculo/deleteporpatente/{patente}", "/vehiculo/deleteporpatente/GHI789", SI, SI, NO),
                 // Rendiciones (D24: el admin las ve pero no las crea)
-                e("GET", "/rendicionxchofer/getall", "/rendicionxchofer/getall", SI, SI, NO),
                 e("GET", "/rendicionxchofer/findpage", "/rendicionxchofer/findpage", SI, SI, NO),
                 e("GET", "/rendicionxchofer/getporid/{idrendicion}", "/rendicionxchofer/getporid/1", SI, SI, SI),
                 e("GET", "/rendicionxchofer/getpagexchofer/{id}", "/rendicionxchofer/getpagexchofer/1", SI, SI, SI),

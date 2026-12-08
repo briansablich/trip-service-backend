@@ -13,96 +13,18 @@
     },
     "importe": 500.75,
     "cliente": {
-      "estado": true,
-      "persona": {
-        "apellidos": "Ramírez",
-        "id": 6,
-        "dni": "30666777",
-        "nombres": "Sofía"
-      },
-      "domicilio": {
-        "ubicacion": "Lat:-34.4721, Long:-58.5281",
-        "direccion": "Av. Libertador 987",
-        "observaciones": null,
-        "localidad": "San Isidro",
-        "id": 6,
-        "provincia": {
-          "id": 2,
-          "nombre": "Buenos Aires"
-        },
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        }
-      },
-      "observaciones": "Cliente particular",
+      "apellidos": "Ramírez",
       "id": 3,
       "empresa": null,
-      "idsistema": {
-        "estado": true,
-        "id": 1,
-        "nombre": "AGENCIA 1"
-      },
-      "telefono": "1160000006",
-      "email": "sofia.ramirez@mail.com"
+      "nombres": "Sofía"
     },
     "fechahorapedidoviaje": null,
     "pagado": false,
     "factura": 1003,
     "chofer": {
-      "estado": true,
-      "persona": {
-        "apellidos": "López",
-        "id": 3,
-        "dni": "30333444",
-        "nombres": "Carlos"
-      },
-      "domicilio": {
-        "ubicacion": null,
-        "direccion": "Ruta 9 Km 45",
-        "observaciones": "Galpón grande",
-        "localidad": "Campana",
-        "id": 3,
-        "provincia": {
-          "id": 2,
-          "nombre": "Buenos Aires"
-        },
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        }
-      },
-      "observaciones": "Disponible solo en horario nocturno",
+      "apellidos": "López",
       "id": 3,
-      "vehiculo": {
-        "marca": "FORD",
-        "tipo": {
-          "tipo": "Ejecutivo",
-          "cantAsientos": 4,
-          "id": 1
-        },
-        "estado": true,
-        "nombremodelo": "FALCON",
-        "taxi": true,
-        "id": 5,
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        },
-        "modelo": 2023,
-        "patente": "MNO345"
-      },
-      "saldo": 0,
-      "idsistema": {
-        "estado": true,
-        "id": 1,
-        "nombre": "AGENCIA 1"
-      },
-      "telefono": "1160000003",
-      "email": "carlos.lopez@mail.com"
+      "nombres": "Carlos"
     },
     "comision": 50.08,
     "id": 3,

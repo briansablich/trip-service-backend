@@ -20,14 +20,10 @@ public interface IViajeService {
     Page<ViajeDto> findAllByCliente(Integer idCliente, Pageable pageable);
 
     //manejo calculos
-    List<ViajeDto> findAll();
     List<ViajeDto> findViajesRendidos(Integer idChofer, boolean incluir); //en false trae los viajes que faltan rendir
 
     //editar y grabar
     Boolean save(ViajeDto viajeDto);
-
-    //deletear
-    Boolean deleteById(Long id);
 
     //---------------------HASTA ACA ADMIN--------------------
 

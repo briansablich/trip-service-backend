@@ -8,7 +8,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 @RestController
 @RequestMapping("/empresa")
@@ -19,9 +21,9 @@ public class EmpresaController {
     EmpresaController(IEmpresaService empresaService) {this.empresaService = empresaService;}
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/getall")
-    public ResponseEntity<List<EmpresaDto>> empresaAll(){
-        return ResponseEntity.ok(empresaService.findAll());
+    @GetMapping("/getpage")
+    public ResponseEntity<Page<EmpresaDto>> empresaPage(@PageableDefault(page = 0, size = 10) Pageable pageable){
+        return ResponseEntity.ok(empresaService.findPage(pageable));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)

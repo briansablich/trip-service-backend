@@ -28,6 +28,13 @@
 - [ ] Los filtros por fecha usan UTC.
 - [x] Desempate en `/viaje/findpage` (`findAllByOrderByFechahoraviajeDescIdDesc`).
 - [x] Orden estable de `viajesIds` y de `findAll`/`findByChofer` en rendiciones.
+- [x] Respuestas sin datos personales de más y sin listas completas sin paginar (S5).
+- [x] Domicilio propio por ficha; persona reutilizada solo dentro de la agencia (A3).
+- [x] Sin borrado físico de viajes ni de vehículos (V1, B3).
+- [ ] Renombrar las rutas `DELETE .../deleteporid` y `/vehiculo/delete...`, que solo
+  activan o desactivan, y la ruta de cancelar viajes (Fase 4, junto con las pantallas).
+- [ ] Alta de cliente repetido deja un domicilio suelto: `ClienteService` sin
+  transacción (E1, Fase 3).
 - [ ] Orden declarado en las otras listas de viajes (por chofer, cliente, empresa y entre
   fechas). Hoy salen por id sin garantía; se resuelve en la Fase 4.
 

@@ -63,7 +63,6 @@ class AislamientoTests extends PruebaApi {
 
         @Test
         void viajes() throws JSONException {
-            assertThat(idsDeLista("/viaje/findall")).containsExactlyInAnyOrder(18L, 19L);
             assertThat(idsDePagina("/viaje/findpage")).containsExactly(19L, 18L);
             assertThat(idsDePagina("/viaje/getentrefecha/2000-01-01/2100-01-01?size=50"))
                     .containsExactlyInAnyOrder(18L, 19L);
@@ -86,9 +85,8 @@ class AislamientoTests extends PruebaApi {
 
         @Test
         void choferesClientesYEmpresas() throws JSONException {
-            assertThat(idsDeLista("/chofer/getall")).containsExactly(4L);
             assertThat(idsDePagina("/chofer/getpage")).containsExactly(4L);
-            assertThat(idsDeLista("/empresa/getall")).containsExactly(3L);
+            assertThat(idsDePagina("/empresa/getpage")).containsExactly(3L);
             assertThat(idsDeLista("/cliente/getporempresa/3")).containsExactly(6L);
             assertThat(get("/cliente/getporid/6").estado()).isEqualTo(200);
             noEncontrado("/chofer/getporid/1");
@@ -99,7 +97,7 @@ class AislamientoTests extends PruebaApi {
 
         @Test
         void vehiculos() throws JSONException {
-            assertThat(idsDeLista("/vehiculo/getall")).containsExactly(6L);
+            assertThat(idsDePagina("/vehiculo/getpage")).containsExactly(6L);
             assertThat(idsDeLista("/vehiculo/getportipo?tipo=2")).containsExactly(6L);
             // Misma patente que el vehículo 2 de la agencia 1 (A4): cada agencia ve el suyo.
             assertThat(new JSONObject(get("/vehiculo/getporpatente/DEF456").cuerpo()).getLong("id")).isEqualTo(6L);
@@ -108,7 +106,6 @@ class AislamientoTests extends PruebaApi {
 
         @Test
         void rendiciones() throws JSONException {
-            assertThat(idsDeLista("/rendicionxchofer/getall")).containsExactly(2L);
             assertThat(idsDePagina("/rendicionxchofer/findpage")).containsExactly(2L);
             assertThat(idsDePagina("/rendicionxchofer/getpagexchofer/4")).containsExactly(2L);
             noEncontrado("/rendicionxchofer/getporid/1");
@@ -161,12 +158,6 @@ class AislamientoTests extends PruebaApi {
         }
 
         @Test
-        void borrarViajeDeOtraAgencia() {
-            assertThat(delete("/viaje/deleteporid/19").estado()).isEqualTo(404);
-            assertThat(contar("SELECT COUNT(*) FROM VIAJES WHERE IDVIAJE = 19")).isEqualTo(1);
-        }
-
-        @Test
         void choferConVehiculoDeOtraAgencia() throws JSONException {
             datoInvalido(post("/chofer/guardar", """
                     {"persona": {"nombres": "Prueba", "apellidos": "Chofer", "dni": "90000011"},
@@ -216,8 +207,8 @@ class AislamientoTests extends PruebaApi {
             assertThat(post("/vehiculo/guardar", """
                     {"id": 6, "tipo": {"id": 1}, "modelo": 2024, "nombremodelo": "PISADO", "marca": "PISADO",
                      "patente": "PIS001", "taxi": false, "estado": true}""").estado()).isEqualTo(404);
-            // Borrado de vehículos: hoy responde 200 false si no lo encuentra (B3, paso 5).
-            assertThat(delete("/vehiculo/delete/6")).isEqualTo(new Respuesta(200, "false"));
+            // Activar o desactivar un vehículo de otra agencia: 404, como si no existiera (B3).
+            assertThat(delete("/vehiculo/delete/6").estado()).isEqualTo(404);
             assertThat(contar("SELECT COUNT(*) FROM VEHICULOS WHERE IDVEHICULO = 6 AND MARCA = 'TOYOTA' AND ESTADO = TRUE"))
                     .isEqualTo(1);
         }

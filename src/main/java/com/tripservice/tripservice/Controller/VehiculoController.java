@@ -10,6 +10,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+
 import java.util.List;
 
 @RestController
@@ -39,10 +43,9 @@ class VehiculoController {
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/getall")
-    public ResponseEntity<List<VehiculoDto>> getAll() {
-        List<VehiculoDto> vehiculoDto = vehiculoService.findAll();
-        return ResponseEntity.ok(vehiculoDto);
+    @GetMapping("/getpage")
+    public ResponseEntity<Page<VehiculoDto>> getPage(@PageableDefault(page = 0, size = 10) Pageable pageable) {
+        return ResponseEntity.ok(vehiculoService.findPage(pageable));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)

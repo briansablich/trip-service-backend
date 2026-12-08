@@ -55,7 +55,7 @@ class RendicionService implements  IRendicionService {
     public Boolean save(RendicionesxchoferDto dto) {
         verificador.rendicionAEditar(dto.getId());
         if (dto.getChofer() != null) {
-            verificador.chofer(dto.getChofer().getId());
+            verificador.chofer(dto.getChofer().id());
         }
         if (dto.getViajesIds() != null) {
             dto.getViajesIds().forEach(verificador::viaje);
@@ -65,7 +65,7 @@ class RendicionService implements  IRendicionService {
             Rendicionesxchofer rendicion = rendicionesxchoferMapper.toEntity(dto);
 
             // Seteamos el chofer y sistema (puedes usar getReferenceById para no ir a la DB)
-            rendicion.setChofer(choferRepository.getReferenceById(dto.getChofer().getId()));
+            rendicion.setChofer(choferRepository.getReferenceById(dto.getChofer().id()));
 
             // Guardamos para obtener el ID de la rendición
             Rendicionesxchofer rendicionGuardada = rendicionesxchoferRepository.save(rendicion);
@@ -127,14 +127,5 @@ class RendicionService implements  IRendicionService {
         // o buscar la entidad si el repo pide el objeto Chofer.
         Chofer chofer = choferRepository.getReferenceById(idChofer);
         return rendicionesxchoferRepository.findByChoferOrderByFechaHoraActualizacionDescIdDesc(chofer, pageable).map(rendicionesxchoferMapper::toDto);
-    }
-
-    @Override
-    @Transactional
-    public List<RendicionesxchoferDto> findAll() {
-        return rendicionesxchoferRepository.findAllByOrderByFechaHoraActualizacionDescIdDesc()
-                .stream()
-                .map(rendicionesxchoferMapper::toDto)
-                .toList();
     }
 }

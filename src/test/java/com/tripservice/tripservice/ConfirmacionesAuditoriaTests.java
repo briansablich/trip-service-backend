@@ -41,9 +41,12 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
         assertThat(contar("SELECT COUNT(*) FROM VIAJES WHERE FACTURA = 9003")).isZero();
     }
 
-    /** A3: alta de chofer sin DNI cuando ya hay dos personas sin DNI. */
+    /**
+     * A3, corregido en la Fase 2, paso 5: un alta sin DNI crea su propia persona, aunque ya
+     * haya otras sin DNI. Antes fallaba con 500.
+     */
     @Test
-    void a3_choferSinDniConDosPersonasSinDniFalla() {
+    void a3_choferSinDniConDosPersonasSinDniSeCrea() {
         jdbc.update("INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI) VALUES ('Sin', 'Dni Uno', NULL), ('Sin', 'Dni Dos', NULL)");
 
         Respuesta r = post("/chofer/guardar", """
@@ -53,8 +56,9 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
                                "idsistema": {"id": 1}, "provincia": {"id": 1}},
                  "saldo": 0, "estado": true, "idsistema": {"id": 1}}""");
 
-        assertThat(r).isEqualTo(new Respuesta(500, "false"));
-        assertThat(contar("SELECT COUNT(*) FROM CHOFERES")).isEqualTo(3);
+        assertThat(r).isEqualTo(new Respuesta(200, "true"));
+        assertThat(contar("SELECT COUNT(*) FROM CHOFERES")).isEqualTo(4);
+        assertThat(contar("SELECT COUNT(*) FROM PERSONAS WHERE DNI IS NULL")).isEqualTo(3);
     }
 
     /**

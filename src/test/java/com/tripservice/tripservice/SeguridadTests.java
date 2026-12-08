@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class SeguridadTests extends PruebaApi {
 
-    private static final String RUTA_PROTEGIDA = "/empresa/getall";
+    private static final String RUTA_PROTEGIDA = "/empresa/getpage";
 
     private static String login(String email, String clave) {
         return """

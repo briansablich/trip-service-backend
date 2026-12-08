@@ -30,13 +30,14 @@ de mergear.
 | Clase | Qué prueba |
 |---|---|
 | `MigracionesFlywayTests` | Migraciones aplicadas, datos fijos, sin el procedure (V4), tablas en `utf8mb4`. |
-| `ConsultasGetTests` | Los 36 `GET` que cubría `capturar.ps1`, contra respuestas de referencia. |
-| `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. |
+| `ConsultasGetTests` | 33 `GET` contra respuestas de referencia: los 36 que cubría `capturar.ps1`, menos los 5 listados sin paginar que se quitaron, más `/empresa/getpage` y `/vehiculo/getpage` (Fase 2, paso 5). |
+| `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. Sin la 28 y la 29: el borrado de viajes ya no existe (la 27 prueba que la ruta no está). |
 | `OrdenListadosTests` | Orden estable de `/viaje/findpage`, rendiciones y `viajesIds`. |
 | `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2). |
-| `ErroresTests` | Formato `ProblemDetail` y códigos 400, 404, 405 y 500. |
+| `FichasTests` | Persona y domicilio de cada ficha (A3) y que un viaje no muestre teléfono, DNI ni email (S5). |
+| `ErroresTests` | Formato `ProblemDetail` y códigos 400, 404, 405 y 500 (el 500, llamando al manejador directamente). |
 | `SeguridadTests`, `ClaveJwtTests`, `AltaAgenciaTests` | Login, tokens, sesiones, registro y alta de agencia. |
-| `ConsultasGetConOtraAgenciaTests` | Los mismos 36 `GET` con la agencia 2 cargada: las respuestas no cambian. |
+| `ConsultasGetConOtraAgenciaTests` | Los mismos 33 `GET` con la agencia 2 cargada: las respuestas no cambian. |
 | `AislamientoTests` | Una agencia no ve, no usa ni modifica datos de otra. |
 | `PermisosTests` | Cada endpoint con cada rol (dueño, admin, chofer), lo que el chofer solo ve si es suyo, y que ningún endpoint quede sin `@PreAuthorize`. |
 
@@ -45,7 +46,7 @@ un cliente real. Así las respuestas de error son las mismas que en producción.
 
 ## Datos de cada test
 
-`AislamientoTests` y `ConsultasGetConOtraAgenciaTests` cargan además
+`AislamientoTests`, `ConsultasGetConOtraAgenciaTests` y `FichasTests` cargan además
 `src/test/resources/datos/agencia2.sql` (un chofer, cliente, empresa, vehículo, viajes y
 una rendición de la agencia 2), aparte para no cambiar ids ni conteos de los demás.
 
@@ -88,14 +89,13 @@ cambio de comportamiento.
 
 | Test | Hoy | Hallazgo |
 |---|---|---|
-| `p03_domicilioSinProvincia` | Queda una persona sin chofer | E1 |
+| `p03_domicilioSinProvincia` | 500 en vez de 400 (ya no queda la persona suelta) | E1 |
+| `p08_mismoClienteRepetido` | Queda un domicilio suelto (el cliente no es transaccional) | E1 |
 | `p12_mismaEmpresaRepetida` | Se duplica la empresa con el mismo CUIT | E5 |
-| `p19_vehiculoInexistente` | 200 en vez de 404 | B3 (se quita en la Fase 2, paso 5) |
 | `p23_validaConTotalArbitrario` | El total llega del pedido | P2 |
 | `p24_viajeCancelado` | Rinde un viaje cancelado | P3 |
 | `p25b_viajeNuevoSinDomicilios` | 500 si el pedido no trae `domiciliosxviajes` | V16 |
-| `p27_borrarViajeSinRendir` | El viaje se borra en vez de cancelarse | V1 |
-| `ConfirmacionesAuditoriaTests` | Editar un viaje falla, viaje sin estado falla y DNI vacío repetido rompe el alta (U2 ya está corregido) | V6, V7, A3 |
+| `ConfirmacionesAuditoriaTests` | Editar un viaje falla y viaje sin estado falla (A3 y U2 ya están corregidos) | V6, V7 |
 
 ## Agregar un test
 

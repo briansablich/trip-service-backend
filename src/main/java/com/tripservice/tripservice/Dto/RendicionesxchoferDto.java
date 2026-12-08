@@ -21,7 +21,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RendicionesxchoferDto implements Serializable {
     private Long id;
-    private ChoferDto chofer;
+    private ChoferResumenDto chofer;
     private Instant fecharendicion;
     private BigDecimal totalrendido;
     private String observaciones;

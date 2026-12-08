@@ -25,8 +25,8 @@ public class ViajeDto implements Serializable {
     private SistemaDto idsistema;
     private Set<DomiciliosxviajeDto> domiciliosxviajes = new LinkedHashSet<>();
     private Long id;
-    private ChoferDto chofer;
-    private ClienteDto cliente;
+    private ChoferResumenDto chofer;
+    private ClienteResumenDto cliente;
     private String tipoviaje;
     private BigDecimal importe;
     private BigDecimal comision;

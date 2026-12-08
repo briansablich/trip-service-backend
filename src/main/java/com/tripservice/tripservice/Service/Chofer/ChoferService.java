@@ -1,25 +1,18 @@
 package com.tripservice.tripservice.Service.Chofer;
 
+import com.tripservice.tripservice.Service.Comun.DatosDeFicha;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Entity.Chofer;
-import com.tripservice.tripservice.Entity.Domicilio;
-import com.tripservice.tripservice.Entity.Persona;
 import com.tripservice.tripservice.Mapper.ChoferMapper;
 import com.tripservice.tripservice.Repository.ChoferRepository;
-import com.tripservice.tripservice.Repository.DomicilioRepository;
-import com.tripservice.tripservice.Repository.PersonaRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
-import java.util.Optional;
 
 @Service
 class ChoferService implements IChoferService {
@@ -28,15 +21,13 @@ class ChoferService implements IChoferService {
 
     private final ChoferRepository choferRepository;
     private final ChoferMapper choferMapper;
-    private final PersonaRepository personaRepository;
-    private final DomicilioRepository domicilioRepository;
+    private final DatosDeFicha datosDeFicha;
 
-    ChoferService(ChoferRepository choferRepository, ChoferMapper choferMapper, PersonaRepository personaRepository, DomicilioRepository domicilioRepository, VerificadorDeAgencia verificador) {
+    ChoferService(ChoferRepository choferRepository, ChoferMapper choferMapper, DatosDeFicha datosDeFicha, VerificadorDeAgencia verificador) {
         this.verificador = verificador;
         this.choferRepository = choferRepository;
         this.choferMapper = choferMapper;
-        this.personaRepository = personaRepository;
-        this.domicilioRepository = domicilioRepository;
+        this.datosDeFicha = datosDeFicha;
     }
 
     @Override
@@ -50,38 +41,19 @@ class ChoferService implements IChoferService {
             // 1. Mapear DTO a Entidad
             Chofer chofer = choferMapper.toEntity(choferDto);
 
-            // 2. Manejar la Persona (Ya lo tenemos)
-            Persona persona = chofer.getPersona();
-            Optional<Persona> personaExistente = personaRepository.findByDni(persona.getDni());
-            if (personaExistente.isPresent()) {
-                chofer.setPersona(personaExistente.get());
+            // Persona y domicilio según A3 (ver DatosDeFicha)
+            if (chofer.getId() == null) {
+                chofer.setPersona(datosDeFicha.personaParaAlta(chofer.getPersona()));
+                chofer.setDomicilio(datosDeFicha.domicilioPara(null, chofer.getDomicilio()));
             } else {
-                personaRepository.save(persona);
+                Chofer actual = choferRepository.findById(chofer.getId()).orElseThrow();
+                chofer.setPersona(datosDeFicha.personaParaEdicion(
+                        actual.getPersona() == null ? null : actual.getPersona().getId(), chofer.getPersona()));
+                chofer.setDomicilio(datosDeFicha.domicilioPara(
+                        actual.getDomicilio() == null ? null : actual.getDomicilio().getId(), chofer.getDomicilio()));
             }
 
-            // 3. Manejar el Domicilio (Aquí estaba el error)
-            if (chofer.getDomicilio() != null) {
-                Domicilio domicilio = chofer.getDomicilio();
-
-                Optional<Domicilio> domExistente = domicilioRepository.findByDireccionAndLocalidadAndProvinciaId(
-                        domicilio.getDireccion(),
-                        domicilio.getLocalidad(),
-                        domicilio.getProvincia().getId()
-                );
-
-                if (domExistente.isPresent()) {
-                    // IMPORTANTE: Si existe, reemplazamos el objeto entero por el de la BD
-                    chofer.setDomicilio(domExistente.get());
-                } else {
-                    // Si no existe, nos aseguramos de que el ID sea null antes de guardar
-                    // por si el mapper le puso un 0 o algo que confunda a Hibernate
-                    domicilio.setId(null);
-                    domicilioRepository.save(domicilio);
-                }
-            }
-
-
-            // 4. Ahora que Persona y Domicilio tienen ID, guardamos el Chofer
+            // Con persona y domicilio ya guardados, se guarda la ficha
             choferRepository.save(chofer);
             return true;
 
@@ -111,14 +83,5 @@ class ChoferService implements IChoferService {
     @Override
     public Page<ChoferDto> findPageChofers(Pageable page) {
         return choferRepository.findAll(page).map(choferMapper::toDto);
-    }
-
-    // funcion para hacer filtros
-    @Override
-    public List<ChoferDto> findAllChofers() {
-        return choferRepository.findAll()
-                .stream()
-                .map(choferMapper::toDto)
-                .toList();
     }
 }

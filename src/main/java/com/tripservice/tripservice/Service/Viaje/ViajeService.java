@@ -133,22 +133,14 @@ class ViajeService implements IViajeService {
     }
 
     @Override
-    public List<ViajeDto> findAll() {
-        return viajeRepository.findAll()
-                .stream()
-                .map(viajeMapper::toDto)
-                .toList();
-    }
-
-    @Override
     @Transactional
     public Boolean save(ViajeDto viajeDto) {
         verificador.viajeAEditar(viajeDto.getId());
         if (viajeDto.getChofer() != null) {
-            verificador.chofer(viajeDto.getChofer().getId());
+            verificador.chofer(viajeDto.getChofer().id());
         }
         if (viajeDto.getCliente() != null) {
-            verificador.cliente(viajeDto.getCliente().getId());
+            verificador.cliente(viajeDto.getCliente().id());
         }
         if (viajeDto.getDomiciliosxviajes() != null) {
             viajeDto.getDomiciliosxviajes().stream()
@@ -164,17 +156,6 @@ class ViajeService implements IViajeService {
             // Loguear el error es buena práctica
             log.error("Error al guardar viaje: {}", e.getMessage());
             return false;
-        }
-    }
-
-    @Override
-    @Transactional
-    public Boolean deleteById(Long id) {
-        if (viajeRepository.existsById(id)) {
-            viajeRepository.deleteById(id);
-            return true;
-        } else {
-            throw new ResourceNotFoundException("No se puede eliminar: No existe el viaje con id: " + id);
         }
     }
 

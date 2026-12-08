@@ -1,19 +1,18 @@
 package com.tripservice.tripservice.Service.Empresa;
 
+import com.tripservice.tripservice.Service.Comun.DatosDeFicha;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.EmpresaDto;
-import com.tripservice.tripservice.Entity.Domicilio;
 import com.tripservice.tripservice.Entity.Empresa;
 import com.tripservice.tripservice.Mapper.EmpresaMapper;
-import com.tripservice.tripservice.Repository.DomicilioRepository;
 import com.tripservice.tripservice.Repository.EmpresaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
-import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class EmpresaService implements IEmpresaService{
@@ -22,14 +21,14 @@ public class EmpresaService implements IEmpresaService{
 
     private final EmpresaRepository empresaRepository;
     private final EmpresaMapper empresaMapper;
-    private final DomicilioRepository domicilioRepository;
+    private final DatosDeFicha datosDeFicha;
 
     @Autowired
-    public EmpresaService(EmpresaRepository empresaRepository, EmpresaMapper empresaMapper, DomicilioRepository domicilioRepository, VerificadorDeAgencia verificador) {
+    public EmpresaService(EmpresaRepository empresaRepository, EmpresaMapper empresaMapper, DatosDeFicha datosDeFicha, VerificadorDeAgencia verificador) {
         this.verificador = verificador;
         this.empresaRepository = empresaRepository;
         this.empresaMapper = empresaMapper;
-        this.domicilioRepository = domicilioRepository;
+        this.datosDeFicha = datosDeFicha;
     }
 
     @Override
@@ -38,24 +37,15 @@ public class EmpresaService implements IEmpresaService{
         try{
             Empresa empresa = empresaMapper.toEntity(empresaDto);
             if (empresa.getDomicilio() != null) {
-                Domicilio domicilio = empresa.getDomicilio();
-
-                Optional<Domicilio> domExistente = domicilioRepository.findByDireccionAndLocalidadAndProvinciaId(
-                        domicilio.getDireccion(),
-                        domicilio.getLocalidad(),
-                        domicilio.getProvincia().getId()
-                );
-
-                if (domExistente.isPresent()) {
-                    // IMPORTANTE: Si existe, reemplazamos el objeto entero por el de la BD
-                    empresa.setDomicilio(domExistente.get());
-                } else {
-                    // Si no existe, nos aseguramos de que el ID sea null antes de guardar
-                    domicilio.setId(null);
-                    domicilioRepository.save(domicilio);
+                // Domicilio según A3 (ver DatosDeFicha)
+                Long idDomicilioActual = null;
+                if (empresa.getId() != null) {
+                    Empresa actual = empresaRepository.findById(empresa.getId()).orElseThrow();
+                    idDomicilioActual = actual.getDomicilio() == null ? null : actual.getDomicilio().getId();
                 }
-            empresaRepository.save(empresa);
-            return true;
+                empresa.setDomicilio(datosDeFicha.domicilioPara(idDomicilioActual, empresa.getDomicilio()));
+                empresaRepository.save(empresa);
+                return true;
             }
             return false;
         }
@@ -83,10 +73,7 @@ public class EmpresaService implements IEmpresaService{
     }
 
     @Override
-    public List<EmpresaDto> findAll() {
-        return empresaRepository.findAll()
-                .stream()
-                .map(empresaMapper::toDto)
-                .toList();
+    public Page<EmpresaDto> findPage(Pageable pageable) {
+        return empresaRepository.findAllByOrderByIdAsc(pageable).map(empresaMapper::toDto);
     }
 }
