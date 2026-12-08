@@ -2,8 +2,6 @@ package com.tripservice.tripservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.List;
@@ -13,9 +11,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Verifica que las migraciones de Flyway se apliquen sobre una base vacía.
  */
-@SpringBootTest
-@Import(TestcontainersConfig.class)
-class MigracionesFlywayTests {
+class MigracionesFlywayTests extends PruebaIntegracion {
 
     @Autowired
     private JdbcTemplate jdbc;

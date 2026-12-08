@@ -122,6 +122,16 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+
+            <!-- Los tests corren en la zona horaria de la operación, para que las
+                 respuestas de referencia no dependan de la máquina. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-Duser.timezone=America/Argentina/Buenos_Aires</argLine>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>

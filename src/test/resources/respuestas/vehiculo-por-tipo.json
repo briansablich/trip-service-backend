@@ -1,0 +1,44 @@
+{
+  "estado": 200,
+  "ruta": "\/vehiculo\/getportipo?tipo=1",
+  "cuerpo": [
+    {
+      "marca": "FORD",
+      "tipo": {
+        "tipo": "Ejecutivo",
+        "cantAsientos": 4,
+        "id": 1
+      },
+      "estado": true,
+      "nombremodelo": "FIESTA",
+      "taxi": true,
+      "id": 1,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "modelo": 2020,
+      "patente": "ABC123"
+    },
+    {
+      "marca": "FORD",
+      "tipo": {
+        "tipo": "Ejecutivo",
+        "cantAsientos": 4,
+        "id": 1
+      },
+      "estado": true,
+      "nombremodelo": "FALCON",
+      "taxi": true,
+      "id": 5,
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "modelo": 2023,
+      "patente": "MNO345"
+    }
+  ]
+}

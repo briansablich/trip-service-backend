@@ -1,0 +1,132 @@
+{
+  "estado": 200,
+  "ruta": "\/cliente\/getporempresa\/1",
+  "cuerpo": [
+    {
+      "estado": true,
+      "persona": {
+        "apellidos": "Martínez",
+        "id": 4,
+        "dni": "30444555",
+        "nombres": "Lucía"
+      },
+      "domicilio": {
+        "ubicacion": "Lat:-32.8895, Long:-68.8458",
+        "direccion": "Belgrano 789",
+        "observaciones": null,
+        "localidad": "Mendoza",
+        "id": 4,
+        "provincia": {
+          "id": 12,
+          "nombre": "Mendoza"
+        },
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        }
+      },
+      "observaciones": "Cliente VIP",
+      "id": 1,
+      "empresa": {
+        "estado": true,
+        "domicilio": {
+          "ubicacion": "Lat:-34.6037, Long:-58.3816",
+          "direccion": "Av. Corrientes 1234",
+          "observaciones": "Frente a la plaza",
+          "localidad": "CABA",
+          "id": 1,
+          "provincia": {
+            "id": 1,
+            "nombre": "CABA"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "cuit": "30-12345678-9",
+        "observaciones": "Cliente corporativo",
+        "id": 1,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "nombre": "Empresa Uno",
+        "email": "contacto@empresauno.com"
+      },
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "telefono": "1160000004",
+      "email": "lucia.martinez@mail.com"
+    },
+    {
+      "estado": true,
+      "persona": {
+        "apellidos": "Pére",
+        "id": 7,
+        "dni": "30111122",
+        "nombres": "Jorge"
+      },
+      "domicilio": {
+        "ubicacion": "Lat:-34.6037, Long:-58.3816",
+        "direccion": "Av. Corrientes 1234",
+        "observaciones": "Frente a la plaza",
+        "localidad": "CABA",
+        "id": 1,
+        "provincia": {
+          "id": 1,
+          "nombre": "CABA"
+        },
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        }
+      },
+      "observaciones": "Cliente Bueno",
+      "id": 4,
+      "empresa": {
+        "estado": true,
+        "domicilio": {
+          "ubicacion": "Lat:-34.6037, Long:-58.3816",
+          "direccion": "Av. Corrientes 1234",
+          "observaciones": "Frente a la plaza",
+          "localidad": "CABA",
+          "id": 1,
+          "provincia": {
+            "id": 1,
+            "nombre": "CABA"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "cuit": "30-12345678-9",
+        "observaciones": "Cliente corporativo",
+        "id": 1,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "nombre": "Empresa Uno",
+        "email": "contacto@empresauno.com"
+      },
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "telefono": "1160002201",
+      "email": "jorge.pere@mail.com"
+    }
+  ]
+}

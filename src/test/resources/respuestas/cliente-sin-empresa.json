@@ -1,0 +1,39 @@
+{
+  "estado": 200,
+  "ruta": "\/cliente\/getporid\/3",
+  "cuerpo": {
+    "estado": true,
+    "persona": {
+      "apellidos": "Ramírez",
+      "id": 6,
+      "dni": "30666777",
+      "nombres": "Sofía"
+    },
+    "domicilio": {
+      "ubicacion": "Lat:-34.4721, Long:-58.5281",
+      "direccion": "Av. Libertador 987",
+      "observaciones": null,
+      "localidad": "San Isidro",
+      "id": 6,
+      "provincia": {
+        "id": 2,
+        "nombre": "Buenos Aires"
+      },
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      }
+    },
+    "observaciones": "Cliente particular",
+    "id": 3,
+    "empresa": null,
+    "idsistema": {
+      "estado": true,
+      "id": 1,
+      "nombre": "AGENCIA 1"
+    },
+    "telefono": "1160000006",
+    "email": "sofia.ramirez@mail.com"
+  }
+}

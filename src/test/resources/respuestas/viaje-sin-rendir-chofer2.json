@@ -1,0 +1,653 @@
+{
+  "estado": 200,
+  "ruta": "\/viaje\/getallrendicionporchofer\/2\/false",
+  "cuerpo": [
+    {
+      "mediodepago": "Tarjeta",
+      "estado": "FINALIZADO",
+      "tipoviaje": "Premium",
+      "domiciliosxviajes": [],
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "importe": 2000.5,
+      "cliente": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Fernández",
+          "id": 5,
+          "dni": "30555666",
+          "nombres": "Pedro"
+        },
+        "domicilio": {
+          "ubicacion": null,
+          "direccion": "Mitre 2345",
+          "observaciones": "Entrada por calle lateral",
+          "localidad": "Bahía Blanca",
+          "id": 5,
+          "provincia": {
+            "id": 2,
+            "nombre": "Buenos Aires"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Cliente con pagos diferidos",
+        "id": 2,
+        "empresa": {
+          "estado": true,
+          "domicilio": {
+            "ubicacion": "Lat:-32.9468, Long:-60.6393",
+            "direccion": "Calle San Martín 456",
+            "observaciones": null,
+            "localidad": "Rosario",
+            "id": 2,
+            "provincia": {
+              "id": 20,
+              "nombre": "Santa Fe"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "cuit": "30-98765432-1",
+          "observaciones": "Cliente frecuente",
+          "id": 2,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "nombre": "Empresa Dos",
+          "email": "info@empresados.com"
+        },
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000005",
+        "email": "pedro.fernandez@mail.com"
+      },
+      "fechahorapedidoviaje": null,
+      "pagado": true,
+      "factura": 1005,
+      "chofer": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "dni": "30222333",
+          "nombres": "María"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-32.9468, Long:-60.6393",
+          "direccion": "Calle San Martín 456",
+          "observaciones": null,
+          "localidad": "Rosario",
+          "id": 2,
+          "provincia": {
+            "id": 20,
+            "nombre": "Santa Fe"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Especialista en viajes largos",
+        "id": 2,
+        "vehiculo": {
+          "marca": "VW",
+          "tipo": {
+            "tipo": "Normal",
+            "cantAsientos": 4,
+            "id": 2
+          },
+          "estado": true,
+          "nombremodelo": "GOL",
+          "taxi": false,
+          "id": 2,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "modelo": 2019,
+          "patente": "DEF456"
+        },
+        "saldo": 0,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000002",
+        "email": "maria.gomez@mail.com"
+      },
+      "comision": 300.05,
+      "id": 6,
+      "fechahoraviaje": "2026-06-15T12:00:00Z"
+    },
+    {
+      "mediodepago": "Tarjeta",
+      "estado": "ASIGNADO",
+      "tipoviaje": "Premium",
+      "domiciliosxviajes": [],
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "importe": 2800,
+      "cliente": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Martínez",
+          "id": 4,
+          "dni": "30444555",
+          "nombres": "Lucía"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-32.8895, Long:-68.8458",
+          "direccion": "Belgrano 789",
+          "observaciones": null,
+          "localidad": "Mendoza",
+          "id": 4,
+          "provincia": {
+            "id": 12,
+            "nombre": "Mendoza"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Cliente VIP",
+        "id": 1,
+        "empresa": {
+          "estado": true,
+          "domicilio": {
+            "ubicacion": "Lat:-34.6037, Long:-58.3816",
+            "direccion": "Av. Corrientes 1234",
+            "observaciones": "Frente a la plaza",
+            "localidad": "CABA",
+            "id": 1,
+            "provincia": {
+              "id": 1,
+              "nombre": "CABA"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "cuit": "30-12345678-9",
+          "observaciones": "Cliente corporativo",
+          "id": 1,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "nombre": "Empresa Uno",
+          "email": "contacto@empresauno.com"
+        },
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000004",
+        "email": "lucia.martinez@mail.com"
+      },
+      "fechahorapedidoviaje": null,
+      "pagado": true,
+      "factura": 1007,
+      "chofer": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "dni": "30222333",
+          "nombres": "María"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-32.9468, Long:-60.6393",
+          "direccion": "Calle San Martín 456",
+          "observaciones": null,
+          "localidad": "Rosario",
+          "id": 2,
+          "provincia": {
+            "id": 20,
+            "nombre": "Santa Fe"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Especialista en viajes largos",
+        "id": 2,
+        "vehiculo": {
+          "marca": "VW",
+          "tipo": {
+            "tipo": "Normal",
+            "cantAsientos": 4,
+            "id": 2
+          },
+          "estado": true,
+          "nombremodelo": "GOL",
+          "taxi": false,
+          "id": 2,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "modelo": 2019,
+          "patente": "DEF456"
+        },
+        "saldo": 0,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000002",
+        "email": "maria.gomez@mail.com"
+      },
+      "comision": 280,
+      "id": 8,
+      "fechahoraviaje": "2026-06-15T12:00:00Z"
+    },
+    {
+      "mediodepago": "Transferencia",
+      "estado": "CANCELADO_CON_COSTO",
+      "tipoviaje": "Normal",
+      "domiciliosxviajes": [],
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "importe": 3500,
+      "cliente": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Pére",
+          "id": 7,
+          "dni": "30111122",
+          "nombres": "Jorge"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-34.6037, Long:-58.3816",
+          "direccion": "Av. Corrientes 1234",
+          "observaciones": "Frente a la plaza",
+          "localidad": "CABA",
+          "id": 1,
+          "provincia": {
+            "id": 1,
+            "nombre": "CABA"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Cliente Bueno",
+        "id": 4,
+        "empresa": {
+          "estado": true,
+          "domicilio": {
+            "ubicacion": "Lat:-34.6037, Long:-58.3816",
+            "direccion": "Av. Corrientes 1234",
+            "observaciones": "Frente a la plaza",
+            "localidad": "CABA",
+            "id": 1,
+            "provincia": {
+              "id": 1,
+              "nombre": "CABA"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "cuit": "30-12345678-9",
+          "observaciones": "Cliente corporativo",
+          "id": 1,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "nombre": "Empresa Uno",
+          "email": "contacto@empresauno.com"
+        },
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160002201",
+        "email": "jorge.pere@mail.com"
+      },
+      "fechahorapedidoviaje": null,
+      "pagado": false,
+      "factura": 1010,
+      "chofer": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "dni": "30222333",
+          "nombres": "María"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-32.9468, Long:-60.6393",
+          "direccion": "Calle San Martín 456",
+          "observaciones": null,
+          "localidad": "Rosario",
+          "id": 2,
+          "provincia": {
+            "id": 20,
+            "nombre": "Santa Fe"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Especialista en viajes largos",
+        "id": 2,
+        "vehiculo": {
+          "marca": "VW",
+          "tipo": {
+            "tipo": "Normal",
+            "cantAsientos": 4,
+            "id": 2
+          },
+          "estado": true,
+          "nombremodelo": "GOL",
+          "taxi": false,
+          "id": 2,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "modelo": 2019,
+          "patente": "DEF456"
+        },
+        "saldo": 0,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000002",
+        "email": "maria.gomez@mail.com"
+      },
+      "comision": 350,
+      "id": 11,
+      "fechahoraviaje": "2026-06-16T00:00:00Z"
+    },
+    {
+      "mediodepago": "Efectivo",
+      "estado": "CANCELADO",
+      "tipoviaje": "Normal",
+      "domiciliosxviajes": [],
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "importe": 600,
+      "cliente": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Ramírez",
+          "id": 6,
+          "dni": "30666777",
+          "nombres": "Sofía"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-34.4721, Long:-58.5281",
+          "direccion": "Av. Libertador 987",
+          "observaciones": null,
+          "localidad": "San Isidro",
+          "id": 6,
+          "provincia": {
+            "id": 2,
+            "nombre": "Buenos Aires"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Cliente particular",
+        "id": 3,
+        "empresa": null,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000006",
+        "email": "sofia.ramirez@mail.com"
+      },
+      "fechahorapedidoviaje": null,
+      "pagado": false,
+      "factura": 1013,
+      "chofer": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "dni": "30222333",
+          "nombres": "María"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-32.9468, Long:-60.6393",
+          "direccion": "Calle San Martín 456",
+          "observaciones": null,
+          "localidad": "Rosario",
+          "id": 2,
+          "provincia": {
+            "id": 20,
+            "nombre": "Santa Fe"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Especialista en viajes largos",
+        "id": 2,
+        "vehiculo": {
+          "marca": "VW",
+          "tipo": {
+            "tipo": "Normal",
+            "cantAsientos": 4,
+            "id": 2
+          },
+          "estado": true,
+          "nombremodelo": "GOL",
+          "taxi": false,
+          "id": 2,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "modelo": 2019,
+          "patente": "DEF456"
+        },
+        "saldo": 0,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000002",
+        "email": "maria.gomez@mail.com"
+      },
+      "comision": 60,
+      "id": 14,
+      "fechahoraviaje": "2026-06-16T12:00:00Z"
+    },
+    {
+      "mediodepago": "Transferencia",
+      "estado": "FINALIZADO",
+      "tipoviaje": "Premium",
+      "domiciliosxviajes": [],
+      "idsistema": {
+        "estado": true,
+        "id": 1,
+        "nombre": "AGENCIA 1"
+      },
+      "importe": 3100,
+      "cliente": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Fernández",
+          "id": 5,
+          "dni": "30555666",
+          "nombres": "Pedro"
+        },
+        "domicilio": {
+          "ubicacion": null,
+          "direccion": "Mitre 2345",
+          "observaciones": "Entrada por calle lateral",
+          "localidad": "Bahía Blanca",
+          "id": 5,
+          "provincia": {
+            "id": 2,
+            "nombre": "Buenos Aires"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Cliente con pagos diferidos",
+        "id": 2,
+        "empresa": {
+          "estado": true,
+          "domicilio": {
+            "ubicacion": "Lat:-32.9468, Long:-60.6393",
+            "direccion": "Calle San Martín 456",
+            "observaciones": null,
+            "localidad": "Rosario",
+            "id": 2,
+            "provincia": {
+              "id": 20,
+              "nombre": "Santa Fe"
+            },
+            "idsistema": {
+              "estado": true,
+              "id": 1,
+              "nombre": "AGENCIA 1"
+            }
+          },
+          "cuit": "30-98765432-1",
+          "observaciones": "Cliente frecuente",
+          "id": 2,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "nombre": "Empresa Dos",
+          "email": "info@empresados.com"
+        },
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000005",
+        "email": "pedro.fernandez@mail.com"
+      },
+      "fechahorapedidoviaje": null,
+      "pagado": true,
+      "factura": 1016,
+      "chofer": {
+        "estado": true,
+        "persona": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "dni": "30222333",
+          "nombres": "María"
+        },
+        "domicilio": {
+          "ubicacion": "Lat:-32.9468, Long:-60.6393",
+          "direccion": "Calle San Martín 456",
+          "observaciones": null,
+          "localidad": "Rosario",
+          "id": 2,
+          "provincia": {
+            "id": 20,
+            "nombre": "Santa Fe"
+          },
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          }
+        },
+        "observaciones": "Especialista en viajes largos",
+        "id": 2,
+        "vehiculo": {
+          "marca": "VW",
+          "tipo": {
+            "tipo": "Normal",
+            "cantAsientos": 4,
+            "id": 2
+          },
+          "estado": true,
+          "nombremodelo": "GOL",
+          "taxi": false,
+          "id": 2,
+          "idsistema": {
+            "estado": true,
+            "id": 1,
+            "nombre": "AGENCIA 1"
+          },
+          "modelo": 2019,
+          "patente": "DEF456"
+        },
+        "saldo": 0,
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "telefono": "1160000002",
+        "email": "maria.gomez@mail.com"
+      },
+      "comision": 310,
+      "id": 17,
+      "fechahoraviaje": "2026-06-15T12:00:00Z"
+    }
+  ]
+}
