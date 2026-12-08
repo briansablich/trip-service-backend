@@ -98,7 +98,7 @@ class RendicionService implements  IRendicionService {
     @Override
     @Transactional
     public Page<RendicionesxchoferDto> findPage(Pageable pageable) {
-        return rendicionesxchoferRepository.findAllByOrderByFechaHoraActualizacionDesc(pageable).map(rendicionesxchoferMapper::toDto);
+        return rendicionesxchoferRepository.findAllByOrderByFechaHoraActualizacionDescIdDesc(pageable).map(rendicionesxchoferMapper::toDto);
     }
 
     @Override
@@ -110,13 +110,13 @@ class RendicionService implements  IRendicionService {
         // Aquí podrías usar el id directamente si tu repo lo permite,
         // o buscar la entidad si el repo pide el objeto Chofer.
         Chofer chofer = choferRepository.getReferenceById(idChofer);
-        return rendicionesxchoferRepository.findByChofer(chofer, pageable).map(rendicionesxchoferMapper::toDto);
+        return rendicionesxchoferRepository.findByChoferOrderByFechaHoraActualizacionDescIdDesc(chofer, pageable).map(rendicionesxchoferMapper::toDto);
     }
 
     @Override
     @Transactional
     public List<RendicionesxchoferDto> findAll() {
-        return rendicionesxchoferRepository.findAll()
+        return rendicionesxchoferRepository.findAllByOrderByFechaHoraActualizacionDescIdDesc()
                 .stream()
                 .map(rendicionesxchoferMapper::toDto)
                 .toList();

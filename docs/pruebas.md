@@ -25,6 +25,7 @@ la colección de Postman `pruebas-manuales`, que se retiraron en la Fase 1 (paso
 | `MigracionesFlywayTests` | V1 y V2 aplicadas, datos fijos, procedure, tablas en `utf8mb4`. |
 | `ConsultasGetTests` | Los 36 `GET` que cubría `capturar.ps1`, contra respuestas de referencia. |
 | `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. |
+| `OrdenListadosTests` | Orden estable de `/viaje/findpage`, rendiciones y `viajesIds`. |
 | `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2). |
 
 Los tests de la API llaman a la aplicación por HTTP, en un puerto aleatorio, igual que
@@ -49,9 +50,8 @@ Cada `GET` se compara con su archivo en `src/test/resources/respuestas/<nombre>.
 (ruta, estado HTTP y cuerpo).
 
 - La hora de las respuestas de error de Spring (`timestamp`) no se compara.
-- `/viaje/findpage` y las rendiciones (por `viajesIds`) se comparan **sin mirar el
-  orden** de las listas, porque hoy no es estable (V15, P7). Pasan a compararse con orden
-  en el paso 6 de la Fase 1.
+- Todas las respuestas se comparan con el orden de las listas. `OrdenListadosTests`
+  prueba además los desempates de `/viaje/findpage` y de las rendiciones (V15, P7).
 
 Si un cambio modifica una respuesta **a propósito**, regenerar las referencias y revisar
 el diff de esos archivos en el PR:

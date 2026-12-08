@@ -54,7 +54,7 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | V12 | Media | La reasignación no deja historial | 3.6 |
 | V13 | Media | Filtros por fecha en UTC | Abierto |
 | V14 | Baja | Tipo de viaje y medio de pago como texto libre y obligatorio | 3.3 |
-| V15 | Baja | Orden no estable en `/viaje/findpage` | 1 |
+| V15 | Baja | Orden no estable en `/viaje/findpage` (resuelto) | 1 |
 | V16 | Media | Crear un viaje sin `domiciliosxviajes` falla | 3.3 |
 | P1 | Alta | El saldo del chofer se guarda y llega del pedido | 3.4 |
 | P2 | Alta | El total de la rendición llega del pedido | 3.4 |
@@ -62,7 +62,7 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | P4 | Media | La rendición no guarda autor y devuelve la fecha vacía | 3.4 |
 | P5 | Media | Clave de `RENDICIONXVIAJES` incompatible con tramos | 3.4 |
 | P6 | Media | Comisión sin validación | 3.3 |
-| P7 | Baja | Orden no estable de rendiciones y `viajesIds` | 1 |
+| P7 | Baja | Orden no estable de rendiciones y `viajesIds` (resuelto) | 1 |
 | B1 | Media | Cambiar estado responde `true` aunque falle | 2 |
 | B2 | Media | El estado por defecto en Java es `false` y en SQL `TRUE` | 1 / 2 |
 | B3 | Baja | Queda un borrado físico de vehículos sin usar | 2 |
@@ -317,11 +317,14 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** valores **ABIERTO** (`dominio.md:126`).
 - **Decisión:** Q11.
 
-### V15. Orden no estable en `/viaje/findpage` — Baja
+### V15. Orden no estable en `/viaje/findpage` — Baja (resuelto)
 - **Evidencia:** `Repository/ViajeRepository.java:21` ordena solo por fecha. El método con
   desempate que menciona `pendientes.md:26` todavía no existe.
 - **Dominio:** listas ordenadas por fecha (`pantallas.md:22-23`).
 - **Decisión:** ninguna (Fase 1).
+- **Resuelto** en la Fase 1, paso 6: fecha descendente y, si empata, id descendente.
+  Las otras listas de viajes (por chofer, cliente, empresa, entre fechas) quedan para la
+  Fase 4 (`pendientes.md`).
 
 ### V16. Crear un viaje sin `domiciliosxviajes` falla — Media (confirmado)
 - **Evidencia:** `Mapper/ViajeMapper.java:12-14` recorre `getDomiciliosxviajes()` sin
@@ -383,11 +386,14 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   (`dominio.md:149-155`). No dice si puede ser negativa o mayor que el importe.
 - **Decisión:** Q16.
 
-### P7. Orden no estable de rendiciones y `viajesIds` — Baja
+### P7. Orden no estable de rendiciones y `viajesIds` — Baja (resuelto)
 - **Evidencia:** `Mapper/RendicionesxchoferMapper.java:21-26` arma la lista desde un `Set`
   sin orden; `RendicionService.java:113,119` sin orden.
 - **Dominio:** — (ya en `pendientes.md:27`).
 - **Decisión:** ninguna (Fase 1).
+- **Resuelto** en la Fase 1, paso 6: rendiciones de la más reciente a la más vieja
+  (desempate por id) en `findpage`, `getpagexchofer` y `getall`; `viajesIds` en orden
+  cronológico por fecha del viaje (desempate por id).
 
 ## Bajas y estados
 

@@ -34,17 +34,12 @@ class ConsultasGetTests extends PruebaApi {
 
     /** Compara campos exactos y orden de las listas. */
     private static final JSONCompareMode CON_ORDEN = JSONCompareMode.STRICT;
-    /**
-     * Compara campos exactos sin mirar el orden de las listas. Para las respuestas
-     * cuyo orden hoy no es estable (V15, P7); pasan a CON_ORDEN en el paso 6.
-     */
-    private static final JSONCompareMode SIN_ORDEN = JSONCompareMode.NON_EXTENSIBLE;
 
     static Stream<Arguments> consultas() {
         return Stream.of(
                 arguments("viaje-findall", "/viaje/findall", CON_ORDEN),
-                arguments("viaje-findpage", "/viaje/findpage", SIN_ORDEN),
-                arguments("viaje-findpage-pagina1", "/viaje/findpage?page=1", SIN_ORDEN),
+                arguments("viaje-findpage", "/viaje/findpage", CON_ORDEN),
+                arguments("viaje-findpage-pagina1", "/viaje/findpage?page=1", CON_ORDEN),
                 arguments("viaje-entre-fechas", "/viaje/getentrefecha/2000-01-01/2100-01-01?size=50", CON_ORDEN),
                 arguments("viaje-en-fecha", "/viaje/getenfecha/" + FECHA_DATOS + "?size=50", CON_ORDEN),
                 arguments("viaje-por-id", "/viaje/getporid/3", CON_ORDEN),
@@ -73,11 +68,11 @@ class ConsultasGetTests extends PruebaApi {
                 arguments("vehiculo-por-id-inexistente", "/vehiculo/getporid/9999", CON_ORDEN),
                 arguments("vehiculo-por-patente", "/vehiculo/getporpatente/GHI789", CON_ORDEN),
                 arguments("vehiculo-por-tipo", "/vehiculo/getportipo?tipo=1", CON_ORDEN),
-                arguments("rendicion-getall", "/rendicionxchofer/getall", SIN_ORDEN),
-                arguments("rendicion-findpage", "/rendicionxchofer/findpage", SIN_ORDEN),
-                arguments("rendicion-por-id", "/rendicionxchofer/getporid/1", SIN_ORDEN),
+                arguments("rendicion-getall", "/rendicionxchofer/getall", CON_ORDEN),
+                arguments("rendicion-findpage", "/rendicionxchofer/findpage", CON_ORDEN),
+                arguments("rendicion-por-id", "/rendicionxchofer/getporid/1", CON_ORDEN),
                 arguments("rendicion-por-id-inexistente", "/rendicionxchofer/getporid/9999", CON_ORDEN),
-                arguments("rendicion-por-chofer", "/rendicionxchofer/getpagexchofer/1", SIN_ORDEN)
+                arguments("rendicion-por-chofer", "/rendicionxchofer/getpagexchofer/1", CON_ORDEN)
         );
     }
 

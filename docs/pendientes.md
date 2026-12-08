@@ -23,8 +23,10 @@
 - [ ] `ChoferService.save` atrapa excepciones y puede dejar datos a medias.
 - [ ] `Chofer.estado` es `false` por defecto en Java y `TRUE` en SQL.
 - [ ] Los filtros por fecha usan UTC.
-- [ ] Desempate en `/viaje/findpage` (`findAllByOrderByFechahoraviajeDescIdDesc`).
-- [ ] Orden estable de `viajesIds` y de `findAll`/`findByChofer` en rendiciones.
+- [x] Desempate en `/viaje/findpage` (`findAllByOrderByFechahoraviajeDescIdDesc`).
+- [x] Orden estable de `viajesIds` y de `findAll`/`findByChofer` en rendiciones.
+- [ ] Orden declarado en las otras listas de viajes (por chofer, cliente, empresa y entre
+  fechas). Hoy salen por id sin garantía; se resuelve en la Fase 4.
 
 ## Modelo de datos (según `docs/dominio.md`)
 
