@@ -47,10 +47,40 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
         return responder(HttpStatus.NOT_FOUND, ex.getMessage(), pedido);
     }
 
+    @ExceptionHandler(DatoInvalidoException.class)
+    public ResponseEntity<ProblemDetail> datoInvalido(DatoInvalidoException ex, HttpServletRequest pedido) {
+        return responder(HttpStatus.BAD_REQUEST, ex.getMessage(), pedido);
+    }
+
+    @ExceptionHandler(ConflictoException.class)
+    public ResponseEntity<ProblemDetail> conflicto(ConflictoException ex, HttpServletRequest pedido) {
+        return responder(HttpStatus.CONFLICT, ex.getMessage(), pedido);
+    }
+
+    @ExceptionHandler(NoAutenticadoException.class)
+    public ResponseEntity<ProblemDetail> noAutenticado(NoAutenticadoException ex, HttpServletRequest pedido) {
+        return responder(HttpStatus.UNAUTHORIZED, ex.getMessage(), pedido);
+    }
+
+    /**
+     * Error no previsto. En nivel ERROR se registra solo el tipo de error y la ruta: el
+     * mensaje de algunas excepciones de la base incluye datos (por ejemplo, un DNI
+     * repetido). El detalle completo queda en nivel DEBUG, apagado en producción.
+     */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ProblemDetail> errorNoPrevisto(Exception ex, HttpServletRequest pedido) {
-        log.error("Error no controlado en {} {}", pedido.getMethod(), pedido.getRequestURI(), ex);
+        log.error("Error no controlado en {} {}: {}", pedido.getMethod(), pedido.getRequestURI(),
+                ex.getClass().getName());
+        log.debug("Detalle del error no controlado", ex);
         return responder(HttpStatus.INTERNAL_SERVER_ERROR, "Ocurrió un error interno.", pedido);
+    }
+
+    /** Arma el cuerpo de error con el formato de la API; lo usa también la capa de seguridad. */
+    public static ProblemDetail problema(HttpStatus estado, String detalle, String ruta) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(estado, detalle);
+        problema.setTitle(titulo(estado));
+        problema.setInstance(URI.create(ruta));
+        return problema;
     }
 
     /** Errores que resuelve Spring MVC (ruta inexistente, parámetro inválido, etc.). */
@@ -80,10 +110,7 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
     }
 
     private static ResponseEntity<ProblemDetail> responder(HttpStatus estado, String detalle, HttpServletRequest pedido) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(estado, detalle);
-        problema.setTitle(titulo(estado));
-        problema.setInstance(URI.create(pedido.getRequestURI()));
-        return ResponseEntity.status(estado).body(problema);
+        return ResponseEntity.status(estado).body(problema(estado, detalle, pedido.getRequestURI()));
     }
 
     private static String titulo(HttpStatusCode estado) {

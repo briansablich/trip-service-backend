@@ -86,13 +86,15 @@ cambio de comportamiento.
 | `p24_viajeCancelado` | Rinde un viaje cancelado | P3 |
 | `p25b_viajeNuevoSinDomicilios` | 500 si el pedido no trae `domiciliosxviajes` | V16 |
 | `p27_borrarViajeSinRendir` | El viaje se borra en vez de cancelarse | V1 |
-| `p33_loginConClaveIncorrecta` | Responde igual que con la clave correcta | S2 |
-| `ConfirmacionesAuditoriaTests` | Editar un viaje falla, viaje sin estado falla, DNI vacío repetido y email repetido rompen el alta y el login | V6, V7, A3, U2 |
+| `ConfirmacionesAuditoriaTests` | Editar un viaje falla, viaje sin estado falla y DNI vacío repetido rompe el alta (U2 ya está corregido) | V6, V7, A3 |
 
 ## Agregar un test
 
 - Tests de la API: extender `PruebaApi` (datos de prueba cargados y cliente HTTP con
-  `get`, `post` y `delete`).
+  `get`, `post` y `delete`). Cada pedido lleva el token del campo `token`: por defecto,
+  el del dueño de la agencia 1. Para otro usuario, `token = tokenDe(ADMIN_1)` (también
+  `CHOFER_1` y `DUENIO_2`); para llamar sin token, `token = null`. Los usuarios de
+  `db/04-datos-prueba.sql` tienen la clave `CLAVE_DE_PRUEBA`.
 - Tests que solo necesitan la aplicación y la base: extender `PruebaIntegracion`.
 - No crear otras configuraciones de `@SpringBootTest`: cada configuración distinta
   levanta otro contexto y otro contenedor.
@@ -100,5 +102,6 @@ cambio de comportamiento.
 ## Probar a mano
 
 La colección `postman/collections/tripservice.postman_collection.json` sirve para
-explorar la API con la aplicación levantada contra la base local. No reemplaza a los
+explorar la API con la aplicación levantada contra la base local. Antes, hacer login
+(`POST /usuario/loguear`) y usar el `tokenAcceso` como *Bearer Token*. No reemplaza a los
 tests.

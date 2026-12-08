@@ -113,3 +113,13 @@ Mientras siga **ABIERTO** si el admin puede hacer rendiciones (`dominio.md`), el
 las consulta y solo el dueño las crea. Es lo más restrictivo y abrirlo después es
 simple. Más adelante puede haber dos tipos de admin (uno con más permisos); se evalúa
 cuando haga falta.
+
+## D25. Duración de los tokens y sesiones
+Completa lo **ABIERTO** de D22. El token de acceso (JWT) vale 30 minutos. El login abre
+una **sesión de 90 días**: el front cambia el token de renovación por tokens nuevos
+(`/usuario/renovar`) sin pedirle nada al usuario, y a los 90 días hay que volver a
+iniciar sesión. Renovar no extiende la sesión. Cada token de renovación se usa una sola
+vez: si llega uno ya usado, se cierran todas las sesiones de ese usuario, porque pudo
+haber sido copiado. `/usuario/salir` cierra la sesión. Los tokens de renovación se
+guardan como hash en `SESIONES`, nunca en claro. Las duraciones se cambian con
+`JWT_DURACIONACCESO` y `JWT_DURACIONSESION`.

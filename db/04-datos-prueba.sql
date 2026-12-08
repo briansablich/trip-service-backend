@@ -92,3 +92,11 @@ VALUES
 	(1, 1, 1),
     (2, 1, 1),
     (4, 1, 1);
+-- Usuarios de prueba (Fase 2). Todos tienen la clave "clave-de-prueba" (hash bcrypt).
+-- Agencia 1: dueño, admin y un chofer (ligado al chofer 1). Agencia 2: su dueño.
+-- ROL: 1 OWNER, 2 ADMIN, 3 CHOFER.
+INSERT INTO USUARIOS (EMAIL, CONTRASENIA, ROL, CHOFER, IDSISTEMA) VALUES
+    ('duenio@agencia1.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 1, NULL, 1),
+    ('admin@agencia1.test',  '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 2, NULL, 1),
+    ('chofer@agencia1.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 3, 1, 1),
+    ('duenio@agencia2.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 1, NULL, 2);

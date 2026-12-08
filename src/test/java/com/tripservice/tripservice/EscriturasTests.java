@@ -418,8 +418,7 @@ class EscriturasTests extends PruebaApi {
     class Usuario {
 
         private static final String USUARIO = """
-                {"email": "prueba@correo.test", "contrasenia": "%s",
-                 "rol": {"id": 1}, "idsistema": {"id": 1}}""";
+                {"email": "prueba@correo.test", "contrasenia": "%s", "rol": "ADMIN"}""";
 
         private int usuarios() {
             return contar("SELECT COUNT(*) FROM USUARIOS");
@@ -430,8 +429,9 @@ class EscriturasTests extends PruebaApi {
             Respuesta r = post("/usuario/registrar", USUARIO.formatted("Clave123"));
 
             assertThat(r).isEqualTo(new Respuesta(201, ""));
-            assertThat(usuarios()).isEqualTo(1);
-            assertThat(contar("SELECT LENGTH(CONTRASENIA) FROM USUARIOS")).isEqualTo(60);
+            assertThat(usuarios()).isEqualTo(5);
+            assertThat(contar("SELECT LENGTH(CONTRASENIA) FROM USUARIOS WHERE EMAIL = 'prueba@correo.test'"))
+                    .isEqualTo(60);
         }
 
         @Test
@@ -440,8 +440,8 @@ class EscriturasTests extends PruebaApi {
 
             Respuesta r = post("/usuario/registrar", USUARIO.formatted("Clave123"));
 
-            assertThat(r.estado()).isEqualTo(500);
-            assertThat(usuarios()).isEqualTo(1);
+            assertThat(r.estado()).isEqualTo(409);
+            assertThat(usuarios()).isEqualTo(5);
         }
 
         @Test
@@ -450,17 +450,17 @@ class EscriturasTests extends PruebaApi {
 
             Respuesta r = post("/usuario/loguear", USUARIO.formatted("Clave123"));
 
-            assertThat(r).isEqualTo(new Respuesta(201, ""));
+            assertThat(r.estado()).isEqualTo(200);
+            assertThat(r.cuerpo()).contains("tokenAcceso", "tokenRenovacion");
         }
 
-        /** Comportamiento actual incorrecto: responde igual que con la clave correcta (S2). */
         @Test
         void p33_loginConClaveIncorrecta() {
             post("/usuario/registrar", USUARIO.formatted("Clave123"));
 
             Respuesta r = post("/usuario/loguear", USUARIO.formatted("incorrecta"));
 
-            assertThat(r).isEqualTo(new Respuesta(201, ""));
+            assertThat(r.estado()).isEqualTo(401);
         }
     }
 }

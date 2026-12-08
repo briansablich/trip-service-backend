@@ -57,20 +57,23 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
         assertThat(contar("SELECT COUNT(*) FROM CHOFERES")).isEqualTo(3);
     }
 
-    /** U2: el mismo email registrado en dos agencias rompe el login. */
+    /**
+     * U2, corregido en la Fase 2, paso 2: el email es único global (V3). El mismo email en
+     * otra agencia se rechaza y el login sigue funcionando.
+     */
     @Test
-    void u2_mismoEmailEnDosAgenciasRompeElLogin() {
+    void u2_mismoEmailEnDosAgenciasSeRechaza() {
         String usuario = """
-                {"email": "repetido@correo.test", "contrasenia": "Clave123",
-                 "rol": {"id": 1}, "idsistema": {"id": %d}}""";
-        Respuesta agencia1 = post("/usuario/registrar", usuario.formatted(1));
-        Respuesta agencia2 = post("/usuario/registrar", usuario.formatted(2));
+                {"email": "repetido@correo.test", "contrasenia": "Clave123", "rol": "ADMIN"}""";
+        Respuesta agencia1 = post("/usuario/registrar", usuario);
+        token = tokenDe(DUENIO_2);
+        Respuesta agencia2 = post("/usuario/registrar", usuario);
 
-        Respuesta login = post("/usuario/loguear", usuario.formatted(1));
+        Respuesta login = post("/usuario/loguear", usuario);
 
         assertThat(agencia1.estado()).isEqualTo(201);
-        assertThat(agencia2.estado()).isEqualTo(201);
-        assertThat(contar("SELECT COUNT(*) FROM USUARIOS WHERE EMAIL = 'repetido@correo.test'")).isEqualTo(2);
-        assertThat(login.estado()).isEqualTo(500);
+        assertThat(agencia2.estado()).isEqualTo(409);
+        assertThat(contar("SELECT COUNT(*) FROM USUARIOS WHERE EMAIL = 'repetido@correo.test'")).isEqualTo(1);
+        assertThat(login.estado()).isEqualTo(200);
     }
 }

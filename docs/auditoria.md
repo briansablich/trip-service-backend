@@ -76,7 +76,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 
 ## Seguridad
 
-### S1. Toda la API es pública — Alta
+### S1. Toda la API es pública — Alta (resuelto)
+- **Resuelto (Fase 2, paso 2):** la API pide un token JWT salvo login y renovación.
+  Los permisos por rol llegan en el paso 4.
 - **Evidencia:** `Config/SecurityConfig.java:22-26` (`csrf.disable()` y
   `anyRequest().permitAll()`).
 - **Dominio:** tres roles con permisos distintos; el chofer solo ve lo suyo; el admin,
@@ -84,14 +86,17 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Decisión:** resuelta en D22: JWT con JJWT, sin sesión; CSRF puede quedar
   desactivado.
 
-### S2. El login responde 201 aunque la clave sea incorrecta — Alta
+### S2. El login responde 201 aunque la clave sea incorrecta — Alta (resuelto)
+- **Resuelto (Fase 2, paso 2):** 200 con tokens, o 401.
 - **Evidencia:** `Controller/UsuarioController.java:22-26` ignora el `boolean` de
   `UsuarioService.loguear` (`Service/Usuario/UsuarioService.java:33-39`). Confirmado en
   la prueba manual 33 de `docs/pruebas.md`.
 - **Dominio:** login con email y contraseña (`pantallas.md`, T1).
 - **Decisión:** ninguna nueva; se resuelve con S1.
 
-### S3. Cualquiera puede registrarse con cualquier rol y agencia — Alta
+### S3. Cualquiera puede registrarse con cualquier rol y agencia — Alta (resuelto)
+- **Resuelto (Fase 2, paso 2):** solo el dueño registra, en su agencia, usuarios ADMIN
+  o CHOFER. La agencia y el primer dueño se crean con el perfil `alta-agencia` (D23).
 - **Evidencia:** `Controller/UsuarioController.java:28-32` (público por S1);
   `UsuarioService.java:25-30` toma `rol` e `idsistema` del cuerpo (`Dto/UsuarioDto.java:24-25`).
   Hoy se puede crear un usuario `OWNER` de cualquier agencia sin estar autenticado.
@@ -199,7 +204,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   el rol ADMIN es independiente de ser chofer (D2, D15, `dominio.md:35-39,70-73`).
 - **Decisión:** ninguna nueva (Fase 3.1). Ver Q3 sobre el dueño que también es chofer.
 
-### U2. Unicidad del email distinta en SQL y en la entidad — Media
+### U2. Unicidad del email distinta en SQL y en la entidad — Media (resuelto)
+- **Resuelto (Fase 2, paso 2):** V3 hace el email único global, como la entidad y D2.
 - **Evidencia:** SQL: único por `(IDSISTEMA, EMAIL)` (`db/01-schema.sql:233`). Entidad:
   único global (`Entity/Usuario.java:12`). `Repository/UsuarioRepository.java:10`
   devuelve `Object` y `UsuarioService.java:34` lo castea: con el mismo email en dos

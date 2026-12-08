@@ -1,13 +1,18 @@
 package com.tripservice.tripservice.Controller;
 
-import com.tripservice.tripservice.Dto.UsuarioDto;
+import com.tripservice.tripservice.Config.UsuarioAutenticado;
+import com.tripservice.tripservice.Dto.LoginDto;
+import com.tripservice.tripservice.Dto.RegistroUsuarioDto;
+import com.tripservice.tripservice.Dto.RenovacionDto;
+import com.tripservice.tripservice.Dto.TokensDto;
 import com.tripservice.tripservice.Service.Usuario.IUsuarioService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/usuario")
@@ -20,14 +25,26 @@ class UsuarioController {
     }
 
     @PostMapping("/loguear")
-    public ResponseEntity<Void> loguear(@RequestBody UsuarioDto usuarioDto) {
-        usuarioService.loguear(usuarioDto.getEmail(),usuarioDto.getContrasenia());
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<TokensDto> loguear(@RequestBody LoginDto login) {
+        return ResponseEntity.ok(usuarioService.loguear(login));
+    }
+
+    @PostMapping("/renovar")
+    public ResponseEntity<TokensDto> renovar(@RequestBody RenovacionDto renovacion) {
+        return ResponseEntity.ok(usuarioService.renovar(renovacion));
+    }
+
+    @PostMapping("/salir")
+    public ResponseEntity<Void> salir(@RequestBody RenovacionDto renovacion,
+                                      @AuthenticationPrincipal UsuarioAutenticado usuario) {
+        usuarioService.salir(renovacion, usuario);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/registrar")
-    public ResponseEntity<Void> registrarUsuario(@RequestBody UsuarioDto usuarioDto) {
-        usuarioService.registrarUsuario(usuarioDto);
-        return  ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<Void> registrarUsuario(@RequestBody RegistroUsuarioDto registro,
+                                                 @AuthenticationPrincipal UsuarioAutenticado duenio) {
+        usuarioService.registrarUsuario(registro, duenio);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }

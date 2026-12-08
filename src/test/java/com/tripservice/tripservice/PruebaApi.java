@@ -1,5 +1,8 @@
 package com.tripservice.tripservice;
 
+import com.tripservice.tripservice.Config.UsuarioAutenticado;
+import com.tripservice.tripservice.Service.Usuario.TokenService;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -17,6 +20,8 @@ import java.nio.charset.StandardCharsets;
  * Base de los tests que llaman a la API por HTTP, como un cliente real.
  * Antes de cada test la base vuelve a tener exactamente los datos de
  * db/04-datos-prueba.sql (D21), con la hora fija de datos/limpiar.sql.
+ * Cada pedido lleva el token de {@link #token}: por defecto, el del dueño de la
+ * agencia 1. Un test puede cambiarlo, o dejarlo en null para llamar sin token.
  */
 @Sql(scripts = {
         "classpath:datos/limpiar.sql",
@@ -28,6 +33,15 @@ public abstract class PruebaApi extends PruebaIntegracion {
     /** Fecha de la hora fija con que se cargan los datos de prueba. */
     protected static final String FECHA_DATOS = "2026-06-15";
 
+    /** Clave de todos los usuarios de db/04-datos-prueba.sql. */
+    protected static final String CLAVE_DE_PRUEBA = "clave-de-prueba";
+
+    /** Usuarios de db/04-datos-prueba.sql. */
+    protected static final UsuarioAutenticado DUENIO_1 = new UsuarioAutenticado(1, (short) 1, "OWNER", null);
+    protected static final UsuarioAutenticado ADMIN_1 = new UsuarioAutenticado(2, (short) 1, "ADMIN", null);
+    protected static final UsuarioAutenticado CHOFER_1 = new UsuarioAutenticado(3, (short) 1, "CHOFER", 1);
+    protected static final UsuarioAutenticado DUENIO_2 = new UsuarioAutenticado(4, (short) 2, "OWNER", null);
+
     private static final HttpClient HTTP = HttpClient.newHttpClient();
 
     @LocalServerPort
@@ -35,6 +49,21 @@ public abstract class PruebaApi extends PruebaIntegracion {
 
     @Autowired
     protected JdbcTemplate jdbc;
+
+    @Autowired
+    private TokenService tokens;
+
+    /** Token de acceso que se manda en cada pedido; null para no mandar ninguno. */
+    protected String token;
+
+    @BeforeEach
+    void usarTokenDelDuenio() {
+        token = tokenDe(DUENIO_1);
+    }
+
+    protected String tokenDe(UsuarioAutenticado usuario) {
+        return tokens.crear(usuario).token();
+    }
 
     protected record Respuesta(int estado, String cuerpo) {
     }
@@ -58,7 +87,11 @@ public abstract class PruebaApi extends PruebaIntegracion {
     }
 
     private HttpRequest.Builder pedido(String ruta) {
-        return HttpRequest.newBuilder(URI.create("http://localhost:" + puerto + ruta));
+        HttpRequest.Builder pedido = HttpRequest.newBuilder(URI.create("http://localhost:" + puerto + ruta));
+        if (token != null) {
+            pedido.header("Authorization", "Bearer " + token);
+        }
+        return pedido;
     }
 
     private Respuesta enviar(HttpRequest.Builder pedido) {
