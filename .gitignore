@@ -36,4 +36,5 @@ build/
 .env
 CLAUDE.local.md
 .claude/settings.local.json
+# Capturas locales de los scripts retirados (capturar/comparar)
 scripts/pruebas/resultados/

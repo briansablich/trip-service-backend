@@ -1,191 +1,97 @@
-# Pruebas antes y después de un cambio grande
+# Pruebas
 
-Dos partes: las consultas (`GET`) se comparan con un script; las escrituras se
-prueban a mano en Postman.
+La red de seguridad es `./mvnw test`. Reemplaza a los scripts `capturar`/`comparar` y a
+la colección de Postman `pruebas-manuales`, que se retiraron en la Fase 1 (paso 5).
 
-**Los resultados esperados salen de leer el código; no se ejecutaron contra la
-aplicación.** Si en la primera corrida algo no coincide, anotá lo obtenido: esa es
-tu línea base. Avisá si la diferencia parece un error de esta guía.
+## Cómo correrlas
 
-## Preparación (una sola vez)
-
-> Usar solo con la base local de pruebas: estos pasos la borran.
-
-1. Borrar la base y crearla vacía:
-   `DROP DATABASE IF EXISTS tripServiceDB; CREATE DATABASE tripServiceDB CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;`
-2. Levantar la aplicación una vez: Flyway crea las tablas, el procedimiento y los datos
-   fijos. Detenerla.
-3. Cargar `db/04-datos-prueba.sql`.
-4. Guardar una copia de ese estado. En PowerShell, desde la raíz del proyecto:
-
-```powershell
-mkdir scripts\pruebas\resultados -Force
-mysqldump -u root -p --routines --add-drop-database --default-character-set=utf8mb4 --result-file=scripts/pruebas/resultados/base.sql --databases tripServiceDB
+```bash
+./mvnw clean test
 ```
 
-**Para volver a ese estado** (con la aplicación detenida):
+- Necesita **Docker Desktop corriendo**. Los tests levantan su propio MySQL 8.4 en un
+  contenedor (Testcontainers), aplican las migraciones de Flyway y no tocan la base local.
+- La primera vez descarga la imagen `mysql:8.4`. Después, el contenedor tarda unos 30
+  segundos en arrancar y todos los tests lo comparten.
+- Usar siempre `clean`: el IDE puede dejar clases compiladas por él en `target/` y los
+  tests fallan con "Unresolved compilation problems".
+- Corren con la zona horaria `America/Argentina/Buenos_Aires` (configurada en el
+  `pom.xml`), así el resultado no depende de la máquina.
 
-```powershell
-mysql -u root -p --default-character-set=utf8mb4 -e "source scripts/pruebas/resultados/base.sql"
+## Qué cubren
+
+| Clase | Qué prueba |
+|---|---|
+| `MigracionesFlywayTests` | V1 y V2 aplicadas, datos fijos, procedure, tablas en `utf8mb4`. |
+| `ConsultasGetTests` | Los 36 `GET` que cubría `capturar.ps1`, contra respuestas de referencia. |
+| `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. |
+| `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2). |
+
+Los tests de la API llaman a la aplicación por HTTP, en un puerto aleatorio, igual que
+un cliente real. Así las respuestas de error son las mismas que en producción.
+
+## Datos de cada test
+
+Antes de cada test de la API la base vuelve a tener exactamente los datos de
+`db/04-datos-prueba.sql` (D21):
+
+1. `src/test/resources/datos/limpiar.sql` vacía las tablas que no son datos fijos y
+   reinicia los `AUTO_INCREMENT`, así los ids son siempre los mismos.
+2. Se carga `db/04-datos-prueba.sql` con la hora de la sesión fija en
+   **2026-06-15 12:00**: los `NOW()` del archivo dan siempre lo mismo.
+3. `src/test/resources/datos/restaurar-hora.sql` vuelve a la hora real.
+
+Cada test es independiente: no depende del orden en que corren.
+
+## Respuestas de referencia (`GET`)
+
+Cada `GET` se compara con su archivo en `src/test/resources/respuestas/<nombre>.json`
+(ruta, estado HTTP y cuerpo).
+
+- La hora de las respuestas de error de Spring (`timestamp`) no se compara.
+- `/viaje/findpage` y las rendiciones (por `viajesIds`) se comparan **sin mirar el
+  orden** de las listas, porque hoy no es estable (V15, P7). Pasan a compararse con orden
+  en el paso 6 de la Fase 1.
+
+Si un cambio modifica una respuesta **a propósito**, regenerar las referencias y revisar
+el diff de esos archivos en el PR:
+
+```bash
+./mvnw clean test -Dtest=ConsultasGetTests -Dactualizar.respuestas=true
 ```
 
-Si `mysql` o `mysqldump` no se reconocen, están en la carpeta `bin` de la
-instalación de MySQL: agregala al `PATH`. No uses `>` para generar la copia, porque
-Windows PowerShell cambia la codificación del archivo.
+Un diff inesperado en esos archivos es justamente lo que estos tests buscan detectar.
 
-Restaurar la copia, en vez de volver a correr los scripts, mantiene las mismas
-fechas e identificadores en las dos corridas.
+## Comportamiento incorrecto congelado
 
-## Recorrido
+Algunos tests fijan lo que hace hoy el código aunque esté mal. Llevan el comentario
+"Comportamiento actual incorrecto" y el hallazgo de `docs/auditoria.md` que lo corrige.
+Cuando se corrija ese hallazgo, el test se actualiza en la misma tarea, mostrando el
+cambio de comportamiento.
 
-| Paso | Antes del cambio | Después del cambio |
+| Test | Hoy | Hallazgo |
 |---|---|---|
-| 1 | Restaurar la copia y levantar la aplicación | Igual |
-| 2 | `capturar.ps1 antes` | `capturar.ps1 despues` |
-| 3 | | `comparar.ps1 antes despues` |
-| 4 | Pruebas manuales, anotando en "Antes" | Pruebas manuales, anotando en "Después" |
+| `p03_domicilioSinProvincia` | Queda una persona sin chofer | E1 |
+| `p12_mismaEmpresaRepetida` | Se duplica la empresa con el mismo CUIT | E5 |
+| `p19_vehiculoInexistente` | 200 en vez de 404 | E2 |
+| `p23_validaConTotalArbitrario` | El total llega del pedido | P2 |
+| `p24_viajeCancelado` | Rinde un viaje cancelado | P3 |
+| `p25b_viajeNuevoSinDomicilios` | 500 si el pedido no trae `domiciliosxviajes` | V16 |
+| `p27_borrarViajeSinRendir` | El viaje se borra en vez de cancelarse | V1 |
+| `p29_borrarViajeInexistente` | 500 en vez de 404 | E2 |
+| `p33_loginConClaveIncorrecta` | Responde igual que con la clave correcta | S2 |
+| `ConfirmacionesAuditoriaTests` | Editar un viaje falla, viaje sin estado falla, DNI vacío repetido y email repetido rompen el alta y el login | V6, V7, A3, U2 |
 
-Capturar siempre **antes** de las pruebas manuales, porque estas modifican datos.
+## Agregar un test
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\pruebas\capturar.ps1 antes
-powershell -ExecutionPolicy Bypass -File scripts\pruebas\capturar.ps1 despues
-powershell -ExecutionPolicy Bypass -File scripts\pruebas\comparar.ps1 antes despues
-```
+- Tests de la API: extender `PruebaApi` (datos de prueba cargados y cliente HTTP con
+  `get`, `post` y `delete`).
+- Tests que solo necesitan la aplicación y la base: extender `PruebaIntegracion`.
+- No crear otras configuraciones de `@SpringBootTest`: cada configuración distinta
+  levanta otro contexto y otro contenedor.
 
-Un `500` en la captura no significa que falle el script: puede ser el
-comportamiento actual (por ejemplo, un viaje inexistente). Revisá la primera captura
-y confirmá que los casos normales respondan `200`.
+## Probar a mano
 
-## Pruebas manuales
-
-Importar en Postman
-`postman/collections/pruebas-manuales.postman_collection.json` y ejecutarlas **en
-orden**, de a una: varias dependen de las anteriores. Después de cada una, correr la
-consulta en MySQL (con `USE tripServiceDB;`). Si la repetís, restaurá primero la copia.
-
-La marca ⚠ indica que el resultado esperado refleja un problema actual. Al migrar
-tiene que seguir igual; se corrige después, en otra tarea.
-
-
-### Chofer
-
-| N.º | Prueba | Respuesta esperada | En la base | Antes | Después |
-|---|---|---|---|---|---|
-| 01 | Chofer nuevo | `200 true` | choferes 4, personas 9, domicilios 7 | | |
-| 02 | Mismo chofer repetido | `500` | Sin cambios: 4, 9, 7 | | |
-| 03 | ⚠ Domicilio sin provincia | `500 false` | Queda la persona sin chofer: choferes 4, personas 10, domicilios 7 | | |
-| 04 | Cambiar estado del chofer 3 | `200 true` | Chofer 3 con ESTADO 0 | | |
-| 05 | Cambiar estado otra vez | `200 true` | Chofer 3 con ESTADO 1 | | |
-| 06 | Chofer inexistente | `404 false` | Sin cambios | | |
-
-Consulta para 01, 02, 03:
-
-```sql
-SELECT (SELECT COUNT(*) FROM CHOFERES) choferes, (SELECT COUNT(*) FROM PERSONAS) personas, (SELECT COUNT(*) FROM DOMICILIOS) domicilios;
-```
-
-Consulta para 04, 05:
-
-```sql
-SELECT IDCHOFER, ESTADO FROM CHOFERES WHERE IDCHOFER = 3;
-```
-
-### Cliente
-
-| N.º | Prueba | Respuesta esperada | En la base | Antes | Después |
-|---|---|---|---|---|---|
-| 07 | Cliente nuevo | `200 true` | clientes 6, personas 11, domicilios 8 | | |
-| 08 | Mismo cliente repetido | `500 false` | Sin cambios: 6, 11, 8 | | |
-| 09 | Cambiar estado del cliente 5 | `200 true` | Cliente 5 con ESTADO 0 | | |
-| 10 | Cambiar estado otra vez | `200 true` | Cliente 5 con ESTADO 1 | | |
-
-Consulta para 07, 08:
-
-```sql
-SELECT (SELECT COUNT(*) FROM CLIENTES) clientes, (SELECT COUNT(*) FROM PERSONAS) personas, (SELECT COUNT(*) FROM DOMICILIOS) domicilios;
-```
-
-Consulta para 09, 10:
-
-```sql
-SELECT IDCLIENTE, ESTADO FROM CLIENTES WHERE IDCLIENTE = 5;
-```
-
-### Empresa
-
-| N.º | Prueba | Respuesta esperada | En la base | Antes | Después |
-|---|---|---|---|---|---|
-| 11 | Empresa nueva | `200 true` | 3 empresas | | |
-| 12 | ⚠ Misma empresa repetida | `200 true` | 4 empresas: se duplica, mismo CUIT | | |
-| 13 | Cambiar estado de la empresa 1 | `200 true` | Empresa 1 con ESTADO 0 | | |
-| 14 | Cambiar estado otra vez | `200 true` | Empresa 1 con ESTADO 1 | | |
-
-Consulta para 11, 12, 13, 14:
-
-```sql
-SELECT IDEMPRESA, NOMBRE, ESTADO FROM EMPRESAS;
-```
-
-### Vehículo
-
-| N.º | Prueba | Respuesta esperada | En la base | Antes | Después |
-|---|---|---|---|---|---|
-| 15 | Vehículo nuevo | `201 true` | 6 vehículos | | |
-| 16 | Patente repetida | `500 false` | Siguen 6 | | |
-| 17 | Cambiar estado por id | `200 true` | Vehículo 4 con ESTADO 0 | | |
-| 18 | Cambiar estado por patente | `200 true` | Vehículo 4 con ESTADO 1 | | |
-| 19 | ⚠ Vehículo inexistente | `200 false` | Sin cambios (responde 200, no 404) | | |
-
-Consulta para 15, 16, 17, 18, 19:
-
-```sql
-SELECT IDVEHICULO, PATENTE, ESTADO FROM VEHICULOS;
-```
-
-### Rendición
-
-| N.º | Prueba | Respuesta esperada | En la base | Antes | Después |
-|---|---|---|---|---|---|
-| 20 | Incluye un viaje de otro chofer | `500` | Solo la rendición 1 (viajes 1, 2, 4). El viaje 5 sigue sin rendir | | |
-| 21 | Viaje ya rendido | `500` | Sin cambios | | |
-| 22 | Viaje inexistente | `500` | Sin cambios | | |
-| 23 | ⚠ Válida, con total arbitrario | `200 true` | Nueva rendición con viajes 5 y 10 y TOTALRENDIDO 1.00 (los viajes suman 2750) | | |
-| 24 | ⚠ Viaje cancelado | `200 true` | Se rinde el viaje 3, que está CANCELADO | | |
-
-Consulta para 20, 21, 22, 23, 24:
-
-```sql
-SELECT R.IDRENDICION, R.CHOFER, R.TOTALRENDIDO, X.VIAJE FROM RENDICIONESXCHOFER R LEFT JOIN RENDICIONXVIAJES X ON X.IDRENDICION = R.IDRENDICION ORDER BY R.IDRENDICION, X.VIAJE;
-```
-
-### Viaje
-
-| N.º | Prueba | Respuesta esperada | En la base | Antes | Después |
-|---|---|---|---|---|---|
-| 25 | Viaje nuevo | `201 true` | Aparece la factura 9001 | | |
-| 26 | Sin importe | `500` | No aparece la factura 9002 | | |
-| 27 | Borrar viaje sin rendir | `204 sin cuerpo` | El viaje 17 desaparece | | |
-| 28 | Borrar viaje rendido | `500` | El viaje 2 sigue | | |
-| 29 | ⚠ Borrar viaje inexistente | `500` | Sin cambios (debería ser 404) | | |
-
-Consulta para 25, 26, 27, 28, 29:
-
-```sql
-SELECT IDVIAJE, IMPORTE, ESTADO, FACTURA FROM VIAJES WHERE IDVIAJE IN (2, 17) OR FACTURA >= 9000;
-```
-
-### Usuario
-
-| N.º | Prueba | Respuesta esperada | En la base | Antes | Después |
-|---|---|---|---|---|---|
-| 30 | Registrar | `201` | 1 usuario, largo_hash 60 | | |
-| 31 | Email repetido | `500` | Sigue 1 usuario | | |
-| 32 | Login correcto | `201` | Sin cambios | | |
-| 33 | ⚠ Login con clave incorrecta | `201` | Responde igual que el correcto | | |
-
-Consulta para 30, 31, 33:
-
-```sql
-SELECT IDUSUARIO, EMAIL, LENGTH(CONTRASENIA) largo_hash FROM USUARIOS;
-```
+La colección `postman/collections/tripservice.postman_collection.json` sirve para
+explorar la API con la aplicación levantada contra la base local. No reemplaza a los
+tests.
