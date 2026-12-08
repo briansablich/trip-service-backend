@@ -52,7 +52,8 @@
 - [x] Tests con Testcontainers.
 - [ ] Unificar mayúsculas de tablas y base entre SQL y entidades.
 - [ ] Reemplazar el procedure `GetViajesRendidos` por una consulta JPQL.
-- [ ] Manejo global de errores y validaciones.
+- [x] Manejo global de errores (`ProblemDetail`).
+- [ ] Validaciones de los pedidos.
 - [ ] Paquetes por módulo.
 - [ ] Actualizar a MySQL 8.4
 - [x] GitHub Actions: compilar y correr tests en cada pull request y push a `main`.

@@ -1,10 +1,10 @@
 {
-  "estado": 500,
+  "estado": 404,
   "ruta": "\/cliente\/getporempresa\/9999",
   "cuerpo": {
-    "path": "\/cliente\/getporempresa\/9999",
-    "error": "Internal Server Error",
-    "timestamp": "(no se compara)",
-    "status": 500
+    "instance": "\/cliente\/getporempresa\/9999",
+    "detail": "No existe la empresa con id: 9999",
+    "title": "No encontrado",
+    "status": 404
   }
 }

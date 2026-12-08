@@ -1,10 +1,10 @@
 {
-  "estado": 500,
+  "estado": 404,
   "ruta": "\/viaje\/getporid\/9999",
   "cuerpo": {
-    "path": "\/viaje\/getporid\/9999",
-    "error": "Internal Server Error",
-    "timestamp": "(no se compara)",
-    "status": 500
+    "instance": "\/viaje\/getporid\/9999",
+    "detail": "No existe el viaje con el id: 9999",
+    "title": "No encontrado",
+    "status": 404
   }
 }

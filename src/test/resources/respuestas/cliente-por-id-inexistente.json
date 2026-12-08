@@ -2,9 +2,9 @@
   "estado": 404,
   "ruta": "\/cliente\/getporid\/9999",
   "cuerpo": {
-    "path": "\/cliente\/getporid\/9999",
-    "error": "Not Found",
-    "timestamp": "(no se compara)",
+    "instance": "\/cliente\/getporid\/9999",
+    "detail": "No existe el cliente con el id: 9999",
+    "title": "No encontrado",
     "status": 404
   }
 }

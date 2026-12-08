@@ -56,7 +56,8 @@ Cada test es independiente: no depende del orden en que corren.
 Cada `GET` se compara con su archivo en `src/test/resources/respuestas/<nombre>.json`
 (ruta, estado HTTP y cuerpo).
 
-- La hora de las respuestas de error de Spring (`timestamp`) no se compara.
+- Los errores salen con el formato `ProblemDetail` (`title`, `status`, `detail`,
+  `instance`); `ErroresTests` prueba ese formato y los códigos 400, 404, 405 y 500.
 - Todas las respuestas se comparan con el orden de las listas. `OrdenListadosTests`
   prueba además los desempates de `/viaje/findpage` y de las rendiciones (V15, P7).
 
@@ -80,12 +81,11 @@ cambio de comportamiento.
 |---|---|---|
 | `p03_domicilioSinProvincia` | Queda una persona sin chofer | E1 |
 | `p12_mismaEmpresaRepetida` | Se duplica la empresa con el mismo CUIT | E5 |
-| `p19_vehiculoInexistente` | 200 en vez de 404 | E2 |
+| `p19_vehiculoInexistente` | 200 en vez de 404 | B3 (se quita en la Fase 2, paso 5) |
 | `p23_validaConTotalArbitrario` | El total llega del pedido | P2 |
 | `p24_viajeCancelado` | Rinde un viaje cancelado | P3 |
 | `p25b_viajeNuevoSinDomicilios` | 500 si el pedido no trae `domiciliosxviajes` | V16 |
 | `p27_borrarViajeSinRendir` | El viaje se borra en vez de cancelarse | V1 |
-| `p29_borrarViajeInexistente` | 500 en vez de 404 | E2 |
 | `p33_loginConClaveIncorrecta` | Responde igual que con la clave correcta | S2 |
 | `ConfirmacionesAuditoriaTests` | Editar un viaje falla, viaje sin estado falla, DNI vacío repetido y email repetido rompen el alta y el login | V6, V7, A3, U2 |
 

@@ -1,10 +1,10 @@
 {
-  "estado": 500,
+  "estado": 404,
   "ruta": "\/vehiculo\/getporid\/9999",
   "cuerpo": {
-    "path": "\/vehiculo\/getporid\/9999",
-    "error": "Internal Server Error",
-    "timestamp": "(no se compara)",
-    "status": 500
+    "instance": "\/vehiculo\/getporid\/9999",
+    "detail": "No existe el vehículo con el id: 9999",
+    "title": "No encontrado",
+    "status": 404
   }
 }
