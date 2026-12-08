@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Cliente;
 
+import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
 import com.tripservice.tripservice.Dto.ClienteDto;
 import com.tripservice.tripservice.Entity.*;
 import com.tripservice.tripservice.Exception.ResourceNotFoundException;
@@ -19,6 +20,8 @@ import java.util.Optional;
 @Service
 class ClienteService implements IClienteService {
 
+    private final VerificadorDeAgencia verificador;
+
     private final ClienteRepository clienteRepository;
     private final ClienteMapper clienteMapper;
     private final EmpresaRepository empresaRepository;
@@ -28,7 +31,8 @@ class ClienteService implements IClienteService {
 
     @Autowired
     public ClienteService(ClienteRepository clienteRepository, ClienteMapper clienteMapper,
-                          EmpresaRepository empresaRepository, PersonaRepository personaRepository, DomicilioRepository domicilioRepository) {
+                          EmpresaRepository empresaRepository, PersonaRepository personaRepository, DomicilioRepository domicilioRepository, VerificadorDeAgencia verificador) {
+        this.verificador = verificador;
         this.clienteRepository = clienteRepository;
         this.clienteMapper = clienteMapper;
         this.empresaRepository = empresaRepository;
@@ -39,6 +43,10 @@ class ClienteService implements IClienteService {
     //repensar toda esta lógica, debe complejizarse mas
     @Override
     public Boolean save(ClienteDto clienteDto) {
+        verificador.clienteAEditar(clienteDto.getId());
+        if (clienteDto.getEmpresa() != null) {
+            verificador.empresa(clienteDto.getEmpresa().getId());
+        }
         try {
             // 1. Mapear DTO a Entidad
             Cliente cliente = clienteMapper.toEntity(clienteDto);

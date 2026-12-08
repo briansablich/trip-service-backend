@@ -8,7 +8,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.jpa.repository.query.Procedure;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
@@ -28,9 +27,17 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecific
     @Query("SELECT v FROM Viaje v WHERE v.fechahoraviaje >= :inicio AND v.fechahoraviaje < :fin")
     Page<Viaje> findByFechahoraviajeBetween(@Param("inicio") Instant inicio, @Param("fin") Instant fin, Pageable pageable);
 
-    @Procedure(name = "GetViajesRendidos") //funcion: el boolean es para incluir o no los vaijes ya rendidos
-    List<Viaje> getViajesRendidos(
-            @Param("p_idChofer") int idChofer,
-            @Param("p_incluir") boolean incluir
-    );
+    // Reemplazan al procedure GetViajesRendidos (A6): son JPQL, así que el filtro de
+    // agencia de Hibernate se aplica también acá.
+    @Query("""
+            SELECT v FROM Viaje v WHERE v.chofer.id = :idChofer
+            AND EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viajes = v)
+            ORDER BY v.id""")
+    List<Viaje> findRendidosByChofer(@Param("idChofer") Integer idChofer);
+
+    @Query("""
+            SELECT v FROM Viaje v WHERE v.chofer.id = :idChofer
+            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viajes = v)
+            ORDER BY v.id""")
+    List<Viaje> findSinRendirByChofer(@Param("idChofer") Integer idChofer);
 }

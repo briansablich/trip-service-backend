@@ -123,3 +123,13 @@ vez: si llega uno ya usado, se cierran todas las sesiones de ese usuario, porque
 haber sido copiado. `/usuario/salir` cierra la sesión. Los tokens de renovación se
 guardan como hash en `SESIONES`, nunca en claro. Las duraciones se cambian con
 `JWT_DURACIONACCESO` y `JWT_DURACIONSESION`.
+
+## D26. Aislamiento por agencia con `@TenantId`
+Completa D1 después de una prueba de concepto. Las entidades con `IDSISTEMA` lo marcan
+con `@TenantId` de Hibernate: cada consulta JPQL o derivada y cada `findById` filtran
+solas por la agencia del token, y al guardar Hibernate completa la agencia. Lo que
+Hibernate no cubre se hace a mano: editar un id de otra agencia responde 404 y las
+referencias del cuerpo (por ejemplo, el chofer de un viaje) se verifican con
+`VerificadorDeAgencia` (400). El SQL nativo y los procedures no se filtran, por eso no
+se usan para datos de agencias. Sin usuario autenticado (login, renovación, alta de
+agencia) no se filtra; la seguridad no deja pasar ningún otro pedido sin token.

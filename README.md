@@ -3,8 +3,8 @@
 API REST para la gestión de viajes: choferes, vehículos, clientes, empresas,
 comisiones y rendiciones.
 
-**Estado:** en desarrollo. Tiene login con JWT, pero todavía no separa los datos por
-agencia ni los permisos por rol (Fase 2 de `docs/plan.md`); no exponerla en producción.
+**Estado:** en desarrollo. Tiene login con JWT y separa los datos por agencia, pero
+todavía no tiene permisos por rol (Fase 2 de `docs/plan.md`); no exponerla en producción.
 
 **Tecnología:** Java 25, Spring Boot 4.2, MySQL 8, MapStruct, Lombok y Maven.
 
@@ -20,7 +20,7 @@ Maven no hace falta instalarlo: el proyecto incluye el wrapper (`mvnw`).
 ## Base de datos
 
 El esquema lo crea **Flyway** al levantar la aplicación, con las migraciones de
-`src/main/resources/db/migration/` (tablas, procedimiento y datos fijos: provincias,
+`src/main/resources/db/migration/` (tablas y datos fijos: provincias,
 roles y tipos de vehículo). Solo hay que crear la base vacía:
 
 ```sql

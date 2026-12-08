@@ -131,7 +131,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 
 ## Aislamiento entre agencias
 
-### A1. Ninguna consulta filtra por agencia — Alta
+### A1. Ninguna consulta filtra por agencia — Alta (resuelto)
+- **Resuelto (Fase 2, paso 3):** `@TenantId` en las 8 entidades con `IDSISTEMA` (D26).
 - **Evidencia:** todos los repositorios (`Repository/*.java`), por ejemplo
   `Repository/ViajeRepository.java:20-34`, y los `findAll` de
   `Service/Chofer/ChoferService.java:105,111`, `Service/Empresa/EmpresaService.java:82`,
@@ -142,7 +143,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Decisión:** `@TenantId` de Hibernate o filtro explícito en cada consulta (D1 dice
   "se evalúa"). Recomiendo decidirlo con una prueba de concepto al inicio de la Fase 2.
 
-### A2. La agencia llega en el cuerpo del pedido — Alta
+### A2. La agencia llega en el cuerpo del pedido — Alta (resuelto)
+- **Resuelto (Fase 2, paso 3):** la agencia sale del token; los mappers ignoran la del cuerpo.
 - **Evidencia:** campo `idsistema` en `Dto/ChoferDto.java:27`, `ClienteDto.java:25`,
   `EmpresaDto.java:27`, `VehiculoDto.java:20`, `ViajeDto.java:25`,
   `RendicionesxchoferDto.java:28`, `UsuarioDto.java:25`, `DomicilioDto.java:26`; los
@@ -151,6 +153,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Decisión:** ninguna nueva; depende de S1.
 
 ### A3. Personas y domicilios se reutilizan entre agencias y fichas — Alta
+- **En parte (Fase 2, paso 3):** los domicilios ya solo se reutilizan dentro de la misma
+  agencia. Las personas (sin `IDSISTEMA`) siguen compartiéndose por DNI: paso 5.
 - **Evidencia:**
   - `PERSONAS` no tiene `IDSISTEMA` (`db/01-schema.sql:62-67`).
     `Service/Chofer/ChoferService.java:47-52` y `Service/Cliente/ClienteService.java:48-53`
@@ -168,7 +172,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Decisión:** ¿cada ficha tiene su propio domicilio (sin deduplicar)? Recomendado, por
   D12. Para personas, ver Q2.
 
-### A4. Búsquedas por patente sin agencia — Media
+### A4. Búsquedas por patente sin agencia — Media (resuelto)
+- **Resuelto (Fase 2, paso 3):** la misma patente en dos agencias se resuelve por agencia.
 - **Evidencia:** `Repository/VehiculoRepository.java:14-18`; usadas en
   `Service/Vehiculo/VehiculoService.java:35-40,54-60`. La patente es única por agencia
   (`db/01-schema.sql:208`): con la misma patente en dos agencias, `findByPatente`
@@ -177,7 +182,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   (`dominio.md:33-34`).
 - **Decisión:** ninguna nueva; entra en A1.
 
-### A5. Nada impide mezclar datos de dos agencias en una fila — Media
+### A5. Nada impide mezclar datos de dos agencias en una fila — Media (resuelto)
+- **Resuelto (Fase 2, paso 3):** `VerificadorDeAgencia` rechaza con 400 las referencias a otra agencia (validación en el servicio, sin claves compuestas).
 - **Evidencia:** las claves foráneas no incluyen `IDSISTEMA`, así que un chofer de la
   agencia 1 puede apuntar a un domicilio de la agencia 2. Pasa en los datos de prueba:
   domicilio 3 con agencia 2 (`db/04-datos-prueba.sql:19`) usado por el chofer 3 de la
@@ -188,7 +194,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   (`IDSISTEMA` + id)? Las compuestas lo garantizan en la base, pero son más trabajo
   con JPA.
 
-### A6. El procedure de viajes rendidos no filtra por agencia — Media
+### A6. El procedure de viajes rendidos no filtra por agencia — Media (resuelto)
+- **Resuelto (Fase 2, paso 3):** JPQL filtrada; V4 quita el procedure.
 - **Evidencia:** `db/02-functions.sql:6-27`, usado por
   `Repository/ViajeRepository.java:30-34`. Tampoco mira el estado del viaje.
 - **Dominio:** D1; `pendientes.md` ya propone pasarlo a JPQL.

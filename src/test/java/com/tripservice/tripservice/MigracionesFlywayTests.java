@@ -22,7 +22,7 @@ class MigracionesFlywayTests extends PruebaIntegracion {
                 "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank",
                 String.class);
 
-        assertThat(versiones).containsExactly("1", "2", "3");
+        assertThat(versiones).containsExactly("1", "2", "3", "4");
     }
 
     @Test
@@ -33,13 +33,14 @@ class MigracionesFlywayTests extends PruebaIntegracion {
     }
 
     @Test
-    void creaElProcedimientoDeViajesRendidos() {
+    /** V1 lo creaba; V4 lo quita (A6). */
+    void yaNoExisteElProcedimientoDeViajesRendidos() {
         Integer procedimientos = jdbc.queryForObject(
                 "SELECT COUNT(*) FROM information_schema.ROUTINES "
                         + "WHERE ROUTINE_SCHEMA = DATABASE() AND ROUTINE_NAME = 'GetViajesRendidos'",
                 Integer.class);
 
-        assertThat(procedimientos).isEqualTo(1);
+        assertThat(procedimientos).isZero();
     }
 
     @Test

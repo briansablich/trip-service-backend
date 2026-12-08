@@ -91,8 +91,13 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 
 ## Reglas críticas
 
-- Multi-sistema: cada dato pertenece a un sistema (`IDSISTEMA`). Toda consulta
-  nueva debe filtrar por sistema. Las existentes todavía no lo hacen.
+- Multi-sistema: cada dato pertenece a un sistema (`IDSISTEMA`), que sale del token
+  del usuario, nunca del cuerpo (D26). Hibernate filtra solo con `@TenantId`:
+  - Una entidad nueva con `IDSISTEMA` lleva `@TenantId` como las demás (campo `agencia`
+    más la relación `idsistema` de solo lectura) y su mapper ignora los dos al recibir.
+  - El SQL nativo y los procedures **no** se filtran: no usarlos para datos de agencias.
+  - Editar por id y las referencias del cuerpo se verifican con `VerificadorDeAgencia`.
+  - `Usuario` no se filtra (el login busca por email antes de saber la agencia).
 - El esquema se define en las migraciones de Flyway
   (`src/main/resources/db/migration/`) y `ddl-auto=none`. Si cambia una entidad, agregar
   una migración nueva; nunca editar una ya aplicada.
@@ -110,7 +115,6 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
 - El SQL crea las tablas en mayúsculas (`tripServiceDB`) y las entidades usan
   minúsculas (`tripservicedb`). En Windows funciona; en Linux o Docker falla, por eso
   el contenedor de los tests usa `--lower-case-table-names=1`.
-- `findViajesRendidos` depende del procedure `GetViajesRendidos` (migración V1).
 - `pom.xml` fija `mysql.version` en 9.2.0 porque el driver 26.x de Spring Boot 4.2
   no soporta MySQL 8.0. Con MySQL 8.4 o superior se puede quitar.
 

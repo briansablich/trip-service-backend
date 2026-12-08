@@ -15,6 +15,9 @@ import java.util.stream.Collectors;
 public interface RendicionesxchoferMapper {
 
     @Mapping(target = "rendicionxviajes", ignore = true)
+    // La agencia no sale del pedido: la pone Hibernate con la del usuario (D1).
+    @Mapping(target = "idsistema", ignore = true)
+    @Mapping(target = "agencia", ignore = true)
     Rendicionesxchofer toEntity(RendicionesxchoferDto rendicionesxchoferDto);
 
     @Mapping(target = "viajesIds", expression = "java(mapRendicionesToIds(rendicionesxchofer.getRendicionxviajes()))")
@@ -31,6 +34,9 @@ public interface RendicionesxchoferMapper {
                 .collect(Collectors.toList());
     }
 
+    // La agencia no sale del pedido: la pone Hibernate con la del usuario (D1).
+    @Mapping(target = "idsistema", ignore = true)
+    @Mapping(target = "agencia", ignore = true)
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     Rendicionesxchofer partialUpdate(RendicionesxchoferDto rendicionesxchoferDto, @MappingTarget Rendicionesxchofer rendicionesxchofer);
 }

@@ -29,16 +29,24 @@ de mergear.
 
 | Clase | Qué prueba |
 |---|---|
-| `MigracionesFlywayTests` | V1 y V2 aplicadas, datos fijos, procedure, tablas en `utf8mb4`. |
+| `MigracionesFlywayTests` | Migraciones aplicadas, datos fijos, sin el procedure (V4), tablas en `utf8mb4`. |
 | `ConsultasGetTests` | Los 36 `GET` que cubría `capturar.ps1`, contra respuestas de referencia. |
 | `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. |
 | `OrdenListadosTests` | Orden estable de `/viaje/findpage`, rendiciones y `viajesIds`. |
 | `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2). |
+| `ErroresTests` | Formato `ProblemDetail` y códigos 400, 404, 405 y 500. |
+| `SeguridadTests`, `ClaveJwtTests`, `AltaAgenciaTests` | Login, tokens, sesiones, registro y alta de agencia. |
+| `ConsultasGetConOtraAgenciaTests` | Los mismos 36 `GET` con la agencia 2 cargada: las respuestas no cambian. |
+| `AislamientoTests` | Una agencia no ve, no usa ni modifica datos de otra. |
 
 Los tests de la API llaman a la aplicación por HTTP, en un puerto aleatorio, igual que
 un cliente real. Así las respuestas de error son las mismas que en producción.
 
 ## Datos de cada test
+
+`AislamientoTests` y `ConsultasGetConOtraAgenciaTests` cargan además
+`src/test/resources/datos/agencia2.sql` (un chofer, cliente, empresa, vehículo, viajes y
+una rendición de la agencia 2), aparte para no cambiar ids ni conteos de los demás.
 
 Antes de cada test de la API la base vuelve a tener exactamente los datos de
 `db/04-datos-prueba.sql` (D21):
