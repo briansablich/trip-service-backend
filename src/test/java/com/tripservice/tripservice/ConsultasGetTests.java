@@ -108,18 +108,11 @@ class ConsultasGetTests extends PruebaApi {
         }
     }
 
-    /**
-     * Devuelve el cuerpo como JSON si lo es; si no, como texto. En las respuestas de
-     * error de Spring la hora del error cambia en cada corrida y no se compara.
-     */
+    /** Devuelve el cuerpo como JSON si lo es; si no, como texto. */
     private static Object leerCuerpo(String cuerpo) throws JSONException {
         String texto = cuerpo.trim();
         if (texto.startsWith("{")) {
-            JSONObject json = new JSONObject(texto);
-            if (json.has("timestamp")) {
-                json.put("timestamp", "(no se compara)");
-            }
-            return json;
+            return new JSONObject(texto);
         }
         if (texto.startsWith("[")) {
             return new JSONArray(texto);

@@ -2,9 +2,9 @@
   "estado": 404,
   "ruta": "\/rendicionxchofer\/getporid\/9999",
   "cuerpo": {
-    "path": "\/rendicionxchofer\/getporid\/9999",
-    "error": "Not Found",
-    "timestamp": "(no se compara)",
+    "instance": "\/rendicionxchofer\/getporid\/9999",
+    "detail": "No existe la rendicion con el id: 9999",
+    "title": "No encontrado",
     "status": 404
   }
 }

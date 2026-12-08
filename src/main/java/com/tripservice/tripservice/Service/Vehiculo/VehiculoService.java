@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Vehiculo;
 
+import com.tripservice.tripservice.Exception.ResourceNotFoundException;
 import com.tripservice.tripservice.Dto.ChoferDto;
 import com.tripservice.tripservice.Dto.VehiculoDto;
 import com.tripservice.tripservice.Entity.TiposVehiculo;
@@ -27,14 +28,14 @@ class VehiculoService implements IVehiculoService{
     @Override
     public VehiculoDto findById(Integer id) {
         Vehiculo v = vehiculoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Vehiculo no encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el vehículo con el id: " + id));
         return vehiculoMapper.toDto(v);
     }
 
     @Override
     public VehiculoDto findByPatente(String patente) {
         if(vehiculoRepository.findByPatente(patente)==null){
-            throw new RuntimeException("Vehiculo con patente " +patente+ " no encontrado");
+            throw new ResourceNotFoundException("No existe el vehículo con la patente: " + patente);
         }
         Vehiculo v = vehiculoRepository.findByPatente(patente);
         return vehiculoMapper.toDto(v);

@@ -27,10 +27,22 @@ Los scripts `capturar` y `comparar` se retiran cuando existan los tests del paso
 con la colección `pruebas-manuales`.
 
 ## Fase 2. Seguridad y aislamiento
-- Login real con JWT (JJWT, D22) y `SecurityConfig` que exija autenticación.
-- `IDSISTEMA` siempre desde el usuario autenticado, nunca del cuerpo.
-- Filtrar por sistema en todas las consultas (evaluar `@TenantId`).
-- Tests: una agencia no ve datos de otra; cada rol solo ve lo suyo.
+Sobre el modelo actual (un usuario, una agencia, un rol); la membresía es la Fase 3.1.
+Un paso por rama, cada uno con sus tests.
+1. Formato de errores con `ProblemDetail` y códigos HTTP correctos (E2).
+2. Login real con JWT (JJWT, D22) y `SecurityConfig` que exija autenticación. Registro
+   de usuarios solo para el dueño; alta de agencia y primer dueño (D23). Email único
+   global. Guía de alta de agencia.
+3. `IDSISTEMA` siempre desde el usuario autenticado, nunca del cuerpo. Filtrar por
+   sistema en todas las consultas (evaluar `@TenantId`), validar la agencia de las
+   referencias y reemplazar el procedure por JPQL. Tests: una agencia no ve datos de otra.
+4. Permisos por rol (D11, D24). Tests: cada rol solo ve lo suyo.
+5. Respuestas sin datos personales de más y sin listas completas sin paginar (S5);
+   domicilio propio por ficha (A3); quitar el borrado físico de viajes y vehículos
+   (V1, B3).
+
+Errores silenciosos y estados (E1, B1, B2, E4) se corrigen cuando la Fase 3 toque cada
+servicio.
 
 ## Fase 3. Modelo nuevo (según `docs/dominio.md`)
 Cada punto con sus tests, escritos primero cuando hay plata de por medio.

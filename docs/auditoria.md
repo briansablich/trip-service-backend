@@ -433,7 +433,11 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Decisión:** el plan no lo ubica. ¿Va en la Fase 2 junto con el manejo global de
   errores (E2)?
 
-### E2. Sin manejo global de errores; códigos HTTP incorrectos — Media
+### E2. Sin manejo global de errores; códigos HTTP incorrectos — Media (resuelto)
+- **Resuelto (Fase 2, paso 1):** `Exception/ManejadorDeErrores.java` responde con
+  `ProblemDetail` en español; "no existe" da 404 y un error no previsto da 500 sin
+  detalles internos. Quedan los controllers que atrapan la excepción y responden
+  `false` (E1, B1) y el borrado de vehículos (B3), que se tratan aparte.
 - **Evidencia:** no hay `@ControllerAdvice`. `ResourceNotFoundException` termina en 500
   (prueba 29). `VehiculoService.java:30,37` lanza `RuntimeException` (500 en vez de
   404); `VehiculoController.java:49-59` responde 200 `false` para un vehículo

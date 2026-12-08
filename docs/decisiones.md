@@ -100,3 +100,16 @@ la cuenta, la agencia (membresía) con la que se entró y el rol. Por eso CSRF p
 desactivado. La clave de firma va en una variable de entorno, nunca en el repositorio.
 **ABIERTO:** duración del token, si hay token de renovación y cómo se cierra la sesión
 antes de que venza.
+
+## D23. Alta de agencia y primer dueño
+La agencia y su primer dueño no se crean desde la API. Se crean con un proceso que se
+corre a mano: la aplicación arrancada con el perfil `alta-agencia`, que toma el nombre
+de la agencia, el email y la contraseña de variables de entorno, crea los dos y termina.
+No hay endpoint público para esto ni credenciales en el repositorio. Desde ahí, el
+dueño crea los demás usuarios (D11).
+
+## D24. El admin ve las rendiciones pero no las crea (provisorio)
+Mientras siga **ABIERTO** si el admin puede hacer rendiciones (`dominio.md`), el admin
+las consulta y solo el dueño las crea. Es lo más restrictivo y abrirlo después es
+simple. Más adelante puede haber dos tipos de admin (uno con más permisos); se evalúa
+cuando haga falta.

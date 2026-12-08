@@ -405,12 +405,11 @@ class EscriturasTests extends PruebaApi {
             assertThat(viajeExiste(2)).isEqualTo(1);
         }
 
-        /** Comportamiento actual incorrecto: responde 500 en vez de 404 (E2). */
         @Test
         void p29_borrarViajeInexistente() {
             Respuesta r = delete("/viaje/deleteporid/9999");
 
-            assertThat(r.estado()).isEqualTo(500);
+            assertThat(r.estado()).isEqualTo(404);
             assertThat(contar("SELECT COUNT(*) FROM VIAJES")).isEqualTo(17);
         }
     }

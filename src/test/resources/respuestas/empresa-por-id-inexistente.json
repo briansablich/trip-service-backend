@@ -2,9 +2,9 @@
   "estado": 404,
   "ruta": "\/empresa\/getporid\/9999",
   "cuerpo": {
-    "path": "\/empresa\/getporid\/9999",
-    "error": "Not Found",
-    "timestamp": "(no se compara)",
+    "instance": "\/empresa\/getporid\/9999",
+    "detail": "No existe la empresa con el id: 9999",
+    "title": "No encontrado",
     "status": 404
   }
 }
