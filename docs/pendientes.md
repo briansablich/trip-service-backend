@@ -55,5 +55,5 @@
 - [ ] Manejo global de errores y validaciones.
 - [ ] Paquetes por módulo.
 - [ ] Actualizar a MySQL 8.4
-- [ ] GitHub Actions: compilar y correr tests en cada push.
+- [x] GitHub Actions: compilar y correr tests en cada pull request y push a `main`.
 - [x] Reemplazar `scripts/pruebas` y la colección manual por tests automáticos.

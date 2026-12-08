@@ -63,6 +63,9 @@ Para probarlos a mano, importar en Postman
 respuestas de los `GET`, escrituras principales y migraciones. Detalle, y cómo
 actualizar las respuestas de referencia, en [`docs/pruebas.md`](docs/pruebas.md).
 
+GitHub Actions (`.github/workflows/ci.yml`) compila y corre todos los tests en cada pull
+request y en cada push a `main`. Un PR con los tests en rojo no se mergea.
+
 ## Documentación
 
 - [`docs/dominio.md`](docs/dominio.md): reglas de negocio (con puntos por completar)
