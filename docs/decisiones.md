@@ -143,3 +143,32 @@ saldo, el vehículo de su ficha y sus rendiciones). Si el chofer pide por id un 
 no es suyo (un viaje, un vehículo, una rendición), se responde 404, como si no
 existiera; si pide los datos de otro chofer por el id del chofer, 403. La ventana de 2
 meses del admin es la Fase 3.8.
+
+## D28. Cuenta, membresías y agencia de la sesión
+Completa D2 y D15 (Fase 3, paso 1). `USUARIOS` es la cuenta (email único global,
+contraseña y `ACTIVO`); `MEMBRESIAS` tiene una fila por cuenta y agencia, con el rol, la
+ficha de chofer opcional y `ACTIVA`. El rol y la ficha son independientes: un admin o el
+dueño pueden tener ficha y ven lo suyo como chofer además de lo que ve su rol.
+- **Login:** con `agencia` opcional; sin ella entra a la activa de id más bajo. La
+  respuesta trae la agencia elegida y la lista de agencias activas de la cuenta para el
+  selector. `PUT /sesiones/agencia` pasa la sesión a otra agencia sin extenderla.
+- **Cambio de rol:** solo el dueño da o quita el admin; se aplica cuando el miembro
+  renueva su token (30 minutos como máximo), sin cerrar sus sesiones. Al dueño no se le
+  cambia el rol, y a quien no tiene ficha no se le quita el admin (se lo da de baja).
+- **Baja:** el dueño da de baja o reactiva una membresía; la baja cierra sus sesiones
+  en esa agencia en el momento. `USUARIOS.ACTIVO` bloquea la cuenta entera y por ahora
+  se cambia solo a mano en la base.
+- **Vincular una cuenta que ya existe** desde otra agencia (D14) espera a la verificación
+  de email: hasta entonces, registrar un email que ya tiene cuenta responde 409.
+- `Membresia` no lleva `@TenantId`, como `Usuario`: el login y el cambio de agencia leen
+  membresías de otras agencias. Donde se listan las de una agencia, se filtra a mano con
+  la agencia del token.
+
+## D29. Nomenclatura de los endpoints
+Las rutas se escriben en español (el dominio ya lo está y es lo que menos cuesta
+cambiar): recursos en plural (`/miembros`, `/sesiones`), la acción la da el método HTTP
+(`GET` lee, `POST` crea, `PUT` cambia; nada se borra, D10), los ids en la ruta
+(`/miembros/{id}`), los filtros como parámetros (`?desde=...`) y las palabras compuestas
+con guion (`/datos-del-servicio`). Las rutas nuevas ya la siguen; las viejas
+(`/viaje/getporid/{id}`, `/chofer/deleteporid/{id}`...) se renombran todas juntas más
+adelante.

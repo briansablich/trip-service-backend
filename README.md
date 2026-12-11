@@ -79,21 +79,30 @@ En PowerShell, reemplazar `./mvnw` por `.\mvnw.cmd`.
 ## API
 
 Recursos: `/viaje`, `/chofer`, `/cliente`, `/empresa`, `/vehiculo`,
-`/rendicionxchofer` y `/usuario`.
+`/rendicionxchofer`, `/usuario`, `/sesiones` y `/miembros`. Las rutas nuevas siguen la
+nomenclatura de D29; las viejas se renombran más adelante.
 
-**Autenticación** (D22, D25):
+**Autenticación** (D22, D25, D28):
 
-1. `POST /usuario/loguear` con `{"email", "contrasenia"}` devuelve `tokenAcceso`
-   (vale 30 minutos), `tokenRenovacion` y `venceSesion` (90 días desde el login).
+1. `POST /usuario/loguear` con `{"email", "contrasenia"}` (y `"agencia"` opcional)
+   devuelve `tokenAcceso` (vale 30 minutos), `tokenRenovacion`, `venceSesion` (90 días
+   desde el login), `agencia` (en la que se entró) y `agencias` (todas las de la cuenta).
 2. Cada pedido lleva `Authorization: Bearer <tokenAcceso>`. Sin token, o con uno
    vencido o inválido, la respuesta es 401.
 3. Cuando el token de acceso vence, `POST /usuario/renovar` con `{"tokenRenovacion"}`
    devuelve tokens nuevos. El token de renovación usado deja de valer: guardar siempre
    el último. Pasados los 90 días hay que volver a iniciar sesión.
-4. `POST /usuario/salir` con `{"tokenRenovacion"}` cierra la sesión.
+4. `PUT /sesiones/agencia` con `{"agencia", "tokenRenovacion"}` pasa la sesión a otra
+   agencia de la cuenta, sin extenderla.
+5. `POST /usuario/salir` con `{"tokenRenovacion"}` cierra la sesión.
 
-`POST /usuario/registrar` (solo el dueño) crea usuarios `ADMIN` o `CHOFER` de su agencia:
-`{"email", "contrasenia", "rol", "idChofer"}`.
+**Usuarios y roles** (solo el dueño, D11, D28):
+
+- `POST /usuario/registrar` crea una cuenta `ADMIN` o `CHOFER` en su agencia:
+  `{"email", "contrasenia", "rol", "idChofer"}`.
+- `GET /miembros` lista los miembros de la agencia.
+- `PUT /miembros/{id}/rol` con `{"rol": "ADMIN" | "CHOFER"}` da o quita el admin.
+- `PUT /miembros/{id}/estado` con `{"activa": false | true}` da de baja o reactiva.
 
 Los errores siguen el formato `ProblemDetail`: `title`, `status`, `detail` e `instance`.
 

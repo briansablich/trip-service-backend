@@ -18,4 +18,9 @@ public interface SesionRepository extends JpaRepository<Sesion, Long> {
     @Modifying
     @Query("UPDATE Sesion s SET s.anulacion = :ahora WHERE s.usuario.id = :idUsuario AND s.anulacion IS NULL")
     int anularTodas(@Param("idUsuario") Integer idUsuario, @Param("ahora") Instant ahora);
+
+    /** Cierra las sesiones abiertas en una agencia, al dar de baja la membresía. */
+    @Modifying
+    @Query("UPDATE Sesion s SET s.anulacion = :ahora WHERE s.membresia.id = :idMembresia AND s.anulacion IS NULL")
+    int anularDeLaMembresia(@Param("idMembresia") Integer idMembresia, @Param("ahora") Instant ahora);
 }

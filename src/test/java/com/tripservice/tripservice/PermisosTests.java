@@ -86,7 +86,11 @@ class PermisosTests extends PruebaApi {
                 e("GET", "/rendicionxchofer/getpagexchofer/{id}", "/rendicionxchofer/getpagexchofer/1", SI, SI, SI),
                 e("POST", "/rendicionxchofer/guardar", "/rendicionxchofer/guardar", SI, NO, NO),
                 // Usuarios (el resto, en SeguridadTests)
-                e("POST", "/usuario/registrar", "/usuario/registrar", SI, NO, NO));
+                e("POST", "/usuario/registrar", "/usuario/registrar", SI, NO, NO),
+                // Miembros de la agencia (A17, D28): solo el dueño
+                e("GET", "/miembros", "/miembros", SI, NO, NO),
+                e("PUT", "/miembros/{id}/rol", "/miembros/2/rol", SI, NO, NO),
+                e("PUT", "/miembros/{id}/estado", "/miembros/2/estado", SI, NO, NO));
     }
 
     private Respuesta llamar(Endpoint endpoint, UsuarioAutenticado usuario) {
@@ -94,6 +98,7 @@ class PermisosTests extends PruebaApi {
         return switch (endpoint.metodo()) {
             case "GET" -> get(endpoint.ruta());
             case "POST" -> post(endpoint.ruta(), "{}");
+            case "PUT" -> put(endpoint.ruta(), "{}");
             case "DELETE" -> delete(endpoint.ruta());
             default -> throw new IllegalArgumentException(endpoint.metodo());
         };
@@ -213,7 +218,8 @@ class PermisosTests extends PruebaApi {
         @Test
         void laTablaCubreTodosLosEndpoints() {
             Set<String> publicosOProbadosEnSeguridad = Set.of(
-                    "POST /usuario/loguear", "POST /usuario/renovar", "POST /usuario/salir");
+                    "POST /usuario/loguear", "POST /usuario/renovar", "POST /usuario/salir",
+                    "PUT /sesiones/agencia");
             Set<String> endpoints = new TreeSet<>();
             propios().keySet().forEach(info -> info.getMethodsCondition().getMethods().forEach(metodo ->
                     info.getPatternValues().forEach(patron -> endpoints.add(metodo + " " + patron))));

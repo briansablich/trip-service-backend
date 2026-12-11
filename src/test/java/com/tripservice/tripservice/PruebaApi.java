@@ -78,6 +78,12 @@ public abstract class PruebaApi extends PruebaIntegracion {
                 .POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8)));
     }
 
+    protected Respuesta put(String ruta, String json) {
+        return enviar(pedido(ruta)
+                .header("Content-Type", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8)));
+    }
+
     protected Respuesta delete(String ruta) {
         return enviar(pedido(ruta).DELETE());
     }

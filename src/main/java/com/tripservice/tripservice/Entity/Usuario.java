@@ -3,14 +3,16 @@ package com.tripservice.tripservice.Entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.ColumnDefault;
 
+/**
+ * La cuenta de una persona: email único global y contraseña (D2). A qué agencias entra,
+ * con qué rol y con qué ficha de chofer lo dicen sus {@link Membresia}s (D28).
+ */
 @Getter
 @Setter
 @Entity
 @Table(name = "usuarios", schema = "tripservicedb", uniqueConstraints = {
-        @UniqueConstraint(name = "EMAIL", columnNames = {"EMAIL"}),
-        @UniqueConstraint(name = "CHOFER", columnNames = {"CHOFER"})
+        @UniqueConstraint(name = "UNIQUE_EMAIL", columnNames = {"EMAIL"})
 })
 public class Usuario {
     @Id
@@ -24,16 +26,7 @@ public class Usuario {
     @Column(name = "CONTRASENIA", nullable = false, length = 60)
     private String contrasenia;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "CHOFER")
-    private Chofer chofer;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "ROL", nullable = false)
-    private com.tripservice.tripservice.Entity.Rol rol;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "IDSISTEMA", nullable = false)
-    private com.tripservice.tripservice.Entity.Sistema idsistema;
-
+    /** Bloqueo de la cuenta entera. Por ahora se cambia solo a mano en la base. */
+    @Column(name = "ACTIVO", nullable = false)
+    private Boolean activo = true;
 }
