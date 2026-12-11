@@ -8,7 +8,8 @@ import java.time.Instant;
 
 /**
  * Un token de renovación emitido (D25). Se guarda su hash SHA-256, nunca el token.
- * Una sesión vale hasta {@code vencimiento} mientras no esté anulada.
+ * Una sesión vale hasta {@code vencimiento} mientras no esté anulada, y es de una
+ * membresía: la agencia con la que se entró (D28).
  */
 @Getter
 @Setter
@@ -23,6 +24,10 @@ public class Sesion {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "USUARIO", nullable = false)
     private Usuario usuario;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "MEMBRESIA", nullable = false)
+    private Membresia membresia;
 
     @Column(name = "HASHTOKEN", nullable = false, length = 64)
     private String hashToken;

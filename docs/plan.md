@@ -48,6 +48,8 @@ servicio.
 ## Fase 3. Modelo nuevo (según `docs/dominio.md`)
 Cada punto con sus tests, escritos primero cuando hay plata de por medio.
 1. Cuenta global y membresía por agencia; rol ADMIN independiente de la ficha de chofer.
+   Login con agencia, cambio de agencia, baja de membresías y nomenclatura de rutas
+   nuevas (D28, D29).
 2. `PERSONAS` con sistema; quitar `CHOFERXSISTEMA`.
 3. Viaje con tramos, pagador (empresa o cliente), factura y cobro.
 4. Movimientos de saldo y rendiciones. Primero tests con los tres ejemplos de

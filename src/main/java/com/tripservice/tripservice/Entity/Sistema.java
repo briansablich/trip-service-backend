@@ -54,10 +54,6 @@ public class Sistema {
 
     @JsonIgnore
     @OneToMany(mappedBy = "idsistema")
-    private Set<Usuario> usuarios = new LinkedHashSet<>();
-
-    @JsonIgnore
-    @OneToMany(mappedBy = "idsistema")
     private Set<Vehiculo> vehiculos = new LinkedHashSet<>();
 
     @JsonIgnore

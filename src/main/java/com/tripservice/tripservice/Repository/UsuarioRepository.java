@@ -14,6 +14,4 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer>, JpaS
     Optional<Usuario> findByEmail(String email);
 
     boolean existsByEmail(String email);
-
-    boolean existsByChofer_Id(Integer idChofer);
 }

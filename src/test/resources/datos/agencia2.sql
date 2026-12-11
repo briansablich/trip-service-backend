@@ -35,3 +35,8 @@ VALUES
 
 INSERT INTO RENDICIONXVIAJES (VIAJE, IDRENDICION, IDSISTEMA) VALUES
     (18, 2, 2);
+
+-- La cuenta chofer@agencia1.test (usuario 3) también maneja para la agencia 2, con la
+-- ficha 4: una cuenta, dos agencias (D28).
+INSERT INTO MEMBRESIAS (USUARIO, IDSISTEMA, ROL, CHOFER, FECHAHORACREACION) VALUES
+    (3, 2, 3, 4, NOW());                                                           -- membresía 5

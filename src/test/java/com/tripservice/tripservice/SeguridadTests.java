@@ -272,7 +272,7 @@ class SeguridadTests extends PruebaApi {
                      "idsistema": {"id": 2}}""");
 
             assertThat(r).isEqualTo(new Respuesta(201, ""));
-            assertThat(jdbc.queryForMap("SELECT ROL, IDSISTEMA, CHOFER FROM USUARIOS WHERE EMAIL = 'nuevo.admin@agencia1.test'"))
+            assertThat(jdbc.queryForMap("SELECT M.ROL, M.IDSISTEMA, M.CHOFER FROM USUARIOS U JOIN MEMBRESIAS M ON M.USUARIO = U.IDUSUARIO WHERE U.EMAIL = 'nuevo.admin@agencia1.test'"))
                     .containsEntry("ROL", 2).containsEntry("IDSISTEMA", 1).containsEntry("CHOFER", null);
             token = null;
             assertThat(post("/usuario/loguear", login("nuevo.admin@agencia1.test", "Clave123")).estado())
@@ -284,7 +284,7 @@ class SeguridadTests extends PruebaApi {
             Respuesta r = registrar(usuario("maria@agencia1.test", "Clave123", "CHOFER", 2));
 
             assertThat(r.estado()).isEqualTo(201);
-            assertThat(contar("SELECT CHOFER FROM USUARIOS WHERE EMAIL = 'maria@agencia1.test'")).isEqualTo(2);
+            assertThat(contar("SELECT M.CHOFER FROM USUARIOS U JOIN MEMBRESIAS M ON M.USUARIO = U.IDUSUARIO WHERE U.EMAIL = 'maria@agencia1.test'")).isEqualTo(2);
         }
 
         @Test

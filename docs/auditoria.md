@@ -221,7 +221,10 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 
 ## Usuarios, roles y membresías
 
-### U1. Usuario atado a una agencia y rol en el usuario — Alta
+### U1. Usuario atado a una agencia y rol en el usuario — Alta (resuelto)
+- **Resuelto (Fase 3, paso 1):** V5 separa la cuenta (`USUARIOS`) de las membresías por
+  agencia (`MEMBRESIAS`, con rol, ficha y estado); login con agencia, cambio de agencia
+  y gestión de miembros por el dueño (D28). Tests: `MembresiasTests`.
 - **Evidencia:** `USUARIOS` tiene `IDSISTEMA`, `ROL` y `CHOFER UNIQUE`
   (`db/01-schema.sql:177-186`); `Entity/Usuario.java:27-37`.
 - **Dominio:** una cuenta global; una membresía por agencia con rol y ficha de chofer;

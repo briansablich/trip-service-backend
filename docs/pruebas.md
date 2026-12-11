@@ -39,6 +39,7 @@ de mergear.
 | `SeguridadTests`, `ClaveJwtTests`, `AltaAgenciaTests` | Login, tokens, sesiones, registro y alta de agencia. |
 | `ConsultasGetConOtraAgenciaTests` | Los mismos 33 `GET` con la agencia 2 cargada: las respuestas no cambian. |
 | `AislamientoTests` | Una agencia no ve, no usa ni modifica datos de otra. |
+| `MembresiasTests` | Login con una o varias agencias, cambio de agencia, miembros: dar o quitar admin, baja y reactivación (D28). |
 | `PermisosTests` | Cada endpoint con cada rol (dueño, admin, chofer), lo que el chofer solo ve si es suyo, y que ningún endpoint quede sin `@PreAuthorize`. |
 
 Los tests de la API llaman a la aplicación por HTTP, en un puerto aleatorio, igual que
@@ -46,9 +47,10 @@ un cliente real. Así las respuestas de error son las mismas que en producción.
 
 ## Datos de cada test
 
-`AislamientoTests`, `ConsultasGetConOtraAgenciaTests` y `FichasTests` cargan además
+`AislamientoTests`, `ConsultasGetConOtraAgenciaTests`, `FichasTests` y `MembresiasTests` cargan además
 `src/test/resources/datos/agencia2.sql` (un chofer, cliente, empresa, vehículo, viajes y
-una rendición de la agencia 2), aparte para no cambiar ids ni conteos de los demás.
+una rendición de la agencia 2, y la cuenta `chofer@agencia1.test` como miembro también
+de la agencia 2), aparte para no cambiar ids ni conteos de los demás.
 
 Antes de cada test de la API la base vuelve a tener exactamente los datos de
 `db/04-datos-prueba.sql` (D21):

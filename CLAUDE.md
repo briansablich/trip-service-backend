@@ -100,7 +100,11 @@ Contexto para decidir, no tareas a hacer ahora (detalle en `docs/vision.md`):
     más la relación `idsistema` de solo lectura) y su mapper ignora los dos al recibir.
   - El SQL nativo y los procedures **no** se filtran: no usarlos para datos de agencias.
   - Editar por id y las referencias del cuerpo se verifican con `VerificadorDeAgencia`.
-  - `Usuario` no se filtra (el login busca por email antes de saber la agencia).
+  - `Usuario` y `Membresia` no se filtran (el login busca por email antes de saber la
+    agencia, y el cambio de agencia lee otras membresías de la cuenta). Al listar las
+    membresías de una agencia, filtrar a mano con la agencia del token (D28).
+- Rutas nuevas con la nomenclatura de D29 (español, recursos en plural, la acción en el
+  método HTTP).
 - El esquema se define en las migraciones de Flyway
   (`src/main/resources/db/migration/`) y `ddl-auto=none`. Si cambia una entidad, agregar
   una migración nueva; nunca editar una ya aplicada.

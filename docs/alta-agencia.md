@@ -1,8 +1,8 @@
 # Alta de una agencia y su dueño
 
 Una agencia nueva y su primer dueño no se crean desde la API (D23). Se crean corriendo
-la aplicación una vez con el perfil `alta-agencia`: crea la agencia y el usuario dueño
-en la base configurada y termina, sin levantar el servidor web. Después, el dueño entra
+la aplicación una vez con el perfil `alta-agencia`: crea la agencia, la cuenta del dueño
+y su membresía OWNER (D28) en la base configurada y termina, sin levantar el servidor web. Después, el dueño entra
 con su email y contraseña y crea los demás usuarios con `/usuario/registrar`.
 
 ## Antes de empezar

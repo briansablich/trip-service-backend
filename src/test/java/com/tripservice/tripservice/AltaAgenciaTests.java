@@ -22,7 +22,7 @@ class AltaAgenciaTests extends PruebaApi {
         assertThat(id).isEqualTo((short) 4);
         assertThat(jdbc.queryForMap("SELECT NOMBRE, ESTADO FROM SISTEMA WHERE IDSISTEMA = 4"))
                 .containsEntry("NOMBRE", "AGENCIA NUEVA").containsEntry("ESTADO", true);
-        assertThat(jdbc.queryForMap("SELECT ROL, IDSISTEMA FROM USUARIOS WHERE EMAIL = 'duenio@nueva.test'"))
+        assertThat(jdbc.queryForMap("SELECT M.ROL, M.IDSISTEMA FROM USUARIOS U JOIN MEMBRESIAS M ON M.USUARIO = U.IDUSUARIO WHERE U.EMAIL = 'duenio@nueva.test'"))
                 .containsEntry("ROL", 1).containsEntry("IDSISTEMA", 4);
 
         token = null;

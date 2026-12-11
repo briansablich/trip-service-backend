@@ -40,7 +40,7 @@
 
 ## Modelo de datos (según `docs/dominio.md`)
 
-- [ ] Cuenta global + membresía por agencia (reemplaza `USUARIOS` atado a un sistema).
+- [x] Cuenta global + membresía por agencia (V5, D28).
 - [ ] `PERSONAS` con `IDSISTEMA`; quitar `CHOFERXSISTEMA` (duplica `CHOFERES.IDSISTEMA`).
 - [ ] Tramos por viaje (chofer, origen, destino, parte del importe).
 - [ ] Pagador del viaje: empresa o cliente particular.
@@ -53,8 +53,12 @@
 - [ ] Admin limitado a los últimos 2 meses; solo el dueño asigna roles.
 - [ ] **Pregunta:** qué datos de su vehículo puede editar el chofer (pantalla C6). Hoy
   solo lo ve.
-- [ ] Rol ADMIN en la membresía, independiente de la ficha de chofer.
+- [x] Rol ADMIN en la membresía, independiente de la ficha de chofer (D28).
+- [ ] Bloquear o desbloquear una cuenta entera sin tocar la base (hoy `USUARIOS.ACTIVO`
+  se cambia a mano).
+- [ ] Renombrar los endpoints viejos según D29 (todos juntos).
 - [ ] Alta de chofer por email de cuenta, sin invitación (verificar email; aviso al chofer).
+  Hasta entonces, registrar un email que ya tiene cuenta responde 409 (D28).
 - [ ] Consulta de próximos viajes del chofer entre agencias (cruza `IDSISTEMA`, con pruebas).
 - [ ] Registro de avisos enviados al cliente (DTOs de mensaje, plantilla, estado de envío).
 

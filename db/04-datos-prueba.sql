@@ -92,11 +92,17 @@ VALUES
 	(1, 1, 1),
     (2, 1, 1),
     (4, 1, 1);
--- Usuarios de prueba (Fase 2). Todos tienen la clave "clave-de-prueba" (hash bcrypt).
--- Agencia 1: dueño, admin y un chofer (ligado al chofer 1). Agencia 2: su dueño.
+-- Cuentas de prueba (D28). Todas tienen la clave "clave-de-prueba" (hash bcrypt).
+INSERT INTO USUARIOS (EMAIL, CONTRASENIA) VALUES
+    ('duenio@agencia1.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6'),   -- usuario 1
+    ('admin@agencia1.test',  '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6'),   -- usuario 2
+    ('chofer@agencia1.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6'),   -- usuario 3
+    ('duenio@agencia2.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6');   -- usuario 4
+
+-- Membresías: agencia 1, dueño, admin y un chofer (ficha 1); agencia 2, su dueño.
 -- ROL: 1 OWNER, 2 ADMIN, 3 CHOFER.
-INSERT INTO USUARIOS (EMAIL, CONTRASENIA, ROL, CHOFER, IDSISTEMA) VALUES
-    ('duenio@agencia1.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 1, NULL, 1),
-    ('admin@agencia1.test',  '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 2, NULL, 1),
-    ('chofer@agencia1.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 3, 1, 1),
-    ('duenio@agencia2.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6', 1, NULL, 2);
+INSERT INTO MEMBRESIAS (USUARIO, IDSISTEMA, ROL, CHOFER, FECHAHORACREACION) VALUES
+    (1, 1, 1, NULL, NOW()),                                                        -- membresía 1
+    (2, 1, 2, NULL, NOW()),                                                        -- membresía 2
+    (3, 1, 3, 1, NOW()),                                                           -- membresía 3
+    (4, 2, 1, NULL, NOW());                                                        -- membresía 4
