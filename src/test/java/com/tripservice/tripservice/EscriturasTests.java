@@ -354,13 +354,15 @@ class EscriturasTests extends PruebaApi {
     class Viaje {
 
         private static final String VIAJE = """
-                {"chofer": {"id": 1}, "cliente": {"id": 1}, "tipoviaje": "Normal", %s
-                 "comision": 100, "estado": "ASIGNADO", "fechahoraviaje": "2030-01-15T15:00:00Z",
-                 "pagado": false, "factura": %d, "mediodepago": "Efectivo", "idsistema": {"id": 1},
+                {"tramos": [{"orden": 1, "chofer": {"id": 1}}], "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
+                 "tipoviaje": "RESERVA", %s
+                 "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
+                 "zonaOrigen": "Morón", "zonaDestino": "Centro",
+                 "llevaFactura": true, "numeroFactura": "%d", "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
                  "domiciliosxviajes": []}""";
 
         private int viajesConFactura(int factura) {
-            return contar("SELECT COUNT(*) FROM VIAJES WHERE FACTURA = ?", factura);
+            return contar("SELECT COUNT(*) FROM VIAJES WHERE NUMEROFACTURA = ?", String.valueOf(factura));
         }
 
         private int viajeExiste(long id) {
@@ -376,27 +378,29 @@ class EscriturasTests extends PruebaApi {
         }
 
         /**
-         * Comportamiento actual incorrecto: sin "domiciliosxviajes" en el pedido,
-         * ViajeMapper.linkDomiciliosxviajes falla con NullPointerException (V16).
-         * La colección de Postman no mandaba ese campo.
+         * V16, corregido en la Fase 3, paso 3a: un pedido sin "domiciliosxviajes" es válido
+         * (alta rápida). La colección de Postman no mandaba ese campo.
          */
         @Test
         void p25b_viajeNuevoSinDomicilios() {
             Respuesta r = post("/viaje/guardar", """
-                    {"chofer": {"id": 1}, "cliente": {"id": 1}, "tipoviaje": "Normal", "importe": 1000,
-                     "comision": 100, "estado": "ASIGNADO", "fechahoraviaje": "2030-01-15T15:00:00Z",
-                     "pagado": false, "factura": 9001, "mediodepago": "Efectivo", "idsistema": {"id": 1}}""");
+                    {"tramos": [{"orden": 1, "chofer": {"id": 1}}], "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
+                     "tipoviaje": "RESERVA", "importe": 1000,
+                     "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
+                     "zonaOrigen": "Morón", "zonaDestino": "Centro",
+                     "llevaFactura": true, "numeroFactura": "9001", "mediodepago": "EFECTIVO", "idsistema": {"id": 1}}""");
 
-            assertThat(r).isEqualTo(new Respuesta(500, "false"));
-            assertThat(viajesConFactura(9001)).isZero();
+            assertThat(r).isEqualTo(new Respuesta(201, "true"));
+            assertThat(viajesConFactura(9001)).isEqualTo(1);
         }
 
+        /** Desde la Fase 3, paso 3a el importe puede faltar hasta completar el viaje (D32). */
         @Test
         void p26_sinImporte() {
             Respuesta r = post("/viaje/guardar", VIAJE.formatted("", 9002));
 
-            assertThat(r.estado()).isEqualTo(500);
-            assertThat(viajesConFactura(9002)).isZero();
+            assertThat(r).isEqualTo(new Respuesta(201, "true"));
+            assertThat(contar("SELECT COUNT(*) FROM VIAJES WHERE NUMEROFACTURA = '9002' AND IMPORTE IS NULL")).isEqualTo(1);
         }
 
         /**

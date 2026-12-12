@@ -17,6 +17,7 @@
 - [x] `UsuarioService.registrarUsuario` imprime el hash de la contraseña.
 - [ ] Límite de intentos de login (fuerza bruta).
 - [ ] Cambiar la contraseña propia y recuperar la contraseña olvidada.
+  - Los tests del email de recupero usan Mailpit (ver "Invitación por email").
 - [ ] Borrar las filas viejas de `SESIONES` (anuladas o vencidas) cada tanto.
 
 ## Datos y reglas
@@ -25,7 +26,7 @@
 - [ ] La rendición no calcula el total ni valida el estado del viaje.
 - [ ] `ChoferService.save` atrapa excepciones y puede dejar datos a medias.
 - [ ] `Chofer.estado` es `false` por defecto en Java y `TRUE` en SQL.
-- [ ] Los filtros por fecha usan UTC.
+- [x] Los filtros por fecha usan UTC (todo en horario de Argentina, D31).
 - [x] Desempate en `/viaje/findpage` (`findAllByOrderByFechahoraviajeDescIdDesc`).
 - [x] Orden estable de `viajesIds` y de `findAll`/`findByChofer` en rendiciones.
 - [x] Respuestas sin datos personales de más y sin listas completas sin paginar (S5).
@@ -47,14 +48,24 @@
 - [x] `PERSONAS` con `IDSISTEMA` y DNI único por agencia; sin `CHOFERXSISTEMA` (V6, D30).
 - [ ] Evitar cargar dos veces al mismo pasajero sin DNI: búsqueda de clientes antes del
   alta (Q2, Fase 4).
-- [ ] Tramos por viaje (chofer, origen, destino, parte del importe).
-- [ ] Pagador del viaje: empresa o cliente particular.
-- [ ] Factura: con/sin factura, hecha o falta, quién la emite.
-- [ ] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido".
+- [x] Tramos por viaje (chofer, origen, destino, parte del importe, comisión) (D34).
+- [ ] Rendición de un viaje compartido: hoy un viaje entra en una sola rendición, así que
+  el chofer del otro tramo queda afuera. Se resuelve con los movimientos de saldo
+  (Fase 3.4, D8).
+- [ ] Comisión de un viaje compartido que factura la agencia o sin factura: si no se
+  reparte a mano, queda sin repartir entre los tramos (D34). Ver si conviene una regla.
+- [x] Pagador del viaje: empresa o cliente particular (D32).
+- [x] Factura: con/sin factura, hecha o falta, quién la emite (D33).
+- [x] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido" (D33).
 - [ ] Movimientos de saldo; saldo calculado; total de rendición calculado.
 - [ ] Auditoría de viajes (fecha, autor, qué cambió) y bloqueo de viajes rendidos.
 - [ ] Reasignación de chofer con historial.
 - [ ] Direcciones sugeridas en cliente/empresa y copia en el viaje.
+- [ ] **Alta rápida con dirección nueva** (prioridad, a revisar con la Fase 3.7 o antes):
+  hoy el viaje solo puede usar una dirección ya guardada (la del cliente, la de la
+  empresa), referida por su id. El despachador tiene que poder escribir una dirección
+  nueva en el mismo alta. El alta rápida es clave en los momentos de alta demanda y tiene
+  que ser flexible: para el origen y el destino alcanza con la zona o la dirección (D32).
 - [ ] Admin limitado a los últimos 2 meses; solo el dueño asigna roles.
 - [ ] **Pregunta:** qué datos de su vehículo puede editar el chofer (pantalla C6). Hoy
   solo lo ve.
@@ -74,6 +85,10 @@
   - Sí se informa lo que el dueño ya ve en su agencia: email ya miembro de ella o ficha
     que ya tiene usuario.
   - Falta definir el proveedor de email (SMTP, SendGrid, SES...) y sus credenciales.
+  - **Pruebas de emails con Mailpit** (acordado): un contenedor de Mailpit en
+    Testcontainers como servidor SMTP de los tests, y los tests leen por su API el email
+    recibido (destinatario, asunto, enlace) para seguir el enlace. Vale para la invitación,
+    la verificación de email y el recupero de contraseña. Nada sale a un servidor real.
 - [ ] Consulta de próximos viajes del chofer entre agencias (cruza `IDSISTEMA`, con pruebas).
 - [ ] Registro de avisos enviados al cliente (DTOs de mensaje, plantilla, estado de envío).
 

@@ -118,9 +118,11 @@ class AislamientoTests extends PruebaApi {
     class EscriturasContraLaOtraAgencia {
 
         private static final String VIAJE = """
-                {%s "chofer": {"id": %d}, "cliente": {"id": %d}, "tipoviaje": "Normal", "importe": 1000,
-                 "comision": 100, "estado": "ASIGNADO", "fechahoraviaje": "2030-01-15T15:00:00Z",
-                 "pagado": false, "factura": 9100, "mediodepago": "Efectivo", "idsistema": {"id": 2},
+                {%s "tramos": [{"orden": 1, "chofer": {"id": %d}}], "cliente": {"id": %d}, "clientePagador": {"id": %3$d},
+                 "tipoviaje": "RESERVA", "importe": 1000,
+                 "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
+                 "zonaOrigen": "Morón", "zonaDestino": "Centro",
+                 "llevaFactura": true, "numeroFactura": "9100", "mediodepago": "EFECTIVO", "idsistema": {"id": 2},
                  "domiciliosxviajes": %s}""";
 
         private void datoInvalido(Respuesta r, String detalle) throws JSONException {
@@ -129,7 +131,7 @@ class AislamientoTests extends PruebaApi {
         }
 
         private int viajesConFactura9100() {
-            return contar("SELECT COUNT(*) FROM VIAJES WHERE FACTURA = 9100");
+            return contar("SELECT COUNT(*) FROM VIAJES WHERE NUMEROFACTURA = '9100'");
         }
 
         @Test
@@ -146,7 +148,7 @@ class AislamientoTests extends PruebaApi {
 
         @Test
         void viajeConDomicilioDeOtraAgencia() throws JSONException {
-            datoInvalido(post("/viaje/guardar", VIAJE.formatted("", 1, 1, "[{\"domicilio\": {\"id\": 7}}]")),
+            datoInvalido(post("/viaje/guardar", VIAJE.formatted("", 1, 1, "[{\"id\": {\"orden\": 1}, \"domicilio\": {\"id\": 7}}]")),
                     "No existe el domicilio 7 en esta agencia.");
             assertThat(viajesConFactura9100()).isZero();
         }
@@ -154,7 +156,7 @@ class AislamientoTests extends PruebaApi {
         @Test
         void editarViajeDeOtraAgencia() {
             assertThat(post("/viaje/guardar", VIAJE.formatted("\"id\": 18,", 1, 1, "[]")).estado()).isEqualTo(404);
-            assertThat(contar("SELECT FACTURA FROM VIAJES WHERE IDVIAJE = 18")).isEqualTo(2001);
+            assertThat(jdbc.queryForObject("SELECT NUMEROFACTURA FROM VIAJES WHERE IDVIAJE = 18", String.class)).isEqualTo("2001");
         }
 
         @Test
@@ -242,13 +244,15 @@ class AislamientoTests extends PruebaApi {
         void laAgencia2GuardaEnLaSuya() {
             token = tokenDe(DUENIO_2);
             Respuesta r = post("/viaje/guardar", """
-                    {"chofer": {"id": 4}, "cliente": {"id": 6}, "tipoviaje": "Normal", "importe": 1000,
-                     "comision": 100, "estado": "ASIGNADO", "fechahoraviaje": "2030-01-15T15:00:00Z",
-                     "pagado": false, "factura": 9200, "mediodepago": "Efectivo", "idsistema": {"id": 1},
+                    {"tramos": [{"orden": 1, "chofer": {"id": 4}}], "cliente": {"id": 6}, "empresaPagadora": {"id": 3},
+                     "tipoviaje": "RESERVA", "importe": 1000,
+                     "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
+                     "zonaOrigen": "Morón", "zonaDestino": "Centro",
+                     "llevaFactura": true, "numeroFactura": "9200", "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
                      "domiciliosxviajes": []}""");
 
             assertThat(r.estado()).isEqualTo(201);
-            assertThat(contar("SELECT IDSISTEMA FROM VIAJES WHERE FACTURA = 9200")).isEqualTo(2);
+            assertThat(contar("SELECT IDSISTEMA FROM VIAJES WHERE NUMEROFACTURA = '9200'")).isEqualTo(2);
         }
 
         /** El domicilio con la misma dirección en la otra agencia no se reutiliza (A3, en parte). */

@@ -26,80 +26,55 @@
     },
     "content": [
       {
-        "mediodepago": "Tarjeta",
         "estado": "ASIGNADO",
-        "tipoviaje": "Premium",
-        "domiciliosxviajes": [],
+        "zonaOrigen": "Morón",
         "idsistema": {
           "estado": true,
           "id": 1,
           "nombre": "AGENCIA 1"
         },
-        "importe": 2800,
-        "cliente": {
-          "apellidos": "Martínez",
+        "facturaHecha": false,
+        "cobrador": "CHOFER",
+        "empresaPagadora": {
           "id": 1,
-          "empresa": {
-            "id": 1,
-            "nombre": "Empresa Uno"
-          },
-          "nombres": "Lucía"
+          "nombre": "Empresa Uno"
         },
-        "fechahorapedidoviaje": null,
-        "pagado": true,
-        "factura": 1007,
-        "chofer": {
-          "apellidos": "Gómez",
-          "id": 2,
-          "nombres": "María"
-        },
+        "horaLlegada": null,
         "comision": 280,
         "id": 8,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
-      },
-      {
-        "mediodepago": "Tarjeta",
-        "estado": "FINALIZADO",
-        "tipoviaje": "Premium",
-        "domiciliosxviajes": [],
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        },
-        "importe": 2000.5,
-        "cliente": {
-          "apellidos": "Fernández",
-          "id": 2,
-          "empresa": {
-            "id": 2,
-            "nombre": "Empresa Dos"
-          },
-          "nombres": "Pedro"
-        },
-        "fechahorapedidoviaje": null,
-        "pagado": true,
-        "factura": 1005,
-        "chofer": {
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "mediodepago": "TARJETA",
+        "choferFactura": {
           "apellidos": "Gómez",
           "id": 2,
           "nombres": "María"
         },
-        "comision": 300.05,
-        "id": 6,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
-      },
-      {
-        "mediodepago": "Efectivo",
-        "estado": "FINALIZADO",
-        "tipoviaje": "Normal",
+        "tipoviaje": "DE_MOMENTO",
         "domiciliosxviajes": [],
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
+        "choferCobro": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "nombres": "María"
         },
-        "importe": 1300,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Gómez",
+              "id": 2,
+              "nombres": "María"
+            },
+            "comision": 280,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 2800
+          }
+        ],
+        "numeroFactura": "1007",
+        "importe": 2800,
+        "llevaFactura": true,
         "cliente": {
           "apellidos": "Martínez",
           "id": 1,
@@ -109,58 +84,64 @@
           },
           "nombres": "Lucía"
         },
-        "fechahorapedidoviaje": null,
-        "pagado": false,
-        "factura": 1004,
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
-        "comision": 150,
-        "id": 4,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "fecha": "2026-06-15",
+        "emisorFactura": "CHOFER",
+        "rendido": false,
+        "observaciones": null,
+        "cobrado": true,
+        "horaBusqueda": "12:00:00",
+        "fechaCobro": "2026-06-15"
       },
       {
-        "mediodepago": "Efectivo",
-        "estado": "CANCELADO",
-        "tipoviaje": "Normal",
-        "domiciliosxviajes": [],
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        },
-        "importe": 500.75,
-        "cliente": {
-          "apellidos": "Ramírez",
-          "id": 3,
-          "empresa": null,
-          "nombres": "Sofía"
-        },
-        "fechahorapedidoviaje": null,
-        "pagado": false,
-        "factura": 1003,
-        "chofer": {
-          "apellidos": "López",
-          "id": 3,
-          "nombres": "Carlos"
-        },
-        "comision": 50.08,
-        "id": 3,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
-      },
-      {
-        "mediodepago": "Tarjeta",
         "estado": "FINALIZADO",
-        "tipoviaje": "Premium",
-        "domiciliosxviajes": [],
+        "zonaOrigen": "Ramos Mejía",
         "idsistema": {
           "estado": true,
           "id": 1,
           "nombre": "AGENCIA 1"
         },
-        "importe": 3000.5,
+        "facturaHecha": true,
+        "cobrador": "CHOFER",
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
+        "comision": 300.05,
+        "id": 6,
+        "zonaDestino": "Belgrano",
+        "clientePagador": null,
+        "mediodepago": "TARJETA",
+        "choferFactura": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "nombres": "María"
+        },
+        "tipoviaje": "DE_MOMENTO",
+        "domiciliosxviajes": [],
+        "choferCobro": {
+          "apellidos": "Gómez",
+          "id": 2,
+          "nombres": "María"
+        },
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Gómez",
+              "id": 2,
+              "nombres": "María"
+            },
+            "comision": 300.05,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 2000.5
+          }
+        ],
+        "numeroFactura": "1005",
+        "importe": 2000.5,
+        "llevaFactura": true,
         "cliente": {
           "apellidos": "Fernández",
           "id": 2,
@@ -170,29 +151,60 @@
           },
           "nombres": "Pedro"
         },
-        "fechahorapedidoviaje": null,
-        "pagado": true,
-        "factura": 1002,
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
-        "comision": 300.05,
-        "id": 2,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "fecha": "2026-06-15",
+        "emisorFactura": "CHOFER",
+        "rendido": false,
+        "observaciones": null,
+        "cobrado": true,
+        "horaBusqueda": "12:00:00",
+        "fechaCobro": "2026-06-15"
       },
       {
-        "mediodepago": "Efectivo",
-        "estado": "ASIGNADO",
-        "tipoviaje": "Normal",
-        "domiciliosxviajes": [],
+        "estado": "FINALIZADO",
+        "zonaOrigen": "Quilmes",
         "idsistema": {
           "estado": true,
           "id": 1,
           "nombre": "AGENCIA 1"
         },
-        "importe": 1500,
+        "facturaHecha": true,
+        "cobrador": null,
+        "empresaPagadora": {
+          "id": 1,
+          "nombre": "Empresa Uno"
+        },
+        "horaLlegada": null,
+        "comision": 150,
+        "id": 4,
+        "zonaDestino": "Palermo",
+        "clientePagador": null,
+        "mediodepago": "EFECTIVO",
+        "choferFactura": {
+          "apellidos": "Pérez",
+          "id": 1,
+          "nombres": "Juan"
+        },
+        "tipoviaje": "RESERVA",
+        "domiciliosxviajes": [],
+        "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 150,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 1300
+          }
+        ],
+        "numeroFactura": "1004",
+        "importe": 1300,
+        "llevaFactura": true,
         "cliente": {
           "apellidos": "Martínez",
           "id": 1,
@@ -202,46 +214,259 @@
           },
           "nombres": "Lucía"
         },
-        "fechahorapedidoviaje": null,
-        "pagado": false,
-        "factura": 1001,
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
-        "comision": 150,
-        "id": 1,
-        "fechahoraviaje": "2026-06-14T12:00:00Z"
+        "fecha": "2026-06-15",
+        "emisorFactura": "CHOFER",
+        "rendido": true,
+        "observaciones": null,
+        "cobrado": false,
+        "horaBusqueda": "12:00:00",
+        "fechaCobro": null
       },
       {
-        "mediodepago": "Efectivo",
-        "estado": "FINALIZADO",
-        "tipoviaje": "Normal",
-        "domiciliosxviajes": [],
+        "estado": "CANCELADO",
+        "zonaOrigen": "Paternal",
         "idsistema": {
           "estado": true,
           "id": 1,
           "nombre": "AGENCIA 1"
         },
-        "importe": 1800,
+        "facturaHecha": false,
+        "cobrador": null,
+        "empresaPagadora": null,
+        "horaLlegada": null,
+        "comision": 50.08,
+        "id": 3,
+        "zonaDestino": "Centro",
+        "clientePagador": {
+          "apellidos": "Ramírez",
+          "id": 3,
+          "empresa": null,
+          "nombres": "Sofía"
+        },
+        "mediodepago": "EFECTIVO",
+        "choferFactura": null,
+        "tipoviaje": "RESERVA",
+        "domiciliosxviajes": [],
+        "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "López",
+              "id": 3,
+              "nombres": "Carlos"
+            },
+            "comision": 50.08,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 500.75
+          }
+        ],
+        "numeroFactura": null,
+        "importe": 500.75,
+        "llevaFactura": false,
         "cliente": {
           "apellidos": "Ramírez",
           "id": 3,
           "empresa": null,
           "nombres": "Sofía"
         },
-        "fechahorapedidoviaje": null,
-        "pagado": false,
-        "factura": 1017,
-        "chofer": {
+        "fecha": "2026-06-15",
+        "emisorFactura": null,
+        "rendido": false,
+        "observaciones": null,
+        "cobrado": false,
+        "horaBusqueda": "12:00:00",
+        "fechaCobro": null
+      },
+      {
+        "estado": "FINALIZADO",
+        "zonaOrigen": "Berazategui",
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "facturaHecha": true,
+        "cobrador": "CHOFER",
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
+        "comision": 300.05,
+        "id": 2,
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "mediodepago": "TARJETA",
+        "choferFactura": {
           "apellidos": "Pérez",
           "id": 1,
           "nombres": "Juan"
         },
+        "tipoviaje": "DE_MOMENTO",
+        "domiciliosxviajes": [],
+        "choferCobro": {
+          "apellidos": "Pérez",
+          "id": 1,
+          "nombres": "Juan"
+        },
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 300.05,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 3000.5
+          }
+        ],
+        "numeroFactura": "1002",
+        "importe": 3000.5,
+        "llevaFactura": true,
+        "cliente": {
+          "apellidos": "Fernández",
+          "id": 2,
+          "empresa": {
+            "id": 2,
+            "nombre": "Empresa Dos"
+          },
+          "nombres": "Pedro"
+        },
+        "fecha": "2026-06-15",
+        "emisorFactura": "CHOFER",
+        "rendido": true,
+        "observaciones": null,
+        "cobrado": true,
+        "horaBusqueda": "12:00:00",
+        "fechaCobro": "2026-06-15"
+      },
+      {
+        "estado": "ASIGNADO",
+        "zonaOrigen": "Morón",
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "facturaHecha": false,
+        "cobrador": null,
+        "empresaPagadora": {
+          "id": 1,
+          "nombre": "Empresa Uno"
+        },
+        "horaLlegada": null,
+        "comision": 150,
+        "id": 1,
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "mediodepago": "EFECTIVO",
+        "choferFactura": {
+          "apellidos": "Pérez",
+          "id": 1,
+          "nombres": "Juan"
+        },
+        "tipoviaje": "RESERVA",
+        "domiciliosxviajes": [],
+        "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 150,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 1500
+          }
+        ],
+        "numeroFactura": "1001",
+        "importe": 1500,
+        "llevaFactura": true,
+        "cliente": {
+          "apellidos": "Martínez",
+          "id": 1,
+          "empresa": {
+            "id": 1,
+            "nombre": "Empresa Uno"
+          },
+          "nombres": "Lucía"
+        },
+        "fecha": "2026-06-14",
+        "emisorFactura": "CHOFER",
+        "rendido": true,
+        "observaciones": null,
+        "cobrado": false,
+        "horaBusqueda": "12:00:00",
+        "fechaCobro": null
+      },
+      {
+        "estado": "FINALIZADO",
+        "zonaOrigen": "Lanús",
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "facturaHecha": false,
+        "cobrador": null,
+        "empresaPagadora": null,
+        "horaLlegada": null,
         "comision": 150,
         "id": 5,
-        "fechahoraviaje": "2026-06-13T12:00:00Z"
+        "zonaDestino": "Recoleta",
+        "clientePagador": {
+          "apellidos": "Ramírez",
+          "id": 3,
+          "empresa": null,
+          "nombres": "Sofía"
+        },
+        "mediodepago": "EFECTIVO",
+        "choferFactura": null,
+        "tipoviaje": "RESERVA",
+        "domiciliosxviajes": [],
+        "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 150,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 1800
+          }
+        ],
+        "numeroFactura": null,
+        "importe": 1800,
+        "llevaFactura": false,
+        "cliente": {
+          "apellidos": "Ramírez",
+          "id": 3,
+          "empresa": null,
+          "nombres": "Sofía"
+        },
+        "fecha": "2026-06-13",
+        "emisorFactura": null,
+        "rendido": false,
+        "observaciones": null,
+        "cobrado": false,
+        "horaBusqueda": "12:00:00",
+        "fechaCobro": null
       }
     ],
     "first": false,

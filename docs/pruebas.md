@@ -34,7 +34,11 @@ de mergear.
 | `ConsultasGetTests` | 33 `GET` contra respuestas de referencia: los 36 que cubría `capturar.ps1`, menos los 5 listados sin paginar que se quitaron, más `/empresa/getpage` y `/vehiculo/getpage` (Fase 2, paso 5). |
 | `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. Sin la 28 y la 29: el borrado de viajes ya no existe (la 27 prueba que la ruta no está). |
 | `OrdenListadosTests` | Orden estable de `/viaje/findpage`, rendiciones y `viajesIds`. |
-| `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2). |
+| `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2), hoy corregidos. |
+| `ViajeTramosTests` | Tramos del viaje (D34): alta sin tramos, un tramo con todo (ejemplo 1 de `dominio.md`), viaje compartido con la comisión del que factura o repartida a mano (ejemplo 2), partes que no suman, orden, tilde "pagado", edición, lo que ve el chofer y la rendición de un viaje compartido. |
+| `MigracionTramosTests` | V9 sobre una base con viajes (en una base aparte del mismo contenedor): un tramo por viaje con su chofer, importe y comisión, y `VIAJES.CHOFER` quitado. |
+| `ViajeFacturaCobroTests` | Factura y cobro del viaje: combinaciones permitidas, chofer que emite o cobra, la combinación prohibida, comisión entre 0 y el importe (ejemplo 1 de `dominio.md`) y "rendido" que sale de las rendiciones (D33). |
+| `ViajeDatosTests` | Alta rápida, datos mínimos (zona o dirección), direcciones del viaje y pagador (D32), filtros por día y viajes de una empresa por su pagador, y todo en horario de Argentina: `NOW()`, fechas de creación, sesiones y vencimientos de los tokens (D31). |
 | `FichasTests` | Persona y domicilio de cada ficha (A3), persona de la agencia del token y DNI único por agencia (D30), y que un viaje no muestre teléfono, DNI ni email (S5). |
 | `ErroresTests` | Formato `ProblemDetail` y códigos 400, 404, 405 y 500 (el 500, llamando al manejador directamente). |
 | `SeguridadTests`, `ClaveJwtTests`, `AltaAgenciaTests` | Login, tokens, sesiones, registro y alta de agencia. |
@@ -97,8 +101,6 @@ cambio de comportamiento.
 | `p12_mismaEmpresaRepetida` | Se duplica la empresa con el mismo CUIT | E5 |
 | `p23_validaConTotalArbitrario` | El total llega del pedido | P2 |
 | `p24_viajeCancelado` | Rinde un viaje cancelado | P3 |
-| `p25b_viajeNuevoSinDomicilios` | 500 si el pedido no trae `domiciliosxviajes` | V16 |
-| `ConfirmacionesAuditoriaTests` | Editar un viaje falla y viaje sin estado falla (A3 y U2 ya están corregidos) | V6, V7 |
 
 ## Agregar un test
 

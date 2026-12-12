@@ -29,7 +29,8 @@ public interface RendicionesxchoferMapper {
         return nexos.stream()
                 .map(Rendicionxviaje::getViajes)
                 // Orden cronológico por fecha del viaje, con desempate por id (P7)
-                .sorted(Comparator.comparing(Viaje::getFechahoraviaje, Comparator.nullsLast(Comparator.naturalOrder()))
+                .sorted(Comparator.comparing(Viaje::getFecha, Comparator.nullsLast(Comparator.naturalOrder()))
+                        .thenComparing(Viaje::getHoraBusqueda, Comparator.nullsLast(Comparator.naturalOrder()))
                         .thenComparing(Viaje::getId))
                 .map(Viaje::getId)
                 .collect(Collectors.toList());

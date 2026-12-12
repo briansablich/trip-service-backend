@@ -13,32 +13,39 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class ConfirmacionesAuditoriaTests extends PruebaApi {
 
-    /** V6: editar un viaje existente (el 6) cambiando el importe. */
+    /** V6, corregido en la Fase 3, paso 3a: editar un viaje existente (el 6) cambiando el importe. */
     @Test
-    void v6_editarUnViajeFalla() {
+    void v6_editarUnViaje() {
         Respuesta r = post("/viaje/guardar", """
-                {"id": 6, "chofer": {"id": 2}, "cliente": {"id": 2}, "tipoviaje": "Premium",
-                 "importe": 9999, "comision": 300.05, "estado": "FINALIZADO",
-                 "fechahoraviaje": "2026-06-15T12:00:00Z", "pagado": true, "factura": 1005,
-                 "mediodepago": "Tarjeta", "idsistema": {"id": 1},
+                {"id": 6, "tramos": [{"orden": 1, "chofer": {"id": 2}}], "cliente": {"id": 2}, "empresaPagadora": {"id": 2},
+                 "tipoviaje": "DE_MOMENTO", "importe": 9999, "comision": 300.05, "estado": "FINALIZADO",
+                 "fecha": "2026-06-15", "horaBusqueda": "12:00", "zonaOrigen": "Ramos Mejía",
+                 "zonaDestino": "Belgrano", "llevaFactura": true, "numeroFactura": "1005", "facturaHecha": true,
+                 "emisorFactura": "CHOFER", "choferFactura": {"id": 2}, "cobrado": true, "cobrador": "CHOFER",
+                 "choferCobro": {"id": 2},
+                 "mediodepago": "TARJETA", "idsistema": {"id": 1},
                  "domiciliosxviajes": []}""");
 
-        assertThat(r.estado()).isEqualTo(500);
+        assertThat(r.estado()).isEqualTo(201);
         assertThat(jdbc.queryForObject("SELECT IMPORTE FROM VIAJES WHERE IDVIAJE = 6", BigDecimal.class))
-                .isEqualByComparingTo("2000.50");
+                .isEqualByComparingTo("9999");
+        assertThat(contar("SELECT COUNT(*) FROM VIAJES WHERE IDVIAJE = 6 AND FECHAHORACREACION IS NOT NULL"))
+                .isEqualTo(1);
     }
 
-    /** V7: crear un viaje sin estado. */
+    /** V7, corregido en la Fase 3, paso 3a: un viaje sin estado empieza SIN_ASIGNAR. */
     @Test
-    void v7_crearUnViajeSinEstadoFalla() {
+    void v7_crearUnViajeSinEstadoQuedaSinAsignar() {
         Respuesta r = post("/viaje/guardar", """
-                {"chofer": {"id": 1}, "cliente": {"id": 1}, "tipoviaje": "Normal",
-                 "importe": 1000, "comision": 100, "fechahoraviaje": "2030-01-15T15:00:00Z",
-                 "pagado": false, "factura": 9003, "mediodepago": "Efectivo", "idsistema": {"id": 1},
+                {"tramos": [{"orden": 1, "chofer": {"id": 1}}], "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
+                 "tipoviaje": "RESERVA", "importe": 1000, "comision": 100, "fecha": "2030-01-15", "horaBusqueda": "12:00",
+                 "zonaOrigen": "Morón", "zonaDestino": "Centro",
+                 "llevaFactura": true, "numeroFactura": "9003", "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
                  "domiciliosxviajes": []}""");
 
-        assertThat(r.estado()).isEqualTo(500);
-        assertThat(contar("SELECT COUNT(*) FROM VIAJES WHERE FACTURA = 9003")).isZero();
+        assertThat(r.estado()).isEqualTo(201);
+        assertThat(jdbc.queryForObject("SELECT ESTADO FROM VIAJES WHERE NUMEROFACTURA = '9003'", String.class))
+                .isEqualTo("SIN_ASIGNAR");
     }
 
     /**

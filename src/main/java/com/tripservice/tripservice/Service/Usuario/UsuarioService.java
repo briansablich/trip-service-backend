@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Usuario;
 
+import com.tripservice.tripservice.Config.Horario;
 import com.tripservice.tripservice.Config.PropiedadesJwt;
 import com.tripservice.tripservice.Config.UsuarioAutenticado;
 import com.tripservice.tripservice.Dto.AgenciaDeLaCuentaDto;
@@ -224,7 +225,8 @@ public class UsuarioService implements IUsuarioService {
                 .map(m -> new AgenciaDeLaCuentaDto(m.getAgencia().getId(), m.getAgencia().getNombre(),
                         m.getRol().getNombre()))
                 .toList();
-        return new TokensDto(acceso.token(), acceso.vence(), tokenRenovacion, venceSesion,
+        return new TokensDto(acceso.token(), Horario.enArgentina(acceso.vence()), tokenRenovacion,
+                Horario.enArgentina(venceSesion),
                 membresia.getAgencia().getId(), agencias);
     }
 

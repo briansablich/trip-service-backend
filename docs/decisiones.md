@@ -29,6 +29,8 @@ compartidos entre dos choferes.
 ## D6. La plata entre choferes no se modela
 Los arreglos entre choferes que comparten un viaje se anotan en observaciones. El
 sistema controla solo lo de cada chofer con la agencia. Se reevalúa si crece.
+**Reemplazada en parte por D34:** cada tramo lleva un tilde "pagado" que solo registra
+que su chofer ya recibió su parte del chofer que cobró.
 
 ## D7. Dos estados separados: cobrado y rendido
 "Cobrado" = el pagador pagó (con fecha). "Rendido" = ya se liquidó al chofer. Hoy un
@@ -188,3 +190,100 @@ Completa D3 (Fase 3, paso 2; Q18 para personas). `PERSONAS` tiene `IDSISTEMA` y 
 La migración V6 dio a cada persona la agencia de sus fichas, copió las que tenían
 fichas en dos agencias (una copia por agencia), borró las que no tenían ficha y quitó
 `CHOFERXSISTEMA`, que duplicaba `CHOFERES.IDSISTEMA`.
+
+## D31. Todo en horario de Argentina
+Cierra el **ABIERTO** de zona horaria (Q10, V13; Fase 3, paso 3a). Todas las fechas y
+horas se guardan y se muestran en horario de Argentina: las del viaje, las de creación y
+actualización, las de las sesiones y los vencimientos de los tokens.
+- La aplicación fija su huso al arrancar (`Config/Horario`) y los tests lo fijan en el
+  `pom.xml`.
+- La conexión a MySQL usa `-03:00` y lo impone a la sesión, así `NOW()` y los valores
+  por defecto también son hora argentina. Es un huso fijo porque el MySQL de Docker no
+  trae los husos con nombre; Argentina no tiene horario de verano desde 2009. Si volviera,
+  se cambia en `application.properties`.
+- El día y las horas del viaje se guardan sin huso (`DATE` y `TIME`): un viaje de las
+  22:30 es de ese día y los filtros por día no se corren.
+- Las respuestas muestran los instantes con su huso (`2026-06-15T12:30:00-03:00`).
+- Las fechas guardadas antes de V7 no se corrigieron: mezclaban UTC y la hora del
+  servidor y no se puede saber cuál era cuál. La base solo tenía datos de prueba.
+
+## D32. Datos del viaje, pagador y alta rápida
+Fase 3, paso 3a (V9, V10, V14, V16, Q9, Q11).
+- **Pagador:** cada viaje dice quién lo paga, una empresa o un cliente, nunca los dos. Ya
+  no se deduce de la empresa del pasajero: los viajes de una empresa son los que paga
+  ella. V7 completó los viajes existentes con la empresa del pasajero o, si no tenía, con
+  el pasajero.
+- **Datos:** día, hora de búsqueda, hora de llegada (casi siempre vacía), zona de origen y
+  de destino (texto de referencia) y observaciones. La dirección concreta sigue en los
+  domicilios del viaje hasta la Fase 3.7.
+- **Alta rápida:** obligatorios el pasajero, el pagador, el día, la hora de búsqueda, y
+  para el origen y el destino la zona **o** la dirección (no hacen falta las dos); 400 con
+  lo que falta. Importe, comisión, medio de pago, tipo, chofer y hora de llegada pueden
+  faltar y se completan al editar. Sin estado, el viaje empieza `SIN_ASIGNAR`.
+- **Direcciones del viaje:** la de orden 1 es el origen, la de orden más alto el destino
+  y las del medio, paradas. Se guardan con el viaje (antes se descartaban sin aviso) y al
+  editar se reemplazan. Por ahora solo se puede usar una dirección ya guardada; escribir
+  una nueva en el alta queda pendiente (ver `pendientes.md`).
+- **Valores fijos:** tipo de viaje `RESERVA` o `DE_MOMENTO`; medio de pago `EFECTIVO`,
+  `TRANSFERENCIA`, `TARJETA` o `CUENTA_CORRIENTE`. Otro valor responde 400. Los textos
+  libres anteriores que no coincidían quedaron vacíos.
+- La factura puede faltar (antes, 0 hacía de "sin factura" y V7 lo pasó a vacío) y
+  `pagado` sin valor es `false`, hasta que el paso 3b los reemplace por factura y cobro
+  (D33).
+- Las transiciones entre estados quedan para la Fase 3.5.
+
+## D33. Factura, cobro y comisión del viaje
+Fase 3, paso 3b (V5, V8, P6, Q7, Q8, Q16). Reemplaza `FACTURA` y `PAGADO`.
+- **Factura:** si lleva factura, su número, si ya está hecha o falta, y quién la emite:
+  la agencia o un chofer. El número es texto libre (casi siempre los últimos 3 dígitos)
+  y se puede repetir, porque cada chofer factura con su CUIT. Sin factura, el viaje no
+  lleva número, emisor ni "hecha".
+- **Cobro:** si el pagador ya pagó, la fecha de cobro y quién cobró: la agencia o un
+  chofer. Un viaje sin cobrar no lleva fecha ni quién cobró; uno cobrado dice quién
+  cobró (la fecha puede faltar).
+- **Combinaciones:** existen todas menos "factura la agencia y cobra el chofer", que
+  responde 400 (Q7).
+- Si emite o cobra un chofer, se indica cuál y tiene que ser el del viaje; si es la
+  agencia, no se indica chofer. Con los tramos (paso 3c) pasa a ser un chofer de algún
+  tramo.
+- **Rendido** ya no se guarda en el viaje: la respuesta lo muestra según si el viaje
+  está en una rendición, y no se recibe en el pedido. Cobrado y rendido son
+  independientes (D7).
+- **Comisión:** entre 0 y el importe del viaje, inclusive (Q16). Sin importe todavía
+  (alta rápida), solo se controla que no sea negativa. El importe no puede ser negativo.
+- **Migración (V8):** la factura vieja pasó a "lleva factura, hecha, la emite el chofer
+  del viaje", con su número. `PAGADO = 1` pasó a "cobrado por el chofer del viaje, sin
+  fecha", porque no se sabe cuándo ni quién cobró en realidad.
+
+## D34. Tramos del viaje
+Fase 3, paso 3c (V4, Q6). Un viaje tiene uno o más tramos (ida, vuelta, parada previa).
+El chofer deja de ser un dato del viaje: cada tramo tiene el suyo.
+- **Tramo:** orden (desde 1, sin saltos ni repetidos), chofer (puede faltar hasta
+  asignarlo), zona de origen y de destino (vacías: las del viaje), su parte del importe,
+  la comisión que le toca y el tilde "pagado". Se guardan con el viaje y al editarlo se
+  reemplazan. Como las direcciones del viaje, no llevan agencia: se leen desde el viaje.
+- **Alta rápida:** sin tramos, el viaje queda con uno sin chofer.
+- **Importe:** un viaje de un solo tramo le pasa todo el importe y toda la comisión. Con
+  varios, cuando todas las partes están cargadas tienen que sumar el importe del viaje
+  (400 si no); mientras falte alguna, no se compara.
+- **Comisión (Q6):** la del viaje es el total. Si no se reparte a mano, la asume el
+  tramo del chofer que factura y los demás llevan 0, cobre quien cobre. Se puede
+  repartir a mano entre cualquiera de los tramos; entonces los que no tienen comisión
+  llevan 0 y la suma tiene que dar la del viaje. Si no factura un chofer (factura la
+  agencia o no hay factura) y no se reparte a mano, queda sin repartir.
+- **Pagado (reemplaza D6 en parte):** el chofer del tramo ya recibió su parte de quien
+  cobró. Solo registra el hecho y no mueve el saldo. Lo marcan el dueño o el admin, y
+  solo se puede si el viaje lo cobró un chofer distinto del de ese tramo: si cobró la
+  agencia, a cada chofer se le paga en la rendición.
+- **Factura y cobro:** el chofer que emite la factura o cobra tiene que tener un tramo
+  del viaje.
+- **Lo que ve el chofer (decisión B a):** los viajes en que tiene algún tramo, con los
+  datos comunes y el nombre del chofer de cada tramo. No ve el importe del viaje ni el
+  importe, la comisión y el tilde de los tramos de otros. La comisión del viaje que se
+  le muestra es la de sus tramos, 0 si no le toca nada.
+- **Rendición:** hasta los movimientos de saldo (Fase 3.4), sigue siendo por viaje y
+  acepta un viaje en que el chofer tiene algún tramo. Un viaje entra en una sola
+  rendición, así que en un viaje compartido el otro chofer queda afuera (ver
+  `pendientes.md`).
+- **Migración (V9):** cada viaje pasó a tener un tramo con su chofer (o ninguno), todo
+  el importe y toda la comisión; `VIAJES.CHOFER` se quitó.

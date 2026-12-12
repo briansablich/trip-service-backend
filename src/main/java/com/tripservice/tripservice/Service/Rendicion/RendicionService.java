@@ -76,7 +76,10 @@ class RendicionService implements  IRendicionService {
                 Viaje viaje = viajeRepository.findById(viajeId)
                         .orElseThrow(() -> new RuntimeException("Viaje no encontrado: " + viajeId));
 
-                if(viaje.getChofer() != rendicionGuardada.getChofer()){
+                // El chofer tiene que tener algún tramo del viaje (D34).
+                Integer idChofer = dto.getChofer().id();
+                if (viaje.getTramos().stream().noneMatch(t -> t.getChofer() != null
+                        && idChofer.equals(t.getChofer().getId()))) {
                     throw new RuntimeException("El viaje " +  viajeId + " es de otro chofer");
                 }
 
