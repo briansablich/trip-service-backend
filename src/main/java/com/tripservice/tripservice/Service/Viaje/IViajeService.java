@@ -1,5 +1,6 @@
 package com.tripservice.tripservice.Service.Viaje;
 
+import com.tripservice.tripservice.Dto.CambioDeViajeDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -30,6 +31,9 @@ public interface IViajeService {
 
     /** Edita el viaje del id (D29, D39) y lo devuelve. */
     ViajeDto editar(Long id, ViajeDto viajeDto);
+
+    /** El historial de cambios del viaje (D40); el chofer, solo de lo que ve. */
+    Page<CambioDeViajeDto> cambios(Long id, Pageable pageable);
 
     //---------------------HASTA ACA ADMIN--------------------
 

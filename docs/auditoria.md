@@ -279,8 +279,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   (`db/01-schema.sql:118-136`). No existe tabla de historial.
 - **Dominio:** todo cambio de un viaje guarda fecha y autor, con historial consultable
   (`dominio.md:217-221`, D9).
-- **Decisión:** forma del historial: tabla propia de cambios (qué campo, valor anterior y
-  nuevo) o una herramienta como Hibernate Envers. Recomiendo decidirlo en la Fase 3.5.
+- **Decisión:** D40 (resuelto): tabla propia `CAMBIOSXVIAJE`, una fila por dato que
+  cambió, con fecha y autor; el alta es una fila más.
 
 ### V4. Un viaje tiene un solo chofer: no hay tramos — Alta (resuelto)
 - **Resuelto (Fase 3, paso 3c):** tramos con chofer, zonas, parte del importe y comisión

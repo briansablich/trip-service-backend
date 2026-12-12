@@ -249,7 +249,8 @@ uno de los dos:
 ## Auditoría
 
 - Todo cambio de un dato de viaje guarda **fecha y autor**, y se puede consultar el
-  historial (qué cambió, quién y cuándo).
+  historial (qué cambió, quién y cuándo) (D40).
+- El chofer ve el historial de sus viajes, solo de lo que ve en el viaje (D40).
 - Las rendiciones guardan fecha y autor.
 
 ## Bajas

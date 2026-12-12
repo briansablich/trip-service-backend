@@ -67,8 +67,9 @@
   (`/choferes/{id}/saldo`). Con las listas de la Fase 4.
 - [x] Bloqueo de lo rendido y cambios de estado permitidos (D39).
 - [x] Chofer sin alta en el sistema: nombre en el tramo (D39).
-- [ ] Historial de cambios de los viajes (fecha, autor, qué cambió); el chofer ve el de
-  sus viajes, solo de lo que puede ver (Fase 3, paso 5c).
+- [x] Historial de cambios de los viajes (fecha, autor, qué cambió); el chofer ve el de
+  sus viajes, solo de lo que puede ver (D40).
+- [ ] Historial de los cambios de clientes, choferes y empresas (hoy solo viajes).
 - [ ] El front pasa a `POST /viajes` y `PUT /viajes/{id}`; después se quita
   `/viaje/guardar`.
 - [ ] Reasignación de chofer con historial.

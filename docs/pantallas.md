@@ -202,6 +202,19 @@ el error antes de mandar. Se agregan en cada paso; la decisión de cada una est�
 - Un chofer sin alta no factura ni cobra: no ofrecerlo en "quién factura" ni en "quién
   cobra". Tampoco tiene saldo ni rendiciones.
 
+### Historial de cambios (A3, C2; D40)
+- `GET /viajes/{id}/cambios` (paginado, del más nuevo al más viejo): cada cambio trae
+  `fecha`, `autor` (id y email), `campo`, `antes` y `despues`, como texto.
+- `campo` es el nombre del dato en la API, `direcciones`, `tramo N: dato` o `alta`.
+  Conviene una tabla de nombres para mostrarlos en castellano ("Hora de búsqueda",
+  "Tramo 2: chofer") y agrupar los cambios con la misma fecha y autor como una sola
+  edición.
+- Las referencias vienen por id (choferes, pasajero, pagador, direcciones): el front
+  arma el nombre con lo que ya tiene o lo pide. El historial no copia nombres.
+- El alta (`campo: "alta"`) da la fecha y el autor de creación del viaje. Los viajes
+  cargados antes de este cambio no tienen historial.
+- El chofer ve el historial de sus viajes, sin los importes que no ve en el viaje.
+
 ### Saldo del chofer (A9, A10, C4; D36)
 - `GET /choferes/{id}/saldo` trae el saldo y la lista de viajes pendientes de rendir con
   lo que cada uno suma o resta. La ficha del chofer ya no trae `saldo`.

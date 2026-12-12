@@ -148,6 +148,38 @@ final class ReglasDeEdicion {
         return campos;
     }
 
+    /**
+     * Los datos del viaje como texto, para el historial (D40): los de {@link #campos}, las
+     * observaciones y cada dato de cada tramo por separado ({@code tramo N: importe}).
+     */
+    static Map<String, String> detalle(ViajeDto v) {
+        Map<String, String> detalle = new LinkedHashMap<>();
+        campos(v).forEach((campo, valor) -> {
+            if (valor instanceof Huella) return;
+            detalle.put(campo, texto(valor));
+        });
+        detalle.put("observaciones", texto(v.getObservaciones()));
+        for (TramoDto tramo : v.getTramos()) {
+            Huella h = huella(tramo);
+            String n = "tramo " + tramo.getOrden() + ": ";
+            detalle.put(n + "chofer", texto(h.chofer()));
+            detalle.put(n + "choferSinAlta", h.choferSinAlta());
+            detalle.put(n + "zonaOrigen", h.zonaOrigen());
+            detalle.put(n + "zonaDestino", h.zonaDestino());
+            detalle.put(n + "importe", texto(h.importe()));
+            detalle.put(n + "comision", texto(h.comision()));
+            detalle.put(n + "pagado", texto(h.pagado()));
+        }
+        return detalle;
+    }
+
+    private static String texto(Object valor) {
+        if (valor == null) return null;
+        if (valor instanceof BigDecimal n) return n.toPlainString();
+        if (valor instanceof List<?> lista) return lista.isEmpty() ? null : String.join(", ", lista.stream().map(String::valueOf).toList());
+        return String.valueOf(valor);
+    }
+
     /** Los campos que cambiaron, en el orden de {@link #campos}. */
     static List<String> cambios(ViajeDto antes, ViajeDto despues) {
         Map<String, Object> a = campos(antes);

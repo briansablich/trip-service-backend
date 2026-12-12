@@ -3,6 +3,7 @@ package com.tripservice.tripservice.Service.Viaje;
 import com.tripservice.tripservice.Config.Permisos;
 import com.tripservice.tripservice.Repository.EmpresaRepository;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
+import com.tripservice.tripservice.Dto.CambioDeViajeDto;
 import com.tripservice.tripservice.Dto.ChoferResumenDto;
 import com.tripservice.tripservice.Dto.TramoDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
@@ -46,10 +47,12 @@ class ViajeService implements IViajeService {
     private final ClienteRepository clienteRepository;
     private final EmpresaRepository empresaRepository;
     private final EntityManager entityManager;
+    private final HistorialDeViajes historial;
 
     @Autowired
-    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository, EmpresaRepository empresaRepository, VerificadorDeAgencia verificador, Permisos permisos, EntityManager entityManager) {
+    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository, EmpresaRepository empresaRepository, VerificadorDeAgencia verificador, Permisos permisos, EntityManager entityManager, HistorialDeViajes historial) {
         this.entityManager = entityManager;
+        this.historial = historial;
         this.permisos = permisos;
         this.empresaRepository = empresaRepository;
         this.verificador = verificador;
@@ -61,11 +64,20 @@ class ViajeService implements IViajeService {
 
     @Override
     public ViajeDto findById(Long id) {
-        // El chofer solo ve los viajes en que tiene un tramo; otro, como si no existiera (D34).
+        return aDto(visible(id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<CambioDeViajeDto> cambios(Long id, Pageable pageable) {
+        return historial.consultar(visible(id), pageable);
+    }
+
+    /** El chofer solo ve los viajes en que tiene un tramo; otro, como si no existiera (D34). */
+    private Viaje visible(Long id) {
         return viajeRepository.findById(id)
                 .filter(v -> !permisos.esChofer() || v.getTramos().stream()
                         .anyMatch(t -> t.getChofer() != null && permisos.esSuFicha(t.getChofer().getId())))
-                .map(this::aDto)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe el viaje con el id: " + id));
     }
 
@@ -194,6 +206,7 @@ class ViajeService implements IViajeService {
         Viaje nuevo = viajeRepository.saveAndFlush(viajeMapper.toEntity(viajeDto));
         // Se relee para devolver los nombres de las referencias y lo rendido.
         entityManager.refresh(nuevo);
+        historial.registrar(nuevo, antes, viajeMapper.toDto(nuevo));
         return aDto(nuevo);
     }
 

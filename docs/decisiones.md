@@ -391,3 +391,22 @@ Fase 3, paso 5a (Q5, Q11, V2).
   `ASIGNADO`. Solo un chofer del sistema puede facturar o cobrar el viaje; el sin alta no
   tiene saldo ni rinde, y su tramo se puede marcar pagado si cobra otro chofer. Si
   después se da de alta, sus viajes viejos se pasan a mano.
+
+## D40. Historial de cambios de los viajes
+Fase 3, paso 5c (V3). Tabla propia, sin Hibernate Envers: es más simple de consultar y de
+filtrar para el chofer.
+- `CAMBIOSXVIAJE`: una fila por cada dato que cambió, con fecha (hora de Argentina),
+  autor, campo y valores de antes y de después como texto. El alta es una fila con el
+  campo `alta`, así la fecha y el autor del alta salen del mismo historial. No se edita
+  ni se borra. Un pedido que no cambia nada no deja filas; uno rechazado, tampoco.
+- Campos: los del viaje con su nombre en la API (`fecha`, `importe`, `cobrador`...),
+  `direcciones` (orden:id) y cada dato de cada tramo por separado (`tramo 2: chofer`,
+  `tramo 1: importe`). Las referencias van por id (pasajero, pagador, choferes,
+  direcciones): no se copian nombres ni textos de direcciones, que son datos personales.
+  Las observaciones se guardan completas, como el viaje.
+- `GET /viajes/{id}/cambios`, paginado, del más nuevo al más viejo. El dueño y los admins
+  ven todo. El chofer ve el de los viajes en que tiene un tramo, y solo lo que ve en el
+  viaje: no el importe ni la comisión del viaje, ni la plata de los tramos de otros, ni la
+  de los suyos si cobra la agencia (D34, D37). Se decide con los tramos y quién cobra de
+  hoy.
+- La ventana de 2 meses del admin (Fase 3.8) también va a aplicar acá.

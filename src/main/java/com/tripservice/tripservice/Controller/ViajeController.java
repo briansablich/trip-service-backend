@@ -2,6 +2,7 @@ package com.tripservice.tripservice.Controller;
 
 import com.tripservice.tripservice.Config.Permisos;
 import org.springframework.security.access.prepost.PreAuthorize;
+import com.tripservice.tripservice.Dto.CambioDeViajeDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Service.Viaje.IViajeService;
 import org.springframework.data.domain.Page;
@@ -96,5 +97,12 @@ class ViajeController {
     @PutMapping("/viajes/{id}")
     public ResponseEntity<ViajeDto> editar(@PathVariable Long id, @RequestBody ViajeDto viajeDto) {
         return ResponseEntity.ok(viajeService.editar(id, viajeDto));
+    }
+
+    /** El historial de cambios del viaje (D40). El chofer, de sus viajes y solo de lo que ve. */
+    @PreAuthorize(Permisos.CUALQUIER_ROL)
+    @GetMapping("/viajes/{id}/cambios")
+    public ResponseEntity<Page<CambioDeViajeDto>> cambios(@PathVariable Long id, Pageable pageable) {
+        return ResponseEntity.ok(viajeService.cambios(id, pageable));
     }
 }
