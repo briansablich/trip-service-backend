@@ -39,6 +39,7 @@
             "id": 1,
             "nombres": "Juan"
           },
+          "rendido": true,
           "comision": 150,
           "orden": 1,
           "zonaDestino": null,
@@ -106,6 +107,7 @@
             "id": 1,
             "nombres": "Juan"
           },
+          "rendido": true,
           "comision": 300.05,
           "orden": 1,
           "zonaDestino": null,
@@ -169,6 +171,7 @@
             "id": 1,
             "nombres": "Juan"
           },
+          "rendido": true,
           "comision": 150,
           "orden": 1,
           "zonaDestino": null,

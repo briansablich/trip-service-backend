@@ -66,6 +66,7 @@
               "id": 2,
               "nombres": "María"
             },
+            "rendido": false,
             "comision": 280,
             "orden": 1,
             "zonaDestino": null,
@@ -133,6 +134,7 @@
               "id": 2,
               "nombres": "María"
             },
+            "rendido": false,
             "comision": 300.05,
             "orden": 1,
             "zonaDestino": null,
@@ -196,6 +198,7 @@
               "id": 1,
               "nombres": "Juan"
             },
+            "rendido": true,
             "comision": 150,
             "orden": 1,
             "zonaDestino": null,
@@ -257,6 +260,7 @@
               "id": 3,
               "nombres": "Carlos"
             },
+            "rendido": false,
             "comision": 50.08,
             "orden": 1,
             "zonaDestino": null,
@@ -321,6 +325,7 @@
               "id": 1,
               "nombres": "Juan"
             },
+            "rendido": true,
             "comision": 300.05,
             "orden": 1,
             "zonaDestino": null,
@@ -384,6 +389,7 @@
               "id": 1,
               "nombres": "Juan"
             },
+            "rendido": true,
             "comision": 150,
             "orden": 1,
             "zonaDestino": null,
@@ -445,6 +451,7 @@
               "id": 1,
               "nombres": "Juan"
             },
+            "rendido": false,
             "comision": 150,
             "orden": 1,
             "zonaDestino": null,

@@ -60,6 +60,7 @@
               "id": 2,
               "nombres": "María"
             },
+            "rendido": false,
             "comision": 60,
             "orden": 1,
             "zonaDestino": null,
@@ -118,6 +119,7 @@
               "id": 3,
               "nombres": "Carlos"
             },
+            "rendido": false,
             "comision": 50.08,
             "orden": 1,
             "zonaDestino": null,
@@ -178,6 +180,7 @@
               "id": 2,
               "nombres": "María"
             },
+            "rendido": false,
             "comision": 350,
             "orden": 1,
             "zonaDestino": null,
@@ -241,6 +244,7 @@
               "id": 3,
               "nombres": "Carlos"
             },
+            "rendido": false,
             "comision": 110,
             "orden": 1,
             "zonaDestino": null,
@@ -304,6 +308,7 @@
               "id": 3,
               "nombres": "Carlos"
             },
+            "rendido": false,
             "comision": 120,
             "orden": 1,
             "zonaDestino": null,
@@ -367,6 +372,7 @@
               "id": 2,
               "nombres": "María"
             },
+            "rendido": false,
             "comision": 310,
             "orden": 1,
             "zonaDestino": null,
@@ -434,6 +440,7 @@
               "id": 1,
               "nombres": "Juan"
             },
+            "rendido": false,
             "comision": 220,
             "orden": 1,
             "zonaDestino": null,
@@ -497,6 +504,7 @@
               "id": 1,
               "nombres": "Juan"
             },
+            "rendido": false,
             "comision": 420,
             "orden": 1,
             "zonaDestino": null,
@@ -564,6 +572,7 @@
               "id": 3,
               "nombres": "Carlos"
             },
+            "rendido": false,
             "comision": 175,
             "orden": 1,
             "zonaDestino": null,
@@ -629,6 +638,7 @@
               "id": 1,
               "nombres": "Juan"
             },
+            "rendido": false,
             "comision": 95,
             "orden": 1,
             "zonaDestino": null,

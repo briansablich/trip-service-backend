@@ -19,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.EntityManager;
 import lombok.extern.slf4j.Slf4j;
 
 
@@ -44,9 +45,11 @@ class ViajeService implements IViajeService {
     private final ChoferRepository choferRepository;
     private final ClienteRepository clienteRepository;
     private final EmpresaRepository empresaRepository;
+    private final EntityManager entityManager;
 
     @Autowired
-    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository, EmpresaRepository empresaRepository, VerificadorDeAgencia verificador, Permisos permisos) {
+    ViajeService(ViajeRepository viajeRepository, ViajeMapper viajeMapper, ChoferRepository choferRepository, ClienteRepository clienteRepository, EmpresaRepository empresaRepository, VerificadorDeAgencia verificador, Permisos permisos, EntityManager entityManager) {
+        this.entityManager = entityManager;
         this.permisos = permisos;
         this.empresaRepository = empresaRepository;
         this.verificador = verificador;
@@ -133,8 +136,34 @@ class ViajeService implements IViajeService {
     @Override
     @Transactional
     public Boolean save(ViajeDto viajeDto) {
+        guardar(viajeDto);
+        return true;
+    }
+
+    @Override
+    @Transactional
+    public ViajeDto crear(ViajeDto viajeDto) {
+        viajeDto.setId(null);
+        return guardar(viajeDto);
+    }
+
+    @Override
+    @Transactional
+    public ViajeDto editar(Long id, ViajeDto viajeDto) {
+        verificador.viajeAEditar(id);
+        viajeDto.setId(id);
+        return guardar(viajeDto);
+    }
+
+    /**
+     * Crea el viaje, o lo edita si trae id. Al editar se respetan los cambios de estado
+     * permitidos y lo rendido no se cambia (D39); sin estado, queda el que tenía.
+     */
+    private ViajeDto guardar(ViajeDto viajeDto) {
         verificarDatosMinimos(viajeDto);
         verificador.viajeAEditar(viajeDto.getId());
+        Viaje guardado = viajeDto.getId() == null ? null : viajeRepository.findById(viajeDto.getId()).orElseThrow();
+        ViajeDto antes = guardado == null ? null : viajeMapper.toDto(guardado);
         verificarTramos(viajeDto);
         viajeDto.getTramos().stream()
                 .filter(t -> t.getChofer() != null)
@@ -147,7 +176,7 @@ class ViajeService implements IViajeService {
             verificador.cliente(viajeDto.getClientePagador().id());
         }
         if (viajeDto.getEstado() == null) {
-            viajeDto.setEstado(Viaje.EstadoViaje.SIN_ASIGNAR);
+            viajeDto.setEstado(antes == null ? Viaje.EstadoViaje.SIN_ASIGNAR : antes.getEstado());
         }
         verificarFacturaCobroYComision(viajeDto);
         repartirEntreTramos(viajeDto);
@@ -156,16 +185,24 @@ class ViajeService implements IViajeService {
                     .filter(d -> d.getDomicilio() != null)
                     .forEach(d -> verificador.domicilio(d.getDomicilio().getId()));
         }
-        // Es mejor dejar que las excepciones de BD (como FK violada)
-        // suban para que el GlobalExceptionHandler las capture.
-        try {
-            viajeRepository.save(viajeMapper.toEntity(viajeDto));
-            return true;
-        } catch (Exception e) {
-            // Loguear el error es buena práctica
-            log.error("Error al guardar viaje: {}", e.getMessage());
-            return false;
+        ReglasDeEdicion.verificarEstado(viajeDto);
+        if (antes != null) {
+            ReglasDeEdicion.verificarCambioDeEstado(antes.getEstado(), viajeDto.getEstado());
+            ReglasDeEdicion.verificarLoRendido(antes, viajeDto, rindieron(guardado));
         }
+        // Los errores de la base suben al manejador de errores (E1).
+        Viaje nuevo = viajeRepository.saveAndFlush(viajeMapper.toEntity(viajeDto));
+        // Se relee para devolver los nombres de las referencias y lo rendido.
+        entityManager.refresh(nuevo);
+        return aDto(nuevo);
+    }
+
+    /** Los choferes que tienen una rendición vigente del viaje (D36). */
+    private static Set<Integer> rindieron(Viaje viaje) {
+        return viaje.getRendiciones().stream()
+                .filter(r -> r.esVigente())
+                .map(r -> r.getId().getChofer())
+                .collect(Collectors.toSet());
     }
 
     /**
@@ -359,7 +396,7 @@ class ViajeService implements IViajeService {
     }
 
     /** El chofer que cobra el viaje: el indicado o, si no hay, el que factura (D35); null si es la agencia. */
-    private static Integer choferQueCobra(ViajeDto viaje) {
+    static Integer choferQueCobra(ViajeDto viaje) {
         Viaje.Parte parte = viaje.getCobrador() != null ? viaje.getCobrador() : viaje.getEmisorFactura();
         ChoferResumenDto chofer = viaje.getCobrador() != null ? viaje.getChoferCobro() : viaje.getChoferFactura();
         return parte == Viaje.Parte.CHOFER && chofer != null ? chofer.id() : null;
@@ -401,7 +438,7 @@ class ViajeService implements IViajeService {
                     suya = suya.add(tramo.getComision());
                 }
             } else {
-                tramo.setImporte(null).setComision(null).setPagado(null);
+                tramo.setImporte(null).setComision(null).setPagado(null).setRendido(null);
             }
         }
         dto.setImporte(null);

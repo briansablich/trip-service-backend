@@ -25,6 +25,12 @@ public interface IViajeService {
     //editar y grabar
     Boolean save(ViajeDto viajeDto);
 
+    /** Crea un viaje y lo devuelve (D29). */
+    ViajeDto crear(ViajeDto viajeDto);
+
+    /** Edita el viaje del id (D29, D39) y lo devuelve. */
+    ViajeDto editar(Long id, ViajeDto viajeDto);
+
     //---------------------HASTA ACA ADMIN--------------------
 
 }

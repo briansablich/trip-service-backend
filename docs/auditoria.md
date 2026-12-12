@@ -271,7 +271,7 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   id, sin mirar si está rendido. Tampoco controla quién cambia importe o comisión.
 - **Dominio:** lo rendido no se modifica; importe y comisión, solo dueño y admin
   (`dominio.md:55-56,123-124`, D9).
-- **Decisión:** ninguna nueva (Fase 3.5). Ver Q5 sobre qué cuenta como "rendido" con tramos.
+- **Decisión:** D39 (resuelto): el tramo rendido no se cambia y, si rindió el que factura, el viaje entero.
 
 ### V3. No se guarda autor ni historial de cambios — Alta
 - **Evidencia:** `Entity/EntidadBase.java:21-27` solo tiene fechas; no hay
@@ -595,8 +595,7 @@ Q10. Zona horaria: ¿se guarda en UTC y se muestra en hora argentina? (**ABIERTO
 `dominio.md:231`.) **Respuesta (D31):** todo en horario de Argentina.
 
 Q11. Valores de tipo de viaje y de medio de pago. Transiciones permitidas entre estados.
-(**ABIERTO**, `dominio.md:125-126`.) **Respuesta parcial (D32):** los valores; las
-transiciones, en la Fase 3.5.
+**Respuesta (D32, D39):** los valores en D32; las transiciones en D39.
 
 Q12. Al pasar del cuaderno al sistema, cada chofer tiene un saldo pendiente. ¿Se carga
 como un movimiento inicial, o se arranca con todos rendidos?

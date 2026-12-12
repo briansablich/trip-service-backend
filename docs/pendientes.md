@@ -65,7 +65,12 @@
   pendientes (Q3).
 - [ ] Lista de choferes con su saldo (pantalla A9): hoy el saldo se pide de a un chofer
   (`/choferes/{id}/saldo`). Con las listas de la Fase 4.
-- [ ] Auditoría de viajes (fecha, autor, qué cambió) y bloqueo de viajes rendidos.
+- [x] Bloqueo de lo rendido y cambios de estado permitidos (D39).
+- [ ] Chofer sin alta en el sistema: nombre en el tramo (Fase 3, paso 5b).
+- [ ] Historial de cambios de los viajes (fecha, autor, qué cambió); el chofer ve el de
+  sus viajes, solo de lo que puede ver (Fase 3, paso 5c).
+- [ ] El front pasa a `POST /viajes` y `PUT /viajes/{id}`; después se quita
+  `/viaje/guardar`.
 - [ ] Reasignación de chofer con historial.
 - [ ] Direcciones sugeridas en cliente/empresa y copia en el viaje.
 - [ ] **Alta rápida con dirección nueva** (prioridad, a revisar con la Fase 3.7 o antes):
@@ -74,8 +79,10 @@
   nueva en el mismo alta. El alta rápida es clave en los momentos de alta demanda y tiene
   que ser flexible: para el origen y el destino alcanza con la zona o la dirección (D32).
 - [ ] Admin limitado a los últimos 2 meses; solo el dueño asigna roles.
-- [ ] **Pregunta:** qué datos de su vehículo puede editar el chofer (pantalla C6). Hoy
-  solo lo ve.
+- [ ] El chofer edita sus datos personales él mismo: teléfono, email, domicilio y
+  vehículo (pantalla C6). Más adelante, foto del vehículo. Fase 4.
+- [ ] Datos mínimos para dar de alta un chofer en el sistema (para que pueda facturar o
+  cobrar). Por definir.
 - [x] Rol ADMIN en la membresía, independiente de la ficha de chofer (D28).
 - [ ] Bloquear o desbloquear una cuenta entera sin tocar la base (hoy `USUARIOS.ACTIVO`
   se cambia a mano).

@@ -357,3 +357,36 @@ Fase 3, paso 4b (Q12, Q14, Q15).
 - Solo el dueño carga movimientos y anula rendiciones, igual que las crea (Q4).
 - Rutas: `POST /choferes/{id}/movimientos` y `PUT /rendiciones/{id}/estado` con
   `{"estado": "ANULADA", "motivo": ...}`. El saldo trae los movimientos pendientes.
+
+## D39. Cambios de estado y bloqueo de lo rendido
+Fase 3, paso 5a (Q5, Q11, V2).
+- **Cambios de estado permitidos** (quedarse en el mismo siempre se puede):
+
+  | Desde | Puede pasar a |
+  |---|---|
+  | `SIN_ASIGNAR` | `ASIGNADO`, `CANCELADO` |
+  | `ASIGNADO` | `SIN_ASIGNAR`, `FINALIZADO`, `CANCELADO`, `CANCELADO_CON_COSTO` |
+  | `FINALIZADO` | `ASIGNADO` (para corregir un error), `CANCELADO_CON_COSTO` |
+  | `CANCELADO_CON_COSTO` | `FINALIZADO`, `CANCELADO` |
+  | `CANCELADO` | `SIN_ASIGNAR` (reactivarlo) |
+
+  Al crear se puede indicar cualquier estado (un viaje de momento se carga después);
+  sin estado, empieza `SIN_ASIGNAR`, y al editar sin estado queda el que tenía.
+  `ASIGNADO` pide chofer en algún tramo, no en todos. No hay más estados por ahora.
+- **Lo rendido no se cambia, por tramo:** el chofer rinde su parte (D36), así que se
+  bloquea lo suyo y no el viaje entero:
+  - El tramo de un chofer que rindió no se cambia ni se quita.
+  - Si rindió el **chofer principal** (el que factura; sin factura, el que cobra), el
+    viaje entero queda fijo. Si factura la agencia no hay principal.
+  - Si rindió otro chofer, el viaje no sale de `FINALIZADO` o `CANCELADO_CON_COSTO` y no
+    cambia quién cobra, porque las dos cosas cambian su cuenta. Si el que rindió es el
+    que cobra, tampoco cambian las comisiones: las debe todas (D36).
+  - Las **observaciones** se pueden cambiar siempre.
+  - Para corregir algo bloqueado, se anula la rendición (D38).
+- **Rutas nuevas** (D29): `POST /viajes` (201) y `PUT /viajes/{id}` (200), que devuelven
+  el viaje guardado. `/viaje/guardar` sigue igual, con las mismas reglas, hasta que el
+  front use las nuevas. Un error al guardar ya no responde `false`: sale como error (E1).
+- **Chofer sin alta en el sistema** (paso 5b): un tramo puede llevar solo el nombre de un
+  chofer que no está en el sistema; cuenta para `ASIGNADO`. Solo un chofer del sistema
+  puede facturar o cobrar el viaje. Si después se da de alta, sus viajes viejos se pasan
+  a mano.

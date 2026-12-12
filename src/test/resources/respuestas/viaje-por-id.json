@@ -36,6 +36,7 @@
           "id": 3,
           "nombres": "Carlos"
         },
+        "rendido": false,
         "comision": 50.08,
         "orden": 1,
         "zonaDestino": null,

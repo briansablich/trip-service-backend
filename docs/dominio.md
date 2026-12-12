@@ -124,10 +124,12 @@ Un viaje es la unidad comercial. Tiene:
 - Los viajes **no se borran**: se pasan a `CANCELADO`.
 - `CANCELADO_CON_COSTO` se cobra igual que un viaje hecho (mismas formas de pago); la
   comisión es editable y puede ser 0.
-- Un viaje `FINALIZADO` se puede modificar, salvo que ya esté **rendido**: ahí no
-  se puede cambiar nada.
-- **ABIERTO:** transiciones permitidas entre estados y si hacen falta más estados (se
-  definen en la Fase 3.5).
+- Un viaje `FINALIZADO` se puede modificar, salvo lo que ya está **rendido**: el tramo
+  del chofer que rindió, y el viaje entero si rindió el chofer que factura. Las
+  observaciones se pueden cambiar siempre (D39).
+- Cambios de estado permitidos: ver la tabla de D39. No hay más estados por ahora.
+- Un tramo puede llevar el nombre de un chofer que no está en el sistema (alta rápida).
+  Solo un chofer del sistema puede facturar o cobrar el viaje (D39).
 - Tipo de viaje: reserva o de momento. Medio de pago: efectivo, transferencia, tarjeta o
   cuenta corriente (D32).
 - **Alta rápida:** se carga con el pasajero, el pagador, el día, la hora de búsqueda y,
@@ -209,13 +211,13 @@ uno de los dos:
   pendiente del otro lado.
 - Es **de un chofer** y se hace eligiendo viaje por viaje.
 - El **total lo calcula el sistema** desde los movimientos; nunca llega del pedido.
-- Un viaje se puede rendir una sola vez. Una vez rendido, **no se puede modificar**.
+- Cada chofer rinde su parte una sola vez. Lo rendido **no se puede modificar** (D39).
 - Cobrado y rendido son independientes (D7). Entran los viajes `FINALIZADO` y
   `CANCELADO_CON_COSTO`; si el pagador ya pagó o no, no importa (D36).
 - En un viaje compartido, cada chofer rinde su parte por separado (D36).
 - Puede no tener viajes, para compensar.
 - No se edita: se anula con fecha, autor y motivo, y sus viajes y movimientos vuelven a
-  quedar pendientes (D38). Lo rendido no se edita (Fase 3.5).
+  quedar pendientes (D38). Lo rendido no se edita (D39).
 - La hace solo el dueño (D36).
 
 ## Saldo del chofer

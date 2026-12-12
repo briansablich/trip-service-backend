@@ -139,9 +139,32 @@ el error antes de mandar. Se agregan en cada paso; la decisión de cada una est�
   más usada en los momentos de mucha demanda.
 - Valores fijos: tipo `RESERVA` o `DE_MOMENTO`; medio de pago `EFECTIVO`,
   `TRANSFERENCIA`, `TARJETA` o `CUENTA_CORRIENTE`.
-- Sin estado, el viaje empieza `SIN_ASIGNAR`. Las transiciones entre estados se definen
-  en la Fase 3.5.
+- Sin estado, el viaje empieza `SIN_ASIGNAR`; al editar sin estado, queda el que tenía.
 - Editar manda el viaje completo (también tramos y direcciones), no solo lo que cambió.
+- Usar las rutas nuevas: `POST /viajes` (201) y `PUT /viajes/{id}` (200). Las dos
+  devuelven el viaje guardado, con los nombres: no hace falta pedirlo de nuevo.
+  `/viaje/guardar` se va a quitar.
+
+### Estados y bloqueo de lo rendido (A3, A4; D39)
+- El selector de estado ofrece solo los permitidos desde el actual:
+  - `SIN_ASIGNAR`: `ASIGNADO`, `CANCELADO`.
+  - `ASIGNADO`: `SIN_ASIGNAR`, `FINALIZADO`, `CANCELADO`, `CANCELADO_CON_COSTO`.
+  - `FINALIZADO`: `ASIGNADO`, `CANCELADO_CON_COSTO`.
+  - `CANCELADO_CON_COSTO`: `FINALIZADO`, `CANCELADO`.
+  - `CANCELADO`: `SIN_ASIGNAR`.
+- `ASIGNADO` pide chofer en algún tramo. Conviene pasarlo a `ASIGNADO` solo al elegir el
+  chofer, sin que el despachador tenga que cambiar el estado aparte.
+- Lo rendido se muestra en solo lectura:
+  - el tramo del chofer que ya rindió;
+  - el viaje entero si rindió el que factura (o, sin factura, el que cobra);
+  - si rindió otro, además: estado (solo entre `FINALIZADO` y `CANCELADO_CON_COSTO`) y
+    quién cobra; y las comisiones, si el que rindió es el que cobra.
+- Las observaciones se editan siempre.
+- Cada tramo trae `rendido` (su chofer ya rindió); el viaje trae `rendido` cuando
+  rindieron todos. Con eso y quién factura y cobra, el front sabe qué bloquear.
+- Si igual llega un 400, trae el motivo ("El tramo 2 ya está rendido: no se puede
+  cambiar.", "...(cambió: fecha, horaBusqueda)."): mostrarlo tal cual, con la opción de
+  ir a la rendición para anularla (solo el dueño).
 
 ### Factura y cobro (A3, A8; D33)
 - Sin "lleva factura", los campos de número, emisor y "hecha" se ocultan o se vacían.

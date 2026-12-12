@@ -54,7 +54,19 @@ public interface ViajeMapper {
         return !choferes.isEmpty() && rendidos.containsAll(choferes);
     }
 
+    /** Marca los tramos cuyo chofer ya rindió su parte (D39). */
+    @AfterMapping
+    default void marcarTramosRendidos(Viaje viaje, @MappingTarget ViajeDto dto) {
+        java.util.Set<Integer> rendidos = viaje.getRendiciones().stream()
+                .filter(r -> r.esVigente())
+                .map(r -> r.getId().getChofer())
+                .collect(java.util.stream.Collectors.toSet());
+        if (dto.getTramos() == null) return;
+        dto.getTramos().forEach(t -> t.setRendido(t.getChofer() != null && rendidos.contains(t.getChofer().id())));
+    }
+
     @Mapping(target = "orden", source = "id.orden")
+    @Mapping(target = "rendido", ignore = true)
     TramoDto toDto(Tramo tramo);
 
     @Mapping(target = "id", expression = "java(nuevoId(tramoDto.getOrden()))")

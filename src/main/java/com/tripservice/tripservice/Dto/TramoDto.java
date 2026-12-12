@@ -27,4 +27,6 @@ public class TramoDto implements Serializable {
     private BigDecimal importe;
     private BigDecimal comision;
     private Boolean pagado;
+    /** Solo en las respuestas: el chofer del tramo ya rindió su parte (D39). Al recibir se ignora. */
+    private Boolean rendido;
 }

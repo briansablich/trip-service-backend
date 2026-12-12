@@ -57,6 +57,8 @@ class PermisosTests extends PruebaApi {
                 e("GET", "/viaje/getallrendicionporchofer/{idchofer}/{incluir}", "/viaje/getallrendicionporchofer/1/true", SI, SI, SI),
                 e("GET", "/viaje/getporid/{id}", "/viaje/getporid/1", SI, SI, SI),
                 e("POST", "/viaje/guardar", "/viaje/guardar", SI, SI, NO),
+                e("POST", "/viajes", "/viajes", SI, SI, NO),
+                e("PUT", "/viajes/{id}", "/viajes/1", SI, SI, NO),
                 // Choferes
                 e("GET", "/chofer/getpage", "/chofer/getpage", SI, SI, NO),
                 e("GET", "/chofer/getporid/{id}", "/chofer/getporid/1", SI, SI, SI),

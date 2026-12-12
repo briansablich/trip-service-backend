@@ -15,7 +15,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/viaje")
 class ViajeController {
 
     private final IViajeService viajeService;
@@ -25,56 +24,56 @@ class ViajeController {
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/findpage")
+    @GetMapping("/viaje/findpage")
     public ResponseEntity<Page<ViajeDto>> getViajes(@PageableDefault(page = 0, size = 10) Pageable pageable) {
         return ResponseEntity.ok(viajeService.findPageOrderByFechahoraviaje(pageable));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/getentrefecha/{fecha1}/{fecha2}")
+    @GetMapping("/viaje/getentrefecha/{fecha1}/{fecha2}")
     public ResponseEntity<Page<ViajeDto>> findById(@PathVariable LocalDate fecha1, @PathVariable LocalDate fecha2, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByEntreFechahoraviaje(fecha1, fecha2, pageable));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/getenfecha/{fecha1}")
+    @GetMapping("/viaje/getenfecha/{fecha1}")
     public ResponseEntity<Page<ViajeDto>> findById(@PathVariable LocalDate fecha1, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByFechahoraviajeEspecifica(fecha1, pageable));
     }
 
     // Este devuelve List porque no recibe Pageable en los parámetros
     @PreAuthorize(Permisos.DUENIO_O_ADMIN + " or @permisos.esSuFicha(#idchofer)")
-    @GetMapping("/getallrendicionporchofer/{idchofer}/{incluir}")
+    @GetMapping("/viaje/getallrendicionporchofer/{idchofer}/{incluir}")
     public ResponseEntity<List<ViajeDto>> findRendicionByChoferId(@PathVariable Integer idchofer, @PathVariable boolean incluir) {
         return ResponseEntity.ok(viajeService.findViajesRendidos(idchofer, incluir));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/getpageporidempresa/{id}")
+    @GetMapping("/viaje/getpageporidempresa/{id}")
     public ResponseEntity<Page<ViajeDto>> findByEmpresa(@PathVariable Integer id, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByEmpresa(id, pageable));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @GetMapping("/getpageporidcliente/{id}")
+    @GetMapping("/viaje/getpageporidcliente/{id}")
     public ResponseEntity<Page<ViajeDto>> findById(@PathVariable Integer id, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findAllByCliente(id, pageable));
     }
 
     @PreAuthorize(Permisos.CUALQUIER_ROL)
-    @GetMapping("/getporid/{id}")
+    @GetMapping("/viaje/getporid/{id}")
     public ResponseEntity<ViajeDto> findById(@PathVariable Long id) {
         return ResponseEntity.ok(viajeService.findById(id));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN + " or @permisos.esSuFicha(#idchofer)")
-    @GetMapping("/getpageporchofer/{idchofer}")
+    @GetMapping("/viaje/getpageporchofer/{idchofer}")
     public ResponseEntity<Page<ViajeDto>> getViajesByChofer(@PathVariable Integer idchofer, Pageable pageable) {
         return ResponseEntity.ok(viajeService.findByChofer(idchofer, pageable));
     }
 
     @PreAuthorize(Permisos.DUENIO_O_ADMIN)
-    @PostMapping("/guardar")
+    @PostMapping("/viaje/guardar")
     public ResponseEntity<Boolean> saveViaje(@RequestBody ViajeDto viajeDto) {
         boolean result = viajeService.save(viajeDto);
         if (result) {
@@ -83,5 +82,19 @@ class ViajeController {
         } else {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(false);
         }
+    }
+
+    // Rutas nuevas (D29): crean y editan, y devuelven el viaje. /viaje/guardar sigue por ahora.
+
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
+    @PostMapping("/viajes")
+    public ResponseEntity<ViajeDto> crear(@RequestBody ViajeDto viajeDto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(viajeService.crear(viajeDto));
+    }
+
+    @PreAuthorize(Permisos.DUENIO_O_ADMIN)
+    @PutMapping("/viajes/{id}")
+    public ResponseEntity<ViajeDto> editar(@PathVariable Long id, @RequestBody ViajeDto viajeDto) {
+        return ResponseEntity.ok(viajeService.editar(id, viajeDto));
     }
 }
