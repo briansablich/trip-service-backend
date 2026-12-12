@@ -45,7 +45,17 @@ public class ViajeDto implements Serializable {
     private String zonaOrigen;
     private String zonaDestino;
     private String observaciones;
-    private Boolean pagado = false;
-    private Integer factura;
     private Viaje.MedioDePago mediodepago;
+    // Factura y cobro (D33).
+    private Boolean llevaFactura;
+    private String numeroFactura;
+    private Boolean facturaHecha;
+    private Viaje.Parte emisorFactura;
+    private ChoferResumenDto choferFactura;
+    private Boolean cobrado;
+    private LocalDate fechaCobro;
+    private Viaje.Parte cobrador;
+    private ChoferResumenDto choferCobro;
+    /** Solo en las respuestas: el viaje ya está en una rendición (D7). Al recibir se ignora. */
+    private Boolean rendido;
 }

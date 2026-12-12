@@ -20,7 +20,9 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
                 {"id": 6, "chofer": {"id": 2}, "cliente": {"id": 2}, "empresaPagadora": {"id": 2},
                  "tipoviaje": "DE_MOMENTO", "importe": 9999, "comision": 300.05, "estado": "FINALIZADO",
                  "fecha": "2026-06-15", "horaBusqueda": "12:00", "zonaOrigen": "Ramos Mejía",
-                 "zonaDestino": "Belgrano", "pagado": true, "factura": 1005,
+                 "zonaDestino": "Belgrano", "llevaFactura": true, "numeroFactura": "1005", "facturaHecha": true,
+                 "emisorFactura": "CHOFER", "choferFactura": {"id": 2}, "cobrado": true, "cobrador": "CHOFER",
+                 "choferCobro": {"id": 2},
                  "mediodepago": "TARJETA", "idsistema": {"id": 1},
                  "domiciliosxviajes": []}""");
 
@@ -38,11 +40,11 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
                 {"chofer": {"id": 1}, "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
                  "tipoviaje": "RESERVA", "importe": 1000, "comision": 100, "fecha": "2030-01-15", "horaBusqueda": "12:00",
                  "zonaOrigen": "Morón", "zonaDestino": "Centro",
-                 "pagado": false, "factura": 9003, "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
+                 "llevaFactura": true, "numeroFactura": "9003", "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
                  "domiciliosxviajes": []}""");
 
         assertThat(r.estado()).isEqualTo(201);
-        assertThat(jdbc.queryForObject("SELECT ESTADO FROM VIAJES WHERE FACTURA = 9003", String.class))
+        assertThat(jdbc.queryForObject("SELECT ESTADO FROM VIAJES WHERE NUMEROFACTURA = '9003'", String.class))
                 .isEqualTo("SIN_ASIGNAR");
     }
 

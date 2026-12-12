@@ -358,11 +358,11 @@ class EscriturasTests extends PruebaApi {
                  "tipoviaje": "RESERVA", %s
                  "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
                  "zonaOrigen": "Morón", "zonaDestino": "Centro",
-                 "pagado": false, "factura": %d, "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
+                 "llevaFactura": true, "numeroFactura": "%d", "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
                  "domiciliosxviajes": []}""";
 
         private int viajesConFactura(int factura) {
-            return contar("SELECT COUNT(*) FROM VIAJES WHERE FACTURA = ?", factura);
+            return contar("SELECT COUNT(*) FROM VIAJES WHERE NUMEROFACTURA = ?", String.valueOf(factura));
         }
 
         private int viajeExiste(long id) {
@@ -388,7 +388,7 @@ class EscriturasTests extends PruebaApi {
                      "tipoviaje": "RESERVA", "importe": 1000,
                      "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
                      "zonaOrigen": "Morón", "zonaDestino": "Centro",
-                     "pagado": false, "factura": 9001, "mediodepago": "EFECTIVO", "idsistema": {"id": 1}}""");
+                     "llevaFactura": true, "numeroFactura": "9001", "mediodepago": "EFECTIVO", "idsistema": {"id": 1}}""");
 
             assertThat(r).isEqualTo(new Respuesta(201, "true"));
             assertThat(viajesConFactura(9001)).isEqualTo(1);
@@ -400,7 +400,7 @@ class EscriturasTests extends PruebaApi {
             Respuesta r = post("/viaje/guardar", VIAJE.formatted("", 9002));
 
             assertThat(r).isEqualTo(new Respuesta(201, "true"));
-            assertThat(contar("SELECT COUNT(*) FROM VIAJES WHERE FACTURA = 9002 AND IMPORTE IS NULL")).isEqualTo(1);
+            assertThat(contar("SELECT COUNT(*) FROM VIAJES WHERE NUMEROFACTURA = '9002' AND IMPORTE IS NULL")).isEqualTo(1);
         }
 
         /**

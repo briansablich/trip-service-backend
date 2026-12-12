@@ -49,9 +49,9 @@
 - [ ] Evitar cargar dos veces al mismo pasajero sin DNI: búsqueda de clientes antes del
   alta (Q2, Fase 4).
 - [ ] Tramos por viaje (chofer, origen, destino, parte del importe).
-- [ ] Pagador del viaje: empresa o cliente particular.
-- [ ] Factura: con/sin factura, hecha o falta, quién la emite.
-- [ ] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido".
+- [x] Pagador del viaje: empresa o cliente particular (D32).
+- [x] Factura: con/sin factura, hecha o falta, quién la emite (D33).
+- [x] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido" (D33).
 - [ ] Movimientos de saldo; saldo calculado; total de rendición calculado.
 - [ ] Auditoría de viajes (fecha, autor, qué cambió) y bloqueo de viajes rendidos.
 - [ ] Reasignación de chofer con historial.

@@ -2,35 +2,18 @@
   "estado": 200,
   "ruta": "\/viaje\/getporid\/3",
   "cuerpo": {
-    "mediodepago": "EFECTIVO",
     "estado": "CANCELADO",
     "zonaOrigen": "Paternal",
-    "tipoviaje": "RESERVA",
-    "domiciliosxviajes": [],
     "idsistema": {
       "estado": true,
       "id": 1,
       "nombre": "AGENCIA 1"
     },
-    "importe": 500.75,
-    "cliente": {
-      "apellidos": "Ramírez",
-      "id": 3,
-      "empresa": null,
-      "nombres": "Sofía"
-    },
-    "fecha": "2026-06-15",
-    "pagado": false,
-    "factura": 1003,
-    "chofer": {
-      "apellidos": "López",
-      "id": 3,
-      "nombres": "Carlos"
-    },
+    "facturaHecha": false,
+    "cobrador": null,
     "empresaPagadora": null,
     "horaLlegada": null,
     "comision": 50.08,
-    "observaciones": null,
     "id": 3,
     "zonaDestino": "Centro",
     "clientePagador": {
@@ -39,6 +22,31 @@
       "empresa": null,
       "nombres": "Sofía"
     },
-    "horaBusqueda": "12:00:00"
+    "mediodepago": "EFECTIVO",
+    "choferFactura": null,
+    "tipoviaje": "RESERVA",
+    "domiciliosxviajes": [],
+    "choferCobro": null,
+    "numeroFactura": null,
+    "importe": 500.75,
+    "llevaFactura": false,
+    "cliente": {
+      "apellidos": "Ramírez",
+      "id": 3,
+      "empresa": null,
+      "nombres": "Sofía"
+    },
+    "fecha": "2026-06-15",
+    "chofer": {
+      "apellidos": "López",
+      "id": 3,
+      "nombres": "Carlos"
+    },
+    "emisorFactura": null,
+    "rendido": false,
+    "observaciones": null,
+    "cobrado": false,
+    "horaBusqueda": "12:00:00",
+    "fechaCobro": null
   }
 }

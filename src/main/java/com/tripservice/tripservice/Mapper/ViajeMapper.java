@@ -27,6 +27,7 @@ public interface ViajeMapper {
         });
     }
 
+    @Mapping(target = "rendido", expression = "java(viaje.getRendicionxviaje() != null)")
     ViajeDto toDto(Viaje viaje);
 
     // La agencia no sale del pedido: la pone Hibernate con la del usuario (D1).

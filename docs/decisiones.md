@@ -226,5 +226,29 @@ Fase 3, paso 3a (V9, V10, V14, V16, Q9, Q11).
   `TRANSFERENCIA`, `TARJETA` o `CUENTA_CORRIENTE`. Otro valor responde 400. Los textos
   libres anteriores que no coincidían quedaron vacíos.
 - La factura puede faltar (antes, 0 hacía de "sin factura" y V7 lo pasó a vacío) y
-  `pagado` sin valor es `false`, hasta que el paso 3b los reemplace por factura y cobro.
+  `pagado` sin valor es `false`, hasta que el paso 3b los reemplace por factura y cobro
+  (D33).
 - Las transiciones entre estados quedan para la Fase 3.5.
+
+## D33. Factura, cobro y comisión del viaje
+Fase 3, paso 3b (V5, V8, P6, Q7, Q8, Q16). Reemplaza `FACTURA` y `PAGADO`.
+- **Factura:** si lleva factura, su número, si ya está hecha o falta, y quién la emite:
+  la agencia o un chofer. El número es texto libre (casi siempre los últimos 3 dígitos)
+  y se puede repetir, porque cada chofer factura con su CUIT. Sin factura, el viaje no
+  lleva número, emisor ni "hecha".
+- **Cobro:** si el pagador ya pagó, la fecha de cobro y quién cobró: la agencia o un
+  chofer. Un viaje sin cobrar no lleva fecha ni quién cobró; uno cobrado dice quién
+  cobró (la fecha puede faltar).
+- **Combinaciones:** existen todas menos "factura la agencia y cobra el chofer", que
+  responde 400 (Q7).
+- Si emite o cobra un chofer, se indica cuál y tiene que ser el del viaje; si es la
+  agencia, no se indica chofer. Con los tramos (paso 3c) pasa a ser un chofer de algún
+  tramo.
+- **Rendido** ya no se guarda en el viaje: la respuesta lo muestra según si el viaje
+  está en una rendición, y no se recibe en el pedido. Cobrado y rendido son
+  independientes (D7).
+- **Comisión:** entre 0 y el importe del viaje, inclusive (Q16). Sin importe todavía
+  (alta rápida), solo se controla que no sea negativa. El importe no puede ser negativo.
+- **Migración (V8):** la factura vieja pasó a "lleva factura, hecha, la emite el chofer
+  del viaje", con su número. `PAGADO = 1` pasó a "cobrado por el chofer del viaje, sin
+  fecha", porque no se sabe cuándo ni quién cobró en realidad.

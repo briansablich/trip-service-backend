@@ -44,10 +44,10 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | V2 | Alta | Un viaje rendido se puede modificar | 3.5 |
 | V3 | Alta | No se guarda autor ni historial de cambios | 3.5 |
 | V4 | Alta | Un viaje tiene un solo chofer: no hay tramos | 3.3 |
-| V5 | Alta | `PAGADO` mezcla cobrado y rendido; no se sabe quién cobró | 3.3 |
+| V5 | Alta | `PAGADO` mezcla cobrado y rendido; no se sabe quién cobró (resuelto) | 3.3 |
 | V6 | Media | Editar un viaje falla (resuelto) | 3.3 |
 | V7 | Media | Un viaje sin estado falla (resuelto) | 3.3 |
-| V8 | Media | Factura reducida a un número | 3.3 |
+| V8 | Media | Factura reducida a un número (resuelto) | 3.3 |
 | V9 | Media | El pagador se deduce del pasajero (resuelto) | 3.3 |
 | V10 | Media | Faltan datos del viaje del dominio (resuelto) | 3.3 |
 | V11 | Media | Las direcciones del viaje no son una copia | 3.7 |
@@ -61,7 +61,7 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | P3 | Alta | La rendición no valida estado ni cobro del viaje | 3.4 |
 | P4 | Media | La rendición no guarda autor y devuelve la fecha vacía | 3.4 |
 | P5 | Media | Clave de `RENDICIONXVIAJES` incompatible con tramos | 3.4 |
-| P6 | Media | Comisión sin validación | 3.3 |
+| P6 | Media | Comisión sin validación (resuelto) | 3.3 |
 | P7 | Baja | Orden no estable de rendiciones y `viajesIds` (resuelto) | 1 |
 | B1 | Media | Cambiar estado responde `true` aunque falle | 2 |
 | B2 | Media | El estado por defecto en Java es `false` y en SQL `TRUE` | 1 / 2 |
@@ -288,7 +288,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   parte del importe (`dominio.md:102-140`, D5).
 - **Decisión:** ninguna nueva (Fase 3.3). Ver Q6 y Q7.
 
-### V5. `PAGADO` mezcla cobrado y rendido; no se sabe quién cobró — Alta
+### V5. `PAGADO` mezcla cobrado y rendido; no se sabe quién cobró — Alta (resuelto)
+- **Resuelto (Fase 3, paso 3b):** cobrado con fecha y quién cobró; rendido sale de las
+  rendiciones (D33). Tests: `ViajeFacturaCobroTests`.
 - **Evidencia:** `db/01-schema.sql:129`, `Entity/Viaje.java:79-81`. No hay fecha de cobro
   ni quién cobró.
 - **Dominio:** cobrado y rendido separados; del "quién cobró" sale el saldo (D4, D7,
@@ -314,7 +316,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** el estado inicial es `SIN_ASIGNAR` (`dominio.md:113`).
 - **Decisión:** ninguna; congelado en `v7_crearUnViajeSinEstadoFalla`.
 
-### V8. Factura reducida a un número — Media
+### V8. Factura reducida a un número — Media (resuelto)
+- **Resuelto (Fase 3, paso 3b):** lleva factura, número libre, hecha y quién la emite
+  (D33).
 - **Evidencia:** `FACTURA INT UNSIGNED NOT NULL DEFAULT 0` (`db/01-schema.sql:130`); 0
   hace las veces de "sin factura". En los datos de prueba se repite la 1004
   (`db/04-datos-prueba.sql:64-65`).
@@ -428,7 +432,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Decisión:** ¿la rendición incluye tramos o movimientos de saldo, en vez de viajes? Lo
   recomendado es movimientos, por D8. Ver también Q5.
 
-### P6. Comisión sin validación — Media
+### P6. Comisión sin validación — Media (resuelto)
+- **Resuelto (Fase 3, paso 3b):** entre 0 y el importe (D33).
 - **Evidencia:** `COMISION DECIMAL(10,2) NOT NULL DEFAULT 0`; solo se valida
   `IMPORTE >= 0` (`db/01-schema.sql:123-124,135`). No hay validación en el servicio.
 - **Dominio:** la comisión es un importe por viaje, editable, puede ser 0
@@ -564,9 +569,11 @@ está escrita para el caso en que cobra el chofer.
 
 Q7. ¿Qué pasa si la factura la emite la agencia y el pago lo recibe el chofer (o al
 revés)? ¿Qué combinaciones de "quién factura" y "quién cobra" existen?
+**Respuesta (D33):** todas menos "factura la agencia y cobra el chofer".
 
 Q8. Número de factura: ¿formato (punto de venta y número, letra A/B/C)? ¿Puede
 repetirse entre choferes, ya que cada uno factura con su CUIT?
+**Respuesta (D33):** texto libre (casi siempre los últimos 3 dígitos) y se puede repetir.
 
 Q9. Alta rápida: `pantallas.md` pide solo pasajero, fecha, hora, zonas y empresa, pero
 hoy importe y medio de pago son obligatorios. ¿Se pueden dejar vacíos importe, comisión
@@ -592,6 +599,7 @@ Q14. Cómo se anula o corrige una rendición (**ABIERTO**, `dominio.md:196-197`)
 Q15. ¿Puede existir una rendición sin viajes (por ejemplo, un pago a cuenta)?
 
 Q16. Comisión: ¿puede ser mayor que el importe del viaje? ¿Puede ser negativa?
+**Respuesta (D33):** va de 0 al importe, inclusive.
 
 Q17. ¿Las fotos de un vehículo se pueden borrar, o también se dan de baja?
 

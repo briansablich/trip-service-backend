@@ -101,9 +101,11 @@ Un viaje es la unidad comercial. Tiene:
 - **Tramos:** uno o más (ida, vuelta, parada previa). Cada tramo tiene chofer,
   origen, destino y su parte del importe. Ver "Tramos".
 - **Importe total** y **comisión** (importe).
-- **Factura:** si lleva factura, número, si **ya está hecha o falta**, y quién la
+- **Factura:** si lleva factura, número (texto libre, casi siempre los últimos 3
+  dígitos; se puede repetir entre choferes), si **ya está hecha o falta**, y quién la
   emite (normalmente el chofer; para algunas empresas, la agencia).
 - **Cobro:** si el pagador ya pagó, fecha de cobro y quién cobró (agencia o chofer).
+  Si factura la agencia, no cobra el chofer; las demás combinaciones existen (D33).
 - **Observaciones** libres.
 - Estado.
 
@@ -158,6 +160,7 @@ importe se carga a mano.
 - Se calcula sobre el total del viaje, sin descontar peajes, combustible ni otros costos.
 - Solo el dueño y los admins pueden cambiarla, y cada cambio deja fecha y autor.
 - En viajes del dueño, no importa (puede ser 0).
+- Va de 0 al importe del viaje, inclusive (D33).
 
 ### Quién cobra y cómo se genera el saldo
 

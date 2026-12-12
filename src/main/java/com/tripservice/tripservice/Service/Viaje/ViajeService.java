@@ -3,6 +3,7 @@ package com.tripservice.tripservice.Service.Viaje;
 import com.tripservice.tripservice.Config.Permisos;
 import com.tripservice.tripservice.Repository.EmpresaRepository;
 import com.tripservice.tripservice.Service.Comun.VerificadorDeAgencia;
+import com.tripservice.tripservice.Dto.ChoferResumenDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
 import com.tripservice.tripservice.Entity.Chofer;
 import com.tripservice.tripservice.Entity.Cliente;
@@ -21,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -144,11 +146,7 @@ class ViajeService implements IViajeService {
         if (viajeDto.getEstado() == null) {
             viajeDto.setEstado(Viaje.EstadoViaje.SIN_ASIGNAR);
         }
-        // Jackson arma el DTO por constructor: el valor por defecto del campo no se aplica.
-        // "pagado" se reemplaza por el cobro en la Fase 3, paso 3b.
-        if (viajeDto.getPagado() == null) {
-            viajeDto.setPagado(false);
-        }
+        verificarFacturaCobroYComision(viajeDto);
         if (viajeDto.getDomiciliosxviajes() != null) {
             viajeDto.getDomiciliosxviajes().stream()
                     .filter(d -> d.getDomicilio() != null)
@@ -205,6 +203,70 @@ class ViajeService implements IViajeService {
                     .anyMatch(d -> d.getDomicilio() == null || d.getDomicilio().getId() == null)) {
                 throw new DatoInvalidoException("Cada dirección del viaje indica su domicilio.");
             }
+        }
+    }
+
+    /**
+     * Factura, cobro y comisión (D33). Jackson arma el DTO por constructor, así que los
+     * valores por defecto de los campos no se aplican: los que faltan valen {@code false}.
+     */
+    private static void verificarFacturaCobroYComision(ViajeDto viaje) {
+        if (viaje.getLlevaFactura() == null) viaje.setLlevaFactura(false);
+        if (viaje.getFacturaHecha() == null) viaje.setFacturaHecha(false);
+        if (viaje.getCobrado() == null) viaje.setCobrado(false);
+        if (vacio(viaje.getNumeroFactura())) viaje.setNumeroFactura(null);
+        Integer idChofer = viaje.getChofer() == null ? null : viaje.getChofer().id();
+
+        if (!viaje.getLlevaFactura() && (viaje.getNumeroFactura() != null || viaje.getFacturaHecha()
+                || viaje.getEmisorFactura() != null || viaje.getChoferFactura() != null)) {
+            throw new DatoInvalidoException("El viaje no lleva factura: sin número, emisor ni factura hecha.");
+        }
+        verificarParte(viaje.getEmisorFactura(), viaje.getChoferFactura(), idChofer, "emite la factura");
+
+        if (!viaje.getCobrado() && (viaje.getFechaCobro() != null || viaje.getCobrador() != null
+                || viaje.getChoferCobro() != null)) {
+            throw new DatoInvalidoException("El viaje no está cobrado: sin fecha de cobro ni quién cobró.");
+        }
+        if (viaje.getCobrado() && viaje.getCobrador() == null) {
+            throw new DatoInvalidoException("Falta quién cobró el viaje: la agencia o un chofer.");
+        }
+        verificarParte(viaje.getCobrador(), viaje.getChoferCobro(), idChofer, "cobró");
+
+        if (viaje.getEmisorFactura() == Viaje.Parte.AGENCIA && viaje.getCobrador() == Viaje.Parte.CHOFER) {
+            throw new DatoInvalidoException("Si factura la agencia, no puede cobrar el chofer.");
+        }
+
+        BigDecimal importe = viaje.getImporte();
+        BigDecimal comision = viaje.getComision();
+        if (importe != null && importe.signum() < 0) {
+            throw new DatoInvalidoException("El importe no puede ser negativo.");
+        }
+        if (comision != null && comision.signum() < 0) {
+            throw new DatoInvalidoException("La comisión no puede ser negativa.");
+        }
+        if (comision != null && importe != null && comision.compareTo(importe) > 0) {
+            throw new DatoInvalidoException("La comisión no puede ser mayor que el importe del viaje.");
+        }
+    }
+
+    /**
+     * La agencia no lleva chofer; un chofer tiene que ser el del viaje (hasta que haya tramos,
+     * Fase 3, paso 3c).
+     */
+    private static void verificarParte(Viaje.Parte parte, ChoferResumenDto chofer, Integer idChoferDelViaje,
+                                       String accion) {
+        Integer idChofer = chofer == null ? null : chofer.id();
+        if (parte == Viaje.Parte.AGENCIA && idChofer != null) {
+            throw new DatoInvalidoException("Si la agencia " + accion + ", no se indica chofer.");
+        }
+        if (parte == Viaje.Parte.CHOFER && idChofer == null) {
+            throw new DatoInvalidoException("Falta el chofer que " + accion + ".");
+        }
+        if (parte == null && idChofer != null) {
+            throw new DatoInvalidoException("Falta indicar quién " + accion + ": la agencia o un chofer.");
+        }
+        if (idChofer != null && !idChofer.equals(idChoferDelViaje)) {
+            throw new DatoInvalidoException("El chofer que " + accion + " tiene que ser el del viaje.");
         }
     }
 

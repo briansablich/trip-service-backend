@@ -55,6 +55,12 @@ public class Viaje extends EntidadBase {
         DE_MOMENTO
     }
 
+    /** Quién emite la factura o quién cobró: la agencia o un chofer (D33). */
+    public enum Parte {
+        AGENCIA,
+        CHOFER
+    }
+
     /** D32. */
     public enum MedioDePago {
         EFECTIVO,
@@ -129,13 +135,40 @@ public class Viaje extends EntidadBase {
 //    @Column(name = "FECHAULTIMAMODIFICACION", nullable = false)
 //    private Instant fechaultimamodificacion;
 
-    @ColumnDefault("0")
-    @Column(name = "PAGADO", nullable = false)
-    private Boolean pagado = false;
+    /** Factura (D33). El número es texto libre; suelen anotarse los últimos 3 dígitos. */
+    @Column(name = "LLEVAFACTURA", nullable = false)
+    private Boolean llevaFactura = false;
 
-    /** Puede faltar (alta rápida); se rehace en la Fase 3, paso 3b. */
-    @Column(name = "FACTURA")
-    private Integer factura;
+    @Column(name = "NUMEROFACTURA", length = 30)
+    private String numeroFactura;
+
+    @Column(name = "FACTURAHECHA", nullable = false)
+    private Boolean facturaHecha = false;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "EMISORFACTURA")
+    private Parte emisorFactura;
+
+    /** El chofer que emite la factura, si la emite un chofer. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CHOFERFACTURA")
+    private Chofer choferFactura;
+
+    /** Cobro: el pagador ya pagó (D7). Independiente de "rendido", que sale de las rendiciones. */
+    @Column(name = "COBRADO", nullable = false)
+    private Boolean cobrado = false;
+
+    @Column(name = "FECHACOBRO")
+    private LocalDate fechaCobro;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "COBRADOR")
+    private Parte cobrador;
+
+    /** El chofer que cobró, si cobró un chofer. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CHOFERCOBRO")
+    private Chofer choferCobro;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "MEDIODEPAGO")

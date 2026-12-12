@@ -35,6 +35,7 @@ de mergear.
 | `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. Sin la 28 y la 29: el borrado de viajes ya no existe (la 27 prueba que la ruta no está). |
 | `OrdenListadosTests` | Orden estable de `/viaje/findpage`, rendiciones y `viajesIds`. |
 | `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2), hoy corregidos. |
+| `ViajeFacturaCobroTests` | Factura y cobro del viaje: combinaciones permitidas, chofer que emite o cobra, la combinación prohibida, comisión entre 0 y el importe (ejemplo 1 de `dominio.md`) y "rendido" que sale de las rendiciones (D33). |
 | `ViajeDatosTests` | Alta rápida, datos mínimos (zona o dirección), direcciones del viaje y pagador (D32), filtros por día y viajes de una empresa por su pagador, y todo en horario de Argentina: `NOW()`, fechas de creación, sesiones y vencimientos de los tokens (D31). |
 | `FichasTests` | Persona y domicilio de cada ficha (A3), persona de la agencia del token y DNI único por agencia (D30), y que un viaje no muestre teléfono, DNI ni email (S5). |
 | `ErroresTests` | Formato `ProblemDetail` y códigos 400, 404, 405 y 500 (el 500, llamando al manejador directamente). |
