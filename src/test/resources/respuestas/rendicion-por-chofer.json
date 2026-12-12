@@ -26,25 +26,32 @@
     },
     "content": [
       {
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
+        "estado": "VIGENTE",
         "viajesIds": [
           1,
           2,
           4
         ],
-        "observaciones": "SIN OBSERVACIONES",
-        "id": 1,
         "idsistema": {
           "estado": true,
           "id": 1,
           "nombre": "AGENCIA 1"
         },
-        "totalrendido": 5800.5,
-        "fecharendicion": null
+        "autorAnulacion": null,
+        "autor": null,
+        "fechaAnulacion": null,
+        "fecha": "2026-06-15T12:00:00",
+        "motivoAnulacion": null,
+        "chofer": {
+          "apellidos": "Pérez",
+          "id": 1,
+          "nombres": "Juan"
+        },
+        "movimientosIds": [],
+        "observaciones": "SIN OBSERVACIONES",
+        "id": 1,
+        "formaDePago": null,
+        "totalrendido": 5800.5
       }
     ],
     "first": true,

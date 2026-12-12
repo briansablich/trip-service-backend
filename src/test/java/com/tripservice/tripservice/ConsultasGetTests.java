@@ -69,7 +69,9 @@ class ConsultasGetTests extends PruebaApi {
                 arguments("rendicion-findpage", "/rendicionxchofer/findpage", CON_ORDEN),
                 arguments("rendicion-por-id", "/rendicionxchofer/getporid/1", CON_ORDEN),
                 arguments("rendicion-por-id-inexistente", "/rendicionxchofer/getporid/9999", CON_ORDEN),
-                arguments("rendicion-por-chofer", "/rendicionxchofer/getpagexchofer/1", CON_ORDEN)
+                arguments("rendicion-por-chofer", "/rendicionxchofer/getpagexchofer/1", CON_ORDEN),
+                arguments("chofer-saldo-1", "/choferes/1/saldo", CON_ORDEN),
+                arguments("chofer-saldo-2", "/choferes/2/saldo", CON_ORDEN)
         );
     }
 

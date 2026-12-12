@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 
 @Repository
@@ -37,14 +38,26 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecific
     @Query("""
             SELECT v FROM Viaje v WHERE EXISTS
             (SELECT 1 FROM Tramo t WHERE t.viaje = v AND t.chofer.id = :idChofer)
-            AND EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viajes = v)
+            AND EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer AND rv.vigente = true)
             ORDER BY v.id""")
     List<Viaje> findRendidosByChofer(@Param("idChofer") Integer idChofer);
 
     @Query("""
             SELECT v FROM Viaje v WHERE EXISTS
             (SELECT 1 FROM Tramo t WHERE t.viaje = v AND t.chofer.id = :idChofer)
-            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viajes = v)
+            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer AND rv.vigente = true)
             ORDER BY v.id""")
     List<Viaje> findSinRendirByChofer(@Param("idChofer") Integer idChofer);
+
+    /**
+     * Lo que entra en el saldo y en la rendición del chofer (D36): viajes en que tiene un
+     * tramo, en los estados que cuentan y sin rendir para él.
+     */
+    @Query("""
+            SELECT v FROM Viaje v WHERE v.estado IN :estados
+            AND EXISTS (SELECT 1 FROM Tramo t WHERE t.viaje = v AND t.chofer.id = :idChofer)
+            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer AND rv.vigente = true)
+            ORDER BY v.fecha, v.horaBusqueda, v.id""")
+    List<Viaje> findPendientesDeRendir(@Param("idChofer") Integer idChofer,
+                                       @Param("estados") Collection<Viaje.EstadoViaje> estados);
 }

@@ -43,9 +43,8 @@ class OrdenListadosTests extends PruebaApi {
     @Test
     void viajesIdsDeUnaRendicionVanPorFechaDelViaje() throws Exception {
         jdbc.update("UPDATE VIAJES SET FECHA = '2026-06-12', HORABUSQUEDA = '12:00:00' WHERE IDVIAJE = 13");
-        post("/rendicionxchofer/guardar", """
-                {"chofer": {"id": 1}, "totalrendido": 1, "observaciones": "orden",
-                 "viajesIds": [10, 13], "idsistema": {"id": 1}}""");
+        post("/rendiciones", """
+                {"chofer": {"id": 1}, "observaciones": "orden", "viajes": [10, 13]}""");
 
         JSONArray viajesIds = new JSONObject(get("/rendicionxchofer/getporid/2").cuerpo()).getJSONArray("viajesIds");
 
@@ -55,10 +54,9 @@ class OrdenListadosTests extends PruebaApi {
     @Test
     void rendicionesMasRecientesPrimeroConDesempatePorId() throws Exception {
         String rendicion = """
-                {"chofer": {"id": 1}, "totalrendido": 1, "observaciones": "orden",
-                 "viajesIds": [%d], "idsistema": {"id": 1}}""";
-        post("/rendicionxchofer/guardar", rendicion.formatted(10));
-        post("/rendicionxchofer/guardar", rendicion.formatted(13));
+                {"chofer": {"id": 1}, "observaciones": "orden", "viajes": [%d]}""";
+        post("/rendiciones", rendicion.formatted(10));
+        post("/rendiciones", rendicion.formatted(13));
         // Misma fecha para las tres: decide el id.
         jdbc.update("UPDATE RENDICIONESXCHOFER SET FECHAHORAACTUALIZACION = '2026-06-15 12:00:00'");
 

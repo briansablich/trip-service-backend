@@ -227,14 +227,14 @@ class ViajeService implements IViajeService {
         }
         verificarParte(viaje.getEmisorFactura(), viaje.getChoferFactura(), choferes, "emite la factura");
 
-        if (!viaje.getCobrado() && (viaje.getFechaCobro() != null || viaje.getCobrador() != null
-                || viaje.getChoferCobro() != null)) {
-            throw new DatoInvalidoException("El viaje no está cobrado: sin fecha de cobro ni quién cobró.");
+        // Quién cobra se puede indicar antes del cobro; si no se indica, cobra el que factura (D35).
+        if (!viaje.getCobrado() && viaje.getFechaCobro() != null) {
+            throw new DatoInvalidoException("El viaje no está cobrado: sin fecha de cobro.");
         }
-        if (viaje.getCobrado() && viaje.getCobrador() == null) {
-            throw new DatoInvalidoException("Falta quién cobró el viaje: la agencia o un chofer.");
+        if (viaje.getCobrado() && viaje.getCobrador() == null && viaje.getEmisorFactura() == null) {
+            throw new DatoInvalidoException("Falta quién cobra el viaje: la agencia o un chofer.");
         }
-        verificarParte(viaje.getCobrador(), viaje.getChoferCobro(), choferes, "cobró");
+        verificarParte(viaje.getCobrador(), viaje.getChoferCobro(), choferes, "cobra");
 
         if (viaje.getEmisorFactura() == Viaje.Parte.AGENCIA && viaje.getCobrador() == Viaje.Parte.CHOFER) {
             throw new DatoInvalidoException("Si factura la agencia, no puede cobrar el chofer.");
@@ -315,12 +315,12 @@ class ViajeService implements IViajeService {
             repartirImporte(viaje, tramos);
             repartirComision(viaje, tramos);
         }
-        Integer cobro = viaje.getCobrador() == Viaje.Parte.CHOFER ? viaje.getChoferCobro().id() : null;
+        Integer cobro = choferQueCobra(viaje);
         for (TramoDto tramo : tramos) {
             Integer chofer = tramo.getChofer() == null ? null : tramo.getChofer().id();
             if (tramo.getPagado() && (cobro == null || chofer == null || chofer.equals(cobro))) {
                 throw new DatoInvalidoException(
-                        "Un tramo se marca pagado solo si el viaje lo cobró otro chofer.");
+                        "Un tramo se marca pagado solo si el viaje lo cobra otro chofer.");
             }
         }
     }
@@ -358,6 +358,13 @@ class ViajeService implements IViajeService {
         tramos.forEach(t -> t.setComision(t == delQueFactura ? comision : BigDecimal.ZERO));
     }
 
+    /** El chofer que cobra el viaje: el indicado o, si no hay, el que factura (D35); null si es la agencia. */
+    private static Integer choferQueCobra(ViajeDto viaje) {
+        Viaje.Parte parte = viaje.getCobrador() != null ? viaje.getCobrador() : viaje.getEmisorFactura();
+        ChoferResumenDto chofer = viaje.getCobrador() != null ? viaje.getChoferCobro() : viaje.getChoferFactura();
+        return parte == Viaje.Parte.CHOFER && chofer != null ? chofer.id() : null;
+    }
+
     private static BigDecimal sumar(List<BigDecimal> importes) {
         return importes.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
     }
@@ -372,22 +379,36 @@ class ViajeService implements IViajeService {
     /**
      * El viaje para la respuesta. Al chofer no se le muestra el importe del viaje ni el
      * importe y la comisión de los tramos de otros; la comisión del viaje es la de sus tramos,
-     * 0 si no le toca nada (D34).
+     * 0 si no le toca nada (D34). Si cobra la agencia, ve en sus tramos lo que le corresponde
+     * y la comisión en 0, como en el cuaderno (D37).
      */
     private ViajeDto aDto(Viaje viaje) {
         ViajeDto dto = viajeMapper.toDto(viaje);
         if (!permisos.esChofer()) return dto;
         Integer ficha = permisos.fichaDelChofer();
+        // Si cobra la agencia, el chofer ve lo que le corresponde, ya sin comisión (D37).
+        Viaje.Parte cobra = viaje.getCobrador() != null ? viaje.getCobrador() : viaje.getEmisorFactura();
+        boolean cobraLaAgencia = cobra == Viaje.Parte.AGENCIA;
         BigDecimal suya = BigDecimal.ZERO;
         for (TramoDto tramo : dto.getTramos()) {
             if (tramo.getChofer() != null && tramo.getChofer().id().equals(ficha)) {
-                if (tramo.getComision() != null) suya = suya.add(tramo.getComision());
+                if (cobraLaAgencia) {
+                    if (tramo.getImporte() != null && tramo.getComision() != null) {
+                        tramo.setImporte(tramo.getImporte().subtract(tramo.getComision()));
+                    }
+                    tramo.setComision(BigDecimal.ZERO);
+                } else if (tramo.getComision() != null) {
+                    suya = suya.add(tramo.getComision());
+                }
             } else {
                 tramo.setImporte(null).setComision(null).setPagado(null);
             }
         }
         dto.setImporte(null);
         dto.setComision(suya);
+        // Para el chofer, rendido es que ya rindió su parte (D36).
+        dto.setRendido(viaje.getRendiciones().stream()
+                .anyMatch(r -> r.esVigente() && ficha.equals(r.getId().getChofer())));
         return dto;
     }
 

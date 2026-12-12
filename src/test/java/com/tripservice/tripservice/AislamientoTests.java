@@ -165,7 +165,7 @@ class AislamientoTests extends PruebaApi {
                     {"persona": {"nombres": "Prueba", "apellidos": "Chofer", "dni": "90000011"},
                      "vehiculo": {"id": 6},
                      "domicilio": {"direccion": "Calle Prueba 1", "localidad": "CABA", "provincia": {"id": 1}},
-                     "saldo": 0, "estado": true}"""), "No existe el vehículo 6 en esta agencia.");
+                     "estado": true}"""), "No existe el vehículo 6 en esta agencia.");
             assertThat(contar("SELECT COUNT(*) FROM CHOFERES")).isEqualTo(4);
         }
 
@@ -173,7 +173,7 @@ class AislamientoTests extends PruebaApi {
         void editarOCambiarEstadoDeChoferDeOtraAgencia() {
             assertThat(post("/chofer/guardar", """
                     {"id": 4, "persona": {"nombres": "X", "apellidos": "X", "dni": "40111222"},
-                     "vehiculo": {"id": 1}, "saldo": 0, "estado": false}""").estado()).isEqualTo(404);
+                     "vehiculo": {"id": 1}, "estado": false}""").estado()).isEqualTo(404);
             assertThat(delete("/chofer/deleteporid/4").estado()).isEqualTo(404);
             assertThat(contar("SELECT COUNT(*) FROM CHOFERES WHERE IDCHOFER = 4 AND ESTADO = TRUE")).isEqualTo(1);
         }
@@ -218,10 +218,10 @@ class AislamientoTests extends PruebaApi {
         @Test
         void rendicionConChoferOViajesDeOtraAgencia() throws JSONException {
             String rendicion = """
-                    {"chofer": {"id": %d}, "totalrendido": 100, "observaciones": "x", "viajesIds": %s}""";
-            datoInvalido(post("/rendicionxchofer/guardar", rendicion.formatted(4, "[]")),
+                    {"chofer": {"id": %d}, "observaciones": "x", "viajes": %s}""";
+            datoInvalido(post("/rendiciones", rendicion.formatted(4, "[]")),
                     "No existe el chofer 4 en esta agencia.");
-            datoInvalido(post("/rendicionxchofer/guardar", rendicion.formatted(1, "[18]")),
+            datoInvalido(post("/rendiciones", rendicion.formatted(1, "[18]")),
                     "No existe el viaje 18 en esta agencia.");
             assertThat(contar("SELECT COUNT(*) FROM RENDICIONESXCHOFER")).isEqualTo(2);
         }

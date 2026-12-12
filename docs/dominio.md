@@ -53,7 +53,7 @@ Tres roles. Todos los cambios de datos del viaje guardan **fecha y autor**.
 | Cargar y asignar viajes | sí | sí | no (en el MVP) |
 | Modificar importe y comisión | sí | sí | no |
 | Modificar viaje ya realizado | sí, salvo rendido | sí, salvo rendido | no |
-| Hacer rendiciones | sí | **ABIERTO** | no |
+| Hacer rendiciones | sí | no, por ahora (D36) | no |
 | Crear usuarios y asignar roles | **sí, el único** | no | no |
 | Crear otros admins | sí | no | no |
 | Historia visible | completa | **solo los últimos 2 meses** | solo la propia |
@@ -72,7 +72,8 @@ Tres roles. Todos los cambios de datos del viaje guardan **fecha y autor**.
   dueño no está sea un chofer. Se le asigna el rol ADMIN en su membresía y conserva su
   ficha de chofer: hace viajes, tiene saldo y sus rendiciones son normales. Solo el
   dueño puede dar o quitar el rol.
-- **ABIERTO:** si un admin-chofer puede hacer su propia rendición o debe hacerla otro.
+- Por ahora el admin no hace rendiciones, tampoco la suya (D36); se revisa después del
+  MVP.
 - El chofer con varias agencias entra a una **pantalla principal** con sus próximos
   viajes ordenados por día, de todas las agencias juntas, indicando a cuál pertenece
   cada uno. Además puede elegir una agencia (desplegable) para ver el detalle de sus
@@ -209,13 +210,13 @@ uno de los dos:
 - Es **de un chofer** y se hace eligiendo viaje por viaje.
 - El **total lo calcula el sistema** desde los movimientos; nunca llega del pedido.
 - Un viaje se puede rendir una sola vez. Una vez rendido, **no se puede modificar**.
-- Cobrado y rendido son independientes (D7). Lo normal es rendir viajes cuyo cobro ya
-  se resolvió (la empresa pagó, o se compensa), pero en casos menores se rinde un viaje
-  que el pagador todavía no abonó.
-  **ABIERTO:** detalle exacto de qué viajes y qué estados entran.
-- **ABIERTO:** cómo anular o corregir una rendición (propuesta: no editar; revertir
-  con una rendición compensatoria con fecha y autor).
-- **ABIERTO:** si el admin puede hacer rendiciones.
+- Cobrado y rendido son independientes (D7). Entran los viajes `FINALIZADO` y
+  `CANCELADO_CON_COSTO`; si el pagador ya pagó o no, no importa (D36).
+- En un viaje compartido, cada chofer rinde su parte por separado (D36).
+- Puede no tener viajes, para compensar.
+- No se edita: se anula con fecha, autor y motivo, y sus viajes y movimientos vuelven a
+  quedar pendientes (D38). Lo rendido no se edita (Fase 3.5).
+- La hace solo el dueño (D36).
 
 ## Saldo del chofer
 
@@ -223,6 +224,15 @@ uno de los dos:
 - Negativo: el chofer le debe a la agencia.
 - Lo modifican: viajes cobrados por la agencia (suma la parte neta), viajes cobrados
   por el chofer (resta la comisión), y rendiciones (lo dejan en cero).
+- Cuenta con quién **cobra**, no con si ya se cobró: si no se indica, cobra el que
+  factura (D35).
+- El que cobra debe toda la comisión del viaje, aunque esté repartida entre los tramos;
+  si cobra otro chofer, con la agencia no hay movimiento (D36).
+- Se calcula, no se guarda. Arranca en cero; el saldo del cuaderno, los pagos a cuenta y
+  los ajustes van como movimientos manuales, con motivo y autor (D38).
+- Si cobra la agencia, el chofer ve en el viaje lo que le corresponde y la comisión en 0,
+  como en el cuaderno (D37).
+- Los viajes del dueño también generan saldo.
 
 ## Avisos al cliente
 

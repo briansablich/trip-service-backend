@@ -169,19 +169,38 @@ class ViajeFacturaCobroTests extends PruebaApi {
 
         @Test
         void cobradoSinQuienCobroResponde400() throws JSONException {
-            datoInvalido(guardar(", \"cobrado\": true"), "Falta quién cobró el viaje: la agencia o un chofer.");
+            datoInvalido(guardar(", \"cobrado\": true"), "Falta quién cobra el viaje: la agencia o un chofer.");
         }
 
         @Test
         void sinCobrarNoLlevaFechaDeCobro() throws JSONException {
             datoInvalido(guardar(", \"fechaCobro\": \"2030-01-20\""),
-                    "El viaje no está cobrado: sin fecha de cobro ni quién cobró.");
+                    "El viaje no está cobrado: sin fecha de cobro.");
+        }
+
+        /** D35: quién cobra se puede indicar antes de que el pagador pague. */
+        @Test
+        void quienCobraSeIndicaAntesDelCobro() {
+            Respuesta r = guardar(", \"cobrador\": \"AGENCIA\"");
+
+            assertThat(r.estado()).isEqualTo(201);
+            Map<String, Object> viaje = ultimoViaje();
+            assertThat(viaje.get("COBRADO")).isEqualTo(false);
+            assertThat(viaje.get("COBRADOR")).isEqualTo("AGENCIA");
+        }
+
+        /** D35: sin indicar quién cobra, cobra el que factura. */
+        @Test
+        void cobradoSinIndicarQuienCobraLoCobraElQueFactura() {
+            assertThat(guardar("""
+                    , "llevaFactura": true, "emisorFactura": "CHOFER", "choferFactura": {"id": 1},
+                    "cobrado": true""").estado()).isEqualTo(201);
         }
 
         @Test
         void elChoferQueCobraTieneQueTenerUnTramo() throws JSONException {
             datoInvalido(guardar(", \"cobrado\": true, \"cobrador\": \"CHOFER\", \"choferCobro\": {\"id\": 3}"),
-                    "El chofer que cobró tiene que tener un tramo del viaje.");
+                    "El chofer que cobra tiene que tener un tramo del viaje.");
         }
     }
 

@@ -43,6 +43,12 @@ public class Permisos {
         return !esChofer() || esSuFicha(idChoferDelDato);
     }
 
+    /** Usuario autenticado, para guardar quién hizo algo; null sin sesión. */
+    public Integer idUsuario() {
+        UsuarioAutenticado usuario = actual();
+        return usuario == null ? null : usuario.idUsuario();
+    }
+
     /** Ficha del chofer autenticado, o null. */
     public Integer fichaDelChofer() {
         UsuarioAutenticado usuario = actual();

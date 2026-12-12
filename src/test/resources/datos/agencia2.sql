@@ -13,8 +13,8 @@ INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI, IDSISTEMA) VALUES
 ('Ana', 'Sosa', '40111222', 2),                                                -- persona 9
 ('Luis', 'Díaz', '40222333', 2);                                               -- persona 10
 
-INSERT INTO CHOFERES (PERSONA, VEHICULO, SALDO, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL) VALUES
-(9, 6, 0.00, 'Chofer de la agencia 2', 2, TRUE, 7, '1170000001', 'ana.sosa@mail.com');         -- chofer 4
+INSERT INTO CHOFERES (PERSONA, VEHICULO, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL) VALUES
+(9, 6, 'Chofer de la agencia 2', 2, TRUE, 7, '1170000001', 'ana.sosa@mail.com');         -- chofer 4
 
 INSERT INTO EMPRESAS (NOMBRE, DOMICILIO, CUIT, EMAIL, OBSERVACIONES, IDSISTEMA, ESTADO) VALUES
 ('Empresa Agencia Dos', 7, '30-11111111-1', 'info@empresaagencia2.com', NULL, 2, TRUE);      -- empresa 3
@@ -38,8 +38,8 @@ INSERT INTO RENDICIONESXCHOFER
 VALUES
     (4, NOW(), NOW(), 5000.00, 'Rendición de la agencia 2', 2);                -- rendición 2
 
-INSERT INTO RENDICIONXVIAJES (VIAJE, IDRENDICION, IDSISTEMA) VALUES
-    (18, 2, 2);
+INSERT INTO RENDICIONXVIAJES (VIAJE, CHOFER, IDRENDICION, IDSISTEMA) VALUES
+    (18, 4, 2, 2);
 
 -- La cuenta chofer@agencia1.test (usuario 3) también maneja para la agencia 2, con la
 -- ficha 4: una cuenta, dos agencias (D28).

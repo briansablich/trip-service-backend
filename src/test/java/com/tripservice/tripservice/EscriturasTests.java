@@ -39,7 +39,7 @@ class EscriturasTests extends PruebaApi {
                  "vehiculo": {"id": 1},
                  "domicilio": {"direccion": "Calle Prueba 1", "localidad": "CABA",
                                "idsistema": {"id": 1}, "provincia": {"id": 1}},
-                 "saldo": 0, "estado": true, "idsistema": {"id": 1}}""";
+                 "estado": true, "idsistema": {"id": 1}}""";
 
         @Test
         void p01_choferNuevo() {
@@ -71,7 +71,7 @@ class EscriturasTests extends PruebaApi {
                      "vehiculo": {"id": 1},
                      "domicilio": {"direccion": "Calle Prueba 2", "localidad": "CABA",
                                    "idsistema": {"id": 1}},
-                     "saldo": 0, "estado": true, "idsistema": {"id": 1}}""");
+                     "estado": true, "idsistema": {"id": 1}}""");
 
             assertThat(r.estado()).isEqualTo(500);
             assertThat(List.of(choferes(), personas(), domicilios())).containsExactly(3, 8, 6);
@@ -284,12 +284,12 @@ class EscriturasTests extends PruebaApi {
         }
     }
 
+    /** Desde la Fase 3, paso 4a, las rendiciones se crean con POST /rendiciones (D36). */
     @Nested
     class Rendicion {
 
         private static final String RENDICION = """
-                {"chofer": {"id": %d}, "totalrendido": %s, "observaciones": "%s",
-                 "viajesIds": %s, "idsistema": {"id": 1}}""";
+                {"chofer": {"id": %d}, "totalrendido": %s, "observaciones": "%s", "viajes": %s}""";
 
         private int rendiciones() {
             return contar("SELECT COUNT(*) FROM RENDICIONESXCHOFER");
@@ -300,53 +300,55 @@ class EscriturasTests extends PruebaApi {
                     "SELECT VIAJE FROM RENDICIONXVIAJES WHERE IDRENDICION = ? ORDER BY VIAJE", Long.class, id);
         }
 
+        /** Antes respondía 500; desde el paso 4a, 400 con el motivo y no guarda nada. */
         @Test
         void p20_incluyeUnViajeDeOtroChofer() {
-            Respuesta r = post("/rendicionxchofer/guardar", RENDICION.formatted(1, "100", "otro chofer", "[5, 6]"));
+            Respuesta r = post("/rendiciones", RENDICION.formatted(1, "100", "otro chofer", "[10, 6]"));
 
-            assertThat(r.estado()).isEqualTo(500);
+            assertThat(r.estado()).isEqualTo(400);
             assertThat(rendiciones()).isEqualTo(1);
             assertThat(viajesDeLaRendicion(1)).containsExactly(1L, 2L, 4L);
-            assertThat(contar("SELECT COUNT(*) FROM RENDICIONXVIAJES WHERE VIAJE = 5")).isZero();
+            assertThat(contar("SELECT COUNT(*) FROM RENDICIONXVIAJES WHERE VIAJE = 10")).isZero();
         }
 
+        /** Antes respondía 500; desde el paso 4a, 400. */
         @Test
         void p21_viajeYaRendido() {
-            Respuesta r = post("/rendicionxchofer/guardar", RENDICION.formatted(1, "100", "ya rendido", "[2]"));
+            Respuesta r = post("/rendiciones", RENDICION.formatted(1, "100", "ya rendido", "[2]"));
 
-            assertThat(r.estado()).isEqualTo(500);
+            assertThat(r.estado()).isEqualTo(400);
             assertThat(rendiciones()).isEqualTo(1);
         }
 
         /** Antes respondía 500; desde la Fase 2, paso 3, 400 con el viaje que falta. */
         @Test
         void p22_viajeInexistente() {
-            Respuesta r = post("/rendicionxchofer/guardar", RENDICION.formatted(1, "100", "inexistente", "[9999]"));
+            Respuesta r = post("/rendiciones", RENDICION.formatted(1, "100", "inexistente", "[9999]"));
 
             assertThat(r.estado()).isEqualTo(400);
             assertThat(rendiciones()).isEqualTo(1);
         }
 
-        /** Comportamiento actual incorrecto: el total llega del pedido (P2). Los viajes suman 2750. */
+        /** Antes guardaba el total del pedido (P2); desde el paso 4a lo calcula el sistema: -95 - 420. */
         @Test
-        void p23_validaConTotalArbitrario() {
-            Respuesta r = post("/rendicionxchofer/guardar", RENDICION.formatted(1, "1", "total arbitrario", "[5, 10]"));
+        void p23_elTotalDelPedidoNoCuenta() {
+            Respuesta r = post("/rendiciones", RENDICION.formatted(1, "1", "total arbitrario", "[10, 13]"));
 
-            assertThat(r).isEqualTo(new Respuesta(200, "true"));
+            assertThat(r.estado()).isEqualTo(201);
             assertThat(rendiciones()).isEqualTo(2);
-            assertThat(viajesDeLaRendicion(2)).containsExactly(5L, 10L);
+            assertThat(viajesDeLaRendicion(2)).containsExactly(10L, 13L);
             assertThat(jdbc.queryForObject(
                     "SELECT TOTALRENDIDO FROM RENDICIONESXCHOFER WHERE IDRENDICION = 2", BigDecimal.class))
-                    .isEqualByComparingTo("1.00");
+                    .isEqualByComparingTo("-515");
         }
 
-        /** Comportamiento actual incorrecto: rinde un viaje CANCELADO (P3). */
+        /** Antes rendía un viaje CANCELADO (P3); desde el paso 4a, 400. */
         @Test
         void p24_viajeCancelado() {
-            Respuesta r = post("/rendicionxchofer/guardar", RENDICION.formatted(3, "500.75", "viaje cancelado", "[3]"));
+            Respuesta r = post("/rendiciones", RENDICION.formatted(3, "500.75", "viaje cancelado", "[3]"));
 
-            assertThat(r).isEqualTo(new Respuesta(200, "true"));
-            assertThat(viajesDeLaRendicion(2)).containsExactly(3L);
+            assertThat(r.estado()).isEqualTo(400);
+            assertThat(rendiciones()).isEqualTo(1);
         }
     }
 

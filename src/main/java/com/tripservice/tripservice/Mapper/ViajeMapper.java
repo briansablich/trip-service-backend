@@ -38,8 +38,21 @@ public interface ViajeMapper {
         });
     }
 
-    @Mapping(target = "rendido", expression = "java(viaje.getRendicionxviaje() != null)")
+    @Mapping(target = "rendido", expression = "java(estaRendido(viaje))")
     ViajeDto toDto(Viaje viaje);
+
+    /** Rendido: todos los choferes de sus tramos ya rindieron su parte (D36). */
+    default boolean estaRendido(Viaje viaje) {
+        java.util.Set<Integer> choferes = viaje.getTramos().stream()
+                .filter(t -> t.getChofer() != null)
+                .map(t -> t.getChofer().getId())
+                .collect(java.util.stream.Collectors.toSet());
+        java.util.Set<Integer> rendidos = viaje.getRendiciones().stream()
+                .filter(r -> r.esVigente())
+                .map(r -> r.getId().getChofer())
+                .collect(java.util.stream.Collectors.toSet());
+        return !choferes.isEmpty() && rendidos.containsAll(choferes);
+    }
 
     @Mapping(target = "orden", source = "id.orden")
     TramoDto toDto(Tramo tramo);

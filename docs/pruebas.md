@@ -35,9 +35,12 @@ de mergear.
 | `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. Sin la 28 y la 29: el borrado de viajes ya no existe (la 27 prueba que la ruta no está). |
 | `OrdenListadosTests` | Orden estable de `/viaje/findpage`, rendiciones y `viajesIds`. |
 | `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2), hoy corregidos. |
+| `SaldoYRendicionTests` | Saldo calculado y rendición (D35, D36): los tres ejemplos de `dominio.md`, viaje compartido cobrado por un chofer o por la agencia, comisión repartida, estados que entran, viajes incompletos, total calculado, autor y forma de pago, rendición sin viajes, cada chofer rinde su parte, errores y permisos. |
+| `MovimientosYAnulacionTests` | Movimientos manuales y anulación (D38): saldo inicial, pago a cuenta y ajuste de un viaje, validaciones, rendición con viajes y movimientos o solo movimientos, anular (vuelven viajes y movimientos, se puede volver a rendir, nada se borra), errores, otra agencia y permisos. |
+| `MigracionRendicionesTests` | V10 sobre una base con una rendición (en una base aparte del mismo contenedor): chofer de cada fila rendida, otro chofer del mismo viaje, rendiciones anteriores sin autor y sin `CHOFERES.SALDO`. |
 | `ViajeTramosTests` | Tramos del viaje (D34): alta sin tramos, un tramo con todo (ejemplo 1 de `dominio.md`), viaje compartido con la comisión del que factura o repartida a mano (ejemplo 2), partes que no suman, orden, tilde "pagado", edición, lo que ve el chofer y la rendición de un viaje compartido. |
 | `MigracionTramosTests` | V9 sobre una base con viajes (en una base aparte del mismo contenedor): un tramo por viaje con su chofer, importe y comisión, y `VIAJES.CHOFER` quitado. |
-| `ViajeFacturaCobroTests` | Factura y cobro del viaje: combinaciones permitidas, chofer que emite o cobra, la combinación prohibida, comisión entre 0 y el importe (ejemplo 1 de `dominio.md`) y "rendido" que sale de las rendiciones (D33). |
+| `ViajeFacturaCobroTests` | Factura y cobro del viaje: combinaciones permitidas, chofer que emite o cobra, la combinación prohibida, comisión entre 0 y el importe (ejemplo 1 de `dominio.md`) y "rendido" que sale de las rendiciones (D33). Quién cobra antes del cobro (D35). |
 | `ViajeDatosTests` | Alta rápida, datos mínimos (zona o dirección), direcciones del viaje y pagador (D32), filtros por día y viajes de una empresa por su pagador, y todo en horario de Argentina: `NOW()`, fechas de creación, sesiones y vencimientos de los tokens (D31). |
 | `FichasTests` | Persona y domicilio de cada ficha (A3), persona de la agencia del token y DNI único por agencia (D30), y que un viaje no muestre teléfono, DNI ni email (S5). |
 | `ErroresTests` | Formato `ProblemDetail` y códigos 400, 404, 405 y 500 (el 500, llamando al manejador directamente). |
@@ -99,8 +102,6 @@ cambio de comportamiento.
 | `p03_domicilioSinProvincia` | 500 en vez de 400 (ya no queda la persona suelta) | E1 |
 | `p08_mismoClienteRepetido` | 500 en vez de 409 (ya no queda el domicilio suelto) | E1 |
 | `p12_mismaEmpresaRepetida` | Se duplica la empresa con el mismo CUIT | E5 |
-| `p23_validaConTotalArbitrario` | El total llega del pedido | P2 |
-| `p24_viajeCancelado` | Rinde un viaje cancelado | P3 |
 
 ## Agregar un test
 

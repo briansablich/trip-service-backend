@@ -84,7 +84,10 @@ class PermisosTests extends PruebaApi {
                 e("GET", "/rendicionxchofer/findpage", "/rendicionxchofer/findpage", SI, SI, NO),
                 e("GET", "/rendicionxchofer/getporid/{idrendicion}", "/rendicionxchofer/getporid/1", SI, SI, SI),
                 e("GET", "/rendicionxchofer/getpagexchofer/{id}", "/rendicionxchofer/getpagexchofer/1", SI, SI, SI),
-                e("POST", "/rendicionxchofer/guardar", "/rendicionxchofer/guardar", SI, NO, NO),
+                e("POST", "/rendiciones", "/rendiciones", SI, NO, NO),
+                e("GET", "/choferes/{id}/saldo", "/choferes/1/saldo", SI, SI, SI),
+                e("PUT", "/rendiciones/{id}/estado", "/rendiciones/1/estado", SI, NO, NO),
+                e("POST", "/choferes/{id}/movimientos", "/choferes/1/movimientos", SI, NO, NO),
                 // Usuarios (el resto, en SeguridadTests)
                 e("POST", "/usuario/registrar", "/usuario/registrar", SI, NO, NO),
                 // Miembros de la agencia (A17, D28): solo el dueño
@@ -184,8 +187,8 @@ class PermisosTests extends PruebaApi {
         void elAdminVePeroNoCreaRendiciones() {
             token = tokenDe(ADMIN_1);
             assertThat(get("/rendicionxchofer/getporid/1").estado()).isEqualTo(200);
-            assertThat(post("/rendicionxchofer/guardar", """
-                    {"chofer": {"id": 1}, "totalrendido": 100, "observaciones": "x", "viajesIds": [5]}""")
+            assertThat(post("/rendiciones", """
+                    {"chofer": {"id": 1}, "observaciones": "x", "viajes": [10]}""")
                     .estado()).isEqualTo(403);
             assertThat(contar("SELECT COUNT(*) FROM RENDICIONESXCHOFER")).isEqualTo(1);
         }

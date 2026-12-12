@@ -61,7 +61,7 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
                  "vehiculo": {"id": 1},
                  "domicilio": {"direccion": "Calle Prueba 3", "localidad": "CABA",
                                "idsistema": {"id": 1}, "provincia": {"id": 1}},
-                 "saldo": 0, "estado": true, "idsistema": {"id": 1}}""");
+                 "estado": true, "idsistema": {"id": 1}}""");
 
         assertThat(r).isEqualTo(new Respuesta(200, "true"));
         assertThat(contar("SELECT COUNT(*) FROM CHOFERES")).isEqualTo(4);

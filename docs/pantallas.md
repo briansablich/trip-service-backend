@@ -1,7 +1,8 @@
 # Pantallas
 
 Qué pantallas tiene el sistema y qué muestra cada una. Es la base para el diseño y el
-frontend. Las reglas de negocio están en `docs/dominio.md`. El borrador anterior está
+frontend. Lo que el frontend tiene que respetar y no se ve en la API está en "Notas
+para el front", al final; se completa en cada paso. Las reglas de negocio están en `docs/dominio.md`. El borrador anterior está
 en `docs/pantallas/boceto-pantallas.xlsx` (reemplazado por este documento).
 
 ## Principios
@@ -91,6 +92,147 @@ a futuro).
 | Hoy | Un día por vez | Hoy y mañana lado a lado |
 | Rendiciones | Paso a paso | Todo en una vista |
 | Botón + Viaje | Flotante | En la barra superior |
+
+## Notas para el front
+
+Reglas que salen de los pasos del backend y que las pantallas tienen que respetar. La
+API las controla igual (responde 400 con el motivo), pero el formulario debería evitar
+el error antes de mandar. Se agregan en cada paso; la decisión de cada una está en
+`docs/decisiones.md`.
+
+### Errores de la API
+- Todos los errores llegan con el mismo formato (RFC 9457): `title`, `status`,
+  `detail` e `instance`. El `detail` está en español y pensado para mostrarse al usuario
+  tal cual (por ejemplo, "Faltan datos del viaje: fecha, horaBusqueda."). Conviene un
+  solo componente de aviso para todos.
+- 400: dato inválido; el `detail` dice qué corregir. 409: conflicto (por ejemplo, un DNI
+  que ya existe en la agencia, D30). 401: sin sesión o vencida: volver al ingreso.
+  403: el rol no puede hacer eso: no ofrecer la acción en vez de mostrar el error.
+- 404 también cuando el dato es de otra agencia o de otro chofer: no hay que
+  distinguirlo de "no existe".
+- Un 500 no trae detalles: mensaje genérico y reintentar.
+
+### Observaciones de diseño
+- Los campos de texto con valores fijos (tipo de viaje, medio de pago, quién emite,
+  quién cobró) son selectores, nunca texto libre: la API rechaza otros valores.
+- Como al editar se manda el viaje completo, el formulario tiene que partir del viaje
+  leído y devolverlo entero; si no, se pierden tramos o direcciones.
+- Las respuestas del chofer traen campos vacíos a propósito (importe total, partes de
+  otros): reutilizar la misma tarjeta del viaje para el chofer, pero ocultando lo vacío.
+
+### Fechas y horas (D31)
+- Todo en horario de Argentina. El día del viaje (`fecha`) y las horas
+  (`horaBusqueda`, `horaLlegada`) llegan sin huso: se muestran tal cual, sin convertir.
+- Los instantes (creación, vencimiento de los tokens) llegan con huso
+  (`2026-06-15T12:30:00-03:00`).
+
+### Alta y edición del viaje (A1, A4; D32)
+- Obligatorios: pasajero, pagador, día, hora de búsqueda, y para el origen y el destino
+  la zona **o** la dirección (no las dos). El resto (importe, comisión, medio de pago,
+  tipo, tramos, hora de llegada) se completa después.
+- Pagador: una empresa **o** un cliente, nunca los dos. Conviene proponer la empresa
+  del pasajero, o el pasajero si es particular, y dejar cambiarlo.
+- Direcciones del viaje: la de orden 1 es el origen, la de orden más alto el destino y
+  las del medio, paradas. Al editar se mandan todas: las que faltan se borran.
+- Por ahora solo se elige una dirección ya guardada; escribir una nueva en el alta está
+  pendiente (ver `pendientes.md`). El alta rápida tiene que ser flexible: es la pantalla
+  más usada en los momentos de mucha demanda.
+- Valores fijos: tipo `RESERVA` o `DE_MOMENTO`; medio de pago `EFECTIVO`,
+  `TRANSFERENCIA`, `TARJETA` o `CUENTA_CORRIENTE`.
+- Sin estado, el viaje empieza `SIN_ASIGNAR`. Las transiciones entre estados se definen
+  en la Fase 3.5.
+- Editar manda el viaje completo (también tramos y direcciones), no solo lo que cambió.
+
+### Factura y cobro (A3, A8; D33)
+- Sin "lleva factura", los campos de número, emisor y "hecha" se ocultan o se vacían.
+- El número de factura es texto libre; casi siempre se escriben los últimos 3 dígitos.
+- Emisor y quien cobró: la agencia o un chofer. Si es un chofer, se elige entre los
+  choferes de los tramos del viaje; si es la agencia, no se elige chofer.
+- **Si factura la agencia, no puede cobrar un chofer:** esa opción no se ofrece.
+- **Quién cobra** y **cobrado** son dos cosas (D35). Quién cobra se puede elegir siempre,
+  antes del cobro; vacío quiere decir "el que factura" y conviene mostrarlo así ("Cobra:
+  el que factura (Juan Pérez)"). Cobrado es el tilde con su fecha; sin el tilde no se
+  pide fecha. La fecha de cobro puede faltar.
+- Comisión entre 0 y el importe del viaje. La sugerencia del 20 % es solo del front.
+- `rendido` solo se muestra (sale de las rendiciones): no se edita. Un viaje rendido se
+  muestra bloqueado.
+
+### Tramos (A3, A4, C2; D34)
+- El viaje ya no tiene `chofer`: cada tramo tiene el suyo. La tarjeta muestra el chofer
+  de cada tramo (o "sin asignar").
+- Un viaje sin tramos se guarda con uno sin chofer. Lo normal es un tramo; "Más datos"
+  permite agregar vuelta o parada previa.
+- Los tramos van numerados desde 1, sin saltos. Sin zonas propias, se muestran las del
+  viaje.
+- Con un solo tramo no se pide su importe ni su comisión: lleva los del viaje.
+- Con varios: las partes tienen que sumar el importe del viaje cuando están todas.
+  Conviene mostrar cuánto falta repartir.
+- Comisión con varios tramos: si no se toca, la asume el tramo del chofer que factura.
+  Se puede repartir a mano; entonces la suma tiene que dar la comisión del viaje (los
+  que quedan vacíos valen 0).
+- Tilde **"pagado"** por tramo: solo se ofrece si el viaje lo cobró un chofer y en los
+  tramos de los **otros** choferes. Lo marca el dueño o el admin.
+
+### Saldo del chofer (A9, A10, C4; D36)
+- `GET /choferes/{id}/saldo` trae el saldo y la lista de viajes pendientes de rendir con
+  lo que cada uno suma o resta. La ficha del chofer ya no trae `saldo`.
+- También trae `movimientos`: los manuales sin rendir (saldo inicial, pago a cuenta,
+  ajuste), que suman al saldo. Mostrarlos junto a los viajes, con tipo, fecha, motivo y,
+  si hay, el viaje.
+- Positivo: la agencia le debe al chofer. Negativo: el chofer le debe a la agencia.
+  Conviene decirlo con palabras ("La agencia le debe $ 23.500" / "Debe a la agencia
+  $ 30.200") además del signo y el color.
+- `cobra` de cada viaje, visto desde ese chofer: `AGENCIA`, `EL_CHOFER` u `OTRO_CHOFER`
+  (en ese caso el importe es 0: se arreglan entre choferes).
+- Un viaje con `falta` (quién cobra, el importe o la comisión de su tramo) no suma al
+  saldo: mostrarlo marcado, con lo que falta y un acceso a editar el viaje.
+- Solo entran viajes finalizados o cancelados con costo; los demás no aparecen.
+- El chofer ve solo su saldo. La lista de choferes con saldo (A9) todavía no existe: se
+  pide de a uno.
+
+### Rendiciones (A11 a A13, C5; D36)
+- Nueva rendición: **solo el dueño**; al admin no se le ofrece. Partir del saldo del
+  chofer: se eligen viajes de sus pendientes. Los que tienen `falta` no se pueden elegir.
+- El total lo calcula el sistema: el front puede mostrar la suma de lo elegido como
+  adelanto, pero el que vale es el de la respuesta. Total negativo: el chofer le paga a
+  la agencia; positivo: la agencia le paga al chofer.
+- Se pide la forma de pago (efectivo o transferencia; puede quedar vacía, por ejemplo con
+  total 0) y observaciones. Una rendición sin viajes es válida (para compensar).
+- `POST /rendiciones` responde 201 con la rendición creada (id, fecha, total, autor,
+  viajes). Si un viaje no se puede rendir, 400 con el motivo y no se guarda nada.
+- El detalle muestra fecha, autor (email), forma de pago y total. Las rendiciones
+  anteriores al sistema nuevo no tienen autor ni forma de pago.
+- En un viaje compartido cada chofer rinde su parte: el viaje figura `rendido` recién
+  cuando rindieron todos; al chofer se le muestra rendido cuando rindió la suya.
+- La ruta vieja `/rendicionxchofer/guardar` ya no existe; las consultas
+  `/rendicionxchofer/...` siguen hasta renombrarlas (D29).
+- La rendición también puede llevar movimientos manuales (`movimientos`: sus ids), por
+  ejemplo un pago a cuenta para compensar.
+
+### Movimientos manuales y anulación (A10, A12, A13; D38)
+- Cargar un movimiento: **solo el dueño**, desde el detalle del chofer o su saldo. Tipo
+  (selector: saldo inicial, pago a cuenta, ajuste), importe, motivo obligatorio, fecha
+  (hoy por defecto) y, opcional, un viaje del chofer.
+- El signo es el del saldo, y es fácil confundirlo: mejor pedir la dirección con palabras
+  ("La agencia le paga / El chofer paga") y mandar el importe con el signo que
+  corresponde. Un pago a cuenta de la agencia al chofer es negativo.
+- Un movimiento no se edita ni se borra: para corregirlo se carga otro. Conviene que la
+  pantalla lo diga antes de confirmar.
+- Anular una rendición: **solo el dueño**, desde su detalle, con motivo obligatorio y una
+  confirmación. `PUT /rendiciones/{id}/estado` con `{"estado": "ANULADA", "motivo"}`.
+  Sus viajes y movimientos vuelven a pendientes y el saldo cambia: avisarlo.
+- Una rendición anulada se sigue mostrando, marcada como anulada, con fecha, autor y
+  motivo de la anulación. No se puede anular dos veces ni volver a vigente.
+
+### Lo que ve el chofer (C1 a C3; D34, D37)
+- Ve los viajes en que tiene algún tramo, también los compartidos.
+- Si cobra la agencia, en sus tramos ve lo que le corresponde (ya sin comisión) y la
+  comisión en 0, como en el cuaderno (D37). Si cobra él, ve su parte y la comisión.
+- No recibe el importe total del viaje (llega vacío). La comisión que recibe es la
+  suya: la de sus tramos, o 0.
+- De los tramos de otros choferes solo recibe el orden, el nombre del chofer y las
+  zonas; importe, comisión y "pagado" llegan vacíos. La pantalla no tiene que mostrar
+  esos campos vacíos como "0".
 
 ## Pendiente de definir
 

@@ -56,11 +56,11 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | V14 | Baja | Tipo de viaje y medio de pago como texto libre y obligatorio (resuelto) | 3.3 |
 | V15 | Baja | Orden no estable en `/viaje/findpage` (resuelto) | 1 |
 | V16 | Media | Crear un viaje sin `domiciliosxviajes` falla (resuelto) | 3.3 |
-| P1 | Alta | El saldo del chofer se guarda y llega del pedido | 3.4 |
-| P2 | Alta | El total de la rendición llega del pedido | 3.4 |
-| P3 | Alta | La rendición no valida estado ni cobro del viaje | 3.4 |
-| P4 | Media | La rendición no guarda autor y devuelve la fecha vacía | 3.4 |
-| P5 | Media | Clave de `RENDICIONXVIAJES` incompatible con tramos | 3.4 |
+| P1 | Alta | El saldo del chofer se guarda y llega del pedido (resuelto) | 3.4 |
+| P2 | Alta | El total de la rendición llega del pedido (resuelto) | 3.4 |
+| P3 | Alta | La rendición no valida estado ni cobro del viaje (resuelto) | 3.4 |
+| P4 | Media | La rendición no guarda autor y devuelve la fecha vacía (resuelto) | 3.4 |
+| P5 | Media | Clave de `RENDICIONXVIAJES` incompatible con tramos (resuelto) | 3.4 |
 | P6 | Media | Comisión sin validación (resuelto) | 3.3 |
 | P7 | Baja | Orden no estable de rendiciones y `viajesIds` (resuelto) | 1 |
 | B1 | Media | Cambiar estado responde `true` aunque falle | 2 |
@@ -393,7 +393,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 
 ## Plata: saldo, comisión y rendiciones
 
-### P1. El saldo del chofer se guarda y llega del pedido — Alta
+### P1. El saldo del chofer se guarda y llega del pedido — Alta (resuelto)
+- **Resuelto (Fase 3, paso 4a):** D36. Tests: `SaldoYRendicionTests`, `MigracionRendicionesTests`.
 - **Evidencia:** `CHOFERES.SALDO` (`db/01-schema.sql:74`), `Entity/Chofer.java:34-36`,
   `Dto/ChoferDto.java:24`: el alta y la edición de chofer aceptan cualquier saldo.
   Además la entidad declara default `0` y el SQL no tiene default.
@@ -401,14 +402,16 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   llega del pedido (D8, `dominio.md:169-170,200-205`).
 - **Decisión:** Q12 (saldo inicial al pasar del cuaderno al sistema).
 
-### P2. El total de la rendición llega del pedido — Alta
+### P2. El total de la rendición llega del pedido — Alta (resuelto)
+- **Resuelto (Fase 3, paso 4a):** D36. Tests: `SaldoYRendicionTests`, `MigracionRendicionesTests`.
 - **Evidencia:** `Service/Rendicion/RendicionService.java:50` mapea `totalrendido` desde
   `Dto/RendicionesxchoferDto.java:26`. La prueba 23 de `docs/pruebas.md` guarda 1,00
   con viajes que suman 2750.
 - **Dominio:** el total lo calcula el sistema (`dominio.md:192`, D8).
 - **Decisión:** ninguna nueva (Fase 3.4, con los tres ejemplos como tests).
 
-### P3. La rendición no valida estado ni cobro del viaje — Alta
+### P3. La rendición no valida estado ni cobro del viaje — Alta (resuelto)
+- **Resuelto (Fase 3, paso 4a):** D36. Tests: `SaldoYRendicionTests`, `MigracionRendicionesTests`.
 - **Evidencia:** `Service/Rendicion/RendicionService.java:59-80` solo valida que el viaje
   exista y sea del chofer. Rinde viajes cancelados (prueba 24) y viajes sin cobrar. Una
   rendición sin viajes también se acepta; con `viajesIds` nulo da error 500.
@@ -417,7 +420,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   primaria de `RENDICIONXVIAJES`.
 - **Decisión:** Q13, Q14 y Q15.
 
-### P4. La rendición no guarda autor y devuelve la fecha vacía — Media
+### P4. La rendición no guarda autor y devuelve la fecha vacía — Media (resuelto)
+- **Resuelto (Fase 3, paso 4a):** D36. Tests: `SaldoYRendicionTests`, `MigracionRendicionesTests`.
 - **Evidencia:** `RENDICIONESXCHOFER` no tiene autor (`db/01-schema.sql:149-158`).
   `RendicionesxchoferDto.fecharendicion` (`Dto/RendicionesxchoferDto.java:25`) no
   corresponde a ningún campo de la entidad (que usa `fechaHoraCreacion`), así que la API
@@ -426,7 +430,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   efectivo o por transferencia (`dominio.md:189-190`, `pantallas.md` A12).
 - **Decisión:** ninguna nueva (Fase 3.4).
 
-### P5. Clave de `RENDICIONXVIAJES` incompatible con tramos — Media
+### P5. Clave de `RENDICIONXVIAJES` incompatible con tramos — Media (resuelto)
+- **Resuelto (Fase 3, paso 4a):** D36. Tests: `SaldoYRendicionTests`, `MigracionRendicionesTests`.
 - **Evidencia:** la clave primaria es solo `VIAJE` (`db/01-schema.sql:165`). En un viaje
   compartido entre dos choferes, la rendición de uno bloquearía la del otro.
 - **Dominio:** la rendición es de un chofer; los tramos pueden tener choferes distintos
@@ -558,12 +563,15 @@ clientes de la Fase 4.
 
 Q3. El dueño también hace viajes: ¿tiene ficha de chofer, saldo y rendiciones como
 cualquiera, o sus viajes no generan saldo?
+**Respuesta (D36):** sus viajes generan saldo como los de cualquiera; marcarlos rendidos como formalidad queda pendiente.
 
 Q4. ¿El admin puede hacer rendiciones? ¿Un admin que es chofer puede hacer la suya?
 (**ABIERTO** en `dominio.md:57,74,198`.)
+**Respuesta (D36):** por ahora no, tampoco la suya; se revisa después del MVP.
 
 Q5. Con tramos: ¿un viaje está "rendido" cuando se rindió el tramo de un chofer, o
 cuando se rindieron todos? Define qué se bloquea para editar.
+**Respuesta (D36):** cada chofer rinde su parte; el viaje figura rendido cuando rindieron todos.
 
 Q6. Si cobra la agencia en un viaje compartido, ¿cómo se reparte la comisión entre
 los choferes? La regla de "el que factura asume la comisión" (`dominio.md:167-168`)
@@ -592,14 +600,18 @@ transiciones, en la Fase 3.5.
 
 Q12. Al pasar del cuaderno al sistema, cada chofer tiene un saldo pendiente. ¿Se carga
 como un movimiento inicial, o se arranca con todos rendidos?
+**Respuesta (D36, D38):** se arranca en cero; si hace falta, un movimiento manual de saldo inicial.
 
 Q13. ¿Qué viajes entran en una rendición: `FINALIZADO` y `CANCELADO_CON_COSTO`
 cobrados? ¿Y un viaje cobrado por el chofer (él debe la comisión) aunque la empresa
 todavía no le haya pagado? (**ABIERTO**, `dominio.md:194-195`.)
+**Respuesta (D36):** FINALIZADO y CANCELADO_CON_COSTO; si el pagador ya pagó o no, no importa.
 
 Q14. Cómo se anula o corrige una rendición (**ABIERTO**, `dominio.md:196-197`).
+**Respuesta (D38):** no se edita: se anula con fecha, autor y motivo y lo que tenía vuelve a quedar pendiente; lo rendido no se edita (Fase 3.5).
 
 Q15. ¿Puede existir una rendición sin viajes (por ejemplo, un pago a cuenta)?
+**Respuesta (D36):** sí, para compensar.
 
 Q16. Comisión: ¿puede ser mayor que el importe del viaje? ¿Puede ser negativa?
 **Respuesta (D33):** va de 0 al importe, inclusive.

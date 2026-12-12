@@ -208,14 +208,14 @@ class ViajeTramosTests extends PruebaApi {
         @Test
         void elTramoDelQueCobroNoSeMarca() throws JSONException {
             datoInvalido(guardar(cobradoPor("\"cobrador\": \"CHOFER\", \"choferCobro\": {\"id\": 1}", true, false)),
-                    "Un tramo se marca pagado solo si el viaje lo cobró otro chofer.");
+                    "Un tramo se marca pagado solo si el viaje lo cobra otro chofer.");
         }
 
         /** Si cobró la agencia, a cada chofer se le paga en la rendición. */
         @Test
         void siCobroLaAgenciaNoSeMarca() throws JSONException {
             datoInvalido(guardar(cobradoPor("\"cobrador\": \"AGENCIA\"", false, true)),
-                    "Un tramo se marca pagado solo si el viaje lo cobró otro chofer.");
+                    "Un tramo se marca pagado solo si el viaje lo cobra otro chofer.");
         }
     }
 
@@ -250,6 +250,20 @@ class ViajeTramosTests extends PruebaApi {
             Respuesta r = get("/viaje/getporid/" + viaje);
             assertThat(r.estado()).isEqualTo(200);
             return new JSONObject(r.cuerpo());
+        }
+
+        /** D37: si cobra la agencia, ve lo que le corresponde y la comisión en 0, como en el cuaderno. */
+        @Test
+        void siCobraLaAgenciaVeSuParteNetaYComisionCero() throws JSONException {
+            guardar(MORON_CENTRO.formatted(1, 2) + ", \"cobrador\": \"AGENCIA\"");
+
+            JSONObject viaje = comoChofer1(ultimoViaje());
+
+            assertThat(decimal(viaje, "comision")).isEqualByComparingTo("0");
+            JSONObject suyo = viaje.getJSONArray("tramos").getJSONObject(0);
+            assertThat(decimal(suyo, "importe")).isEqualByComparingTo("43800");
+            assertThat(decimal(suyo, "comision")).isEqualByComparingTo("0");
+            assertThat(viaje.isNull("importe")).isTrue();
         }
 
         @Test
@@ -311,17 +325,17 @@ class ViajeTramosTests extends PruebaApi {
         }
     }
 
-    /** Mientras la rendición sea por viaje: entra un viaje en que el chofer tiene un tramo. */
+    /** La rendición acepta un viaje en que el chofer tiene un tramo (D36). */
     @Test
     void laRendicionAceptaUnViajeEnQueElChoferTieneUnTramo() {
-        guardar(MORON_CENTRO.formatted(1, 2));
+        guardar(MORON_CENTRO.formatted(1, 2) + ", \"estado\": \"FINALIZADO\"");
         long id = ultimoViaje();
 
-        Respuesta r = post("/rendicionxchofer/guardar", """
-                {"chofer": {"id": 2}, "totalrendido": 0, "observaciones": "vuelta", "viajesIds": [%d]}"""
+        Respuesta r = post("/rendiciones", """
+                {"chofer": {"id": 2}, "observaciones": "vuelta", "viajes": [%d]}"""
                 .formatted(id));
 
-        assertThat(r.estado()).isEqualTo(200);
+        assertThat(r.estado()).isEqualTo(201);
         assertThat(contar("SELECT COUNT(*) FROM RENDICIONXVIAJES WHERE VIAJE = ?", id)).isEqualTo(1);
     }
 }
