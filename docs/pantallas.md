@@ -1,7 +1,8 @@
 # Pantallas
 
 Qué pantallas tiene el sistema y qué muestra cada una. Es la base para el diseño y el
-frontend. Las reglas de negocio están en `docs/dominio.md`. El borrador anterior está
+frontend. Lo que el frontend tiene que respetar y no se ve en la API está en "Notas
+para el front", al final; se completa en cada paso. Las reglas de negocio están en `docs/dominio.md`. El borrador anterior está
 en `docs/pantallas/boceto-pantallas.xlsx` (reemplazado por este documento).
 
 ## Principios
@@ -91,6 +92,72 @@ a futuro).
 | Hoy | Un día por vez | Hoy y mañana lado a lado |
 | Rendiciones | Paso a paso | Todo en una vista |
 | Botón + Viaje | Flotante | En la barra superior |
+
+## Notas para el front
+
+Reglas que salen de los pasos del backend y que las pantallas tienen que respetar. La
+API las controla igual (responde 400 con el motivo), pero el formulario debería evitar
+el error antes de mandar. Se agregan en cada paso; la decisión de cada una está en
+`docs/decisiones.md`.
+
+### Fechas y horas (D31)
+- Todo en horario de Argentina. El día del viaje (`fecha`) y las horas
+  (`horaBusqueda`, `horaLlegada`) llegan sin huso: se muestran tal cual, sin convertir.
+- Los instantes (creación, vencimiento de los tokens) llegan con huso
+  (`2026-06-15T12:30:00-03:00`).
+
+### Alta y edición del viaje (A1, A4; D32)
+- Obligatorios: pasajero, pagador, día, hora de búsqueda, y para el origen y el destino
+  la zona **o** la dirección (no las dos). El resto (importe, comisión, medio de pago,
+  tipo, tramos, hora de llegada) se completa después.
+- Pagador: una empresa **o** un cliente, nunca los dos. Conviene proponer la empresa
+  del pasajero, o el pasajero si es particular, y dejar cambiarlo.
+- Direcciones del viaje: la de orden 1 es el origen, la de orden más alto el destino y
+  las del medio, paradas. Al editar se mandan todas: las que faltan se borran.
+- Por ahora solo se elige una dirección ya guardada; escribir una nueva en el alta está
+  pendiente (ver `pendientes.md`). El alta rápida tiene que ser flexible: es la pantalla
+  más usada en los momentos de mucha demanda.
+- Valores fijos: tipo `RESERVA` o `DE_MOMENTO`; medio de pago `EFECTIVO`,
+  `TRANSFERENCIA`, `TARJETA` o `CUENTA_CORRIENTE`.
+- Sin estado, el viaje empieza `SIN_ASIGNAR`. Las transiciones entre estados se definen
+  en la Fase 3.5.
+- Editar manda el viaje completo (también tramos y direcciones), no solo lo que cambió.
+
+### Factura y cobro (A3, A8; D33)
+- Sin "lleva factura", los campos de número, emisor y "hecha" se ocultan o se vacían.
+- El número de factura es texto libre; casi siempre se escriben los últimos 3 dígitos.
+- Emisor y quien cobró: la agencia o un chofer. Si es un chofer, se elige entre los
+  choferes de los tramos del viaje; si es la agencia, no se elige chofer.
+- **Si factura la agencia, no puede cobrar un chofer:** esa opción no se ofrece.
+- Sin "cobrado", no se piden fecha de cobro ni quién cobró. La fecha de cobro puede
+  faltar.
+- Comisión entre 0 y el importe del viaje. La sugerencia del 20 % es solo del front.
+- `rendido` solo se muestra (sale de las rendiciones): no se edita. Un viaje rendido se
+  muestra bloqueado.
+
+### Tramos (A3, A4, C2; D34)
+- El viaje ya no tiene `chofer`: cada tramo tiene el suyo. La tarjeta muestra el chofer
+  de cada tramo (o "sin asignar").
+- Un viaje sin tramos se guarda con uno sin chofer. Lo normal es un tramo; "Más datos"
+  permite agregar vuelta o parada previa.
+- Los tramos van numerados desde 1, sin saltos. Sin zonas propias, se muestran las del
+  viaje.
+- Con un solo tramo no se pide su importe ni su comisión: lleva los del viaje.
+- Con varios: las partes tienen que sumar el importe del viaje cuando están todas.
+  Conviene mostrar cuánto falta repartir.
+- Comisión con varios tramos: si no se toca, la asume el tramo del chofer que factura.
+  Se puede repartir a mano; entonces la suma tiene que dar la comisión del viaje (los
+  que quedan vacíos valen 0).
+- Tilde **"pagado"** por tramo: solo se ofrece si el viaje lo cobró un chofer y en los
+  tramos de los **otros** choferes. Lo marca el dueño o el admin.
+
+### Lo que ve el chofer (C1 a C3; D34)
+- Ve los viajes en que tiene algún tramo, también los compartidos.
+- No recibe el importe total del viaje (llega vacío). La comisión que recibe es la
+  suya: la de sus tramos, o 0.
+- De los tramos de otros choferes solo recibe el orden, el nombre del chofer y las
+  zonas; importe, comisión y "pagado" llegan vacíos. La pantalla no tiene que mostrar
+  esos campos vacíos como "0".
 
 ## Pendiente de definir
 
