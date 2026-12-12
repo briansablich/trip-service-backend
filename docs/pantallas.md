@@ -100,6 +100,26 @@ API las controla igual (responde 400 con el motivo), pero el formulario debería
 el error antes de mandar. Se agregan en cada paso; la decisión de cada una está en
 `docs/decisiones.md`.
 
+### Errores de la API
+- Todos los errores llegan con el mismo formato (RFC 9457): `title`, `status`,
+  `detail` e `instance`. El `detail` está en español y pensado para mostrarse al usuario
+  tal cual (por ejemplo, "Faltan datos del viaje: fecha, horaBusqueda."). Conviene un
+  solo componente de aviso para todos.
+- 400: dato inválido; el `detail` dice qué corregir. 409: conflicto (por ejemplo, un DNI
+  que ya existe en la agencia, D30). 401: sin sesión o vencida: volver al ingreso.
+  403: el rol no puede hacer eso: no ofrecer la acción en vez de mostrar el error.
+- 404 también cuando el dato es de otra agencia o de otro chofer: no hay que
+  distinguirlo de "no existe".
+- Un 500 no trae detalles: mensaje genérico y reintentar.
+
+### Observaciones de diseño
+- Los campos de texto con valores fijos (tipo de viaje, medio de pago, quién emite,
+  quién cobró) son selectores, nunca texto libre: la API rechaza otros valores.
+- Como al editar se manda el viaje completo, el formulario tiene que partir del viaje
+  leído y devolverlo entero; si no, se pierden tramos o direcciones.
+- Las respuestas del chofer traen campos vacíos a propósito (importe total, partes de
+  otros): reutilizar la misma tarjeta del viaje para el chofer, pero ocultando lo vacío.
+
 ### Fechas y horas (D31)
 - Todo en horario de Argentina. El día del viaje (`fecha`) y las horas
   (`horaBusqueda`, `horaLlegada`) llegan sin huso: se muestran tal cual, sin convertir.
