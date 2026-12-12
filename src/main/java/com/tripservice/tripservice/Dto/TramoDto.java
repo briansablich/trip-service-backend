@@ -22,6 +22,8 @@ import java.math.BigDecimal;
 public class TramoDto implements Serializable {
     private Short orden;
     private ChoferResumenDto chofer;
+    /** El nombre de un chofer que no está en el sistema, en vez de {@code chofer} (D39). */
+    private String choferSinAlta;
     private String zonaOrigen;
     private String zonaDestino;
     private BigDecimal importe;

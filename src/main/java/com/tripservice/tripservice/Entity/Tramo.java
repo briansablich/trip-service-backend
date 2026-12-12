@@ -29,6 +29,10 @@ public class Tramo {
     @JoinColumn(name = "CHOFER")
     private Chofer chofer;
 
+    /** El nombre de un chofer que no está en el sistema, en vez de {@link #chofer} (D39). */
+    @Column(name = "CHOFERSINALTA", length = 100)
+    private String choferSinAlta;
+
     /** Vacías: las del viaje. */
     @Column(name = "ZONAORIGEN", length = 60)
     private String zonaOrigen;

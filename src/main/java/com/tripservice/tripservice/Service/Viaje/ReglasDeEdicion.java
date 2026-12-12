@@ -41,9 +41,10 @@ final class ReglasDeEdicion {
     private ReglasDeEdicion() {
     }
 
-    /** Un viaje ASIGNADO tiene chofer en algún tramo, al crearlo y al editarlo. */
+    /** Un viaje ASIGNADO tiene chofer en algún tramo, del sistema o sin alta, al crearlo y al editarlo. */
     static void verificarEstado(ViajeDto viaje) {
-        if (viaje.getEstado() == ASIGNADO && viaje.getTramos().stream().noneMatch(t -> t.getChofer() != null)) {
+        if (viaje.getEstado() == ASIGNADO && viaje.getTramos().stream()
+                .noneMatch(t -> t.getChofer() != null || t.getChoferSinAlta() != null)) {
             throw new DatoInvalidoException("Para pasar a ASIGNADO, algún tramo tiene que tener chofer.");
         }
     }
@@ -156,12 +157,12 @@ final class ReglasDeEdicion {
         return nombres.stream().filter(n -> !Objects.equals(a.get(n), d.get(n))).toList();
     }
 
-    private record Huella(Integer chofer, String zonaOrigen, String zonaDestino, BigDecimal importe,
+    private record Huella(Integer chofer, String choferSinAlta, String zonaOrigen, String zonaDestino, BigDecimal importe,
                           BigDecimal comision, Boolean pagado) {
     }
 
     private static Huella huella(TramoDto t) {
-        return new Huella(id(t.getChofer()), texto(t.getZonaOrigen()), texto(t.getZonaDestino()),
+        return new Huella(id(t.getChofer()), texto(t.getChoferSinAlta()), texto(t.getZonaOrigen()), texto(t.getZonaDestino()),
                 numero(t.getImporte()), numero(t.getComision()), Boolean.TRUE.equals(t.getPagado()));
     }
 

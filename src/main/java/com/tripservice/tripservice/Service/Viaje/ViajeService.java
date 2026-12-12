@@ -330,6 +330,15 @@ class ViajeService implements IViajeService {
         for (TramoDto tramo : tramos) {
             if (tramo.getPagado() == null) tramo.setPagado(false);
             if (tramo.getChofer() != null && tramo.getChofer().id() == null) tramo.setChofer(null);
+            // Un chofer sin alta en el sistema va por nombre, en vez de la ficha (D39).
+            tramo.setChoferSinAlta(vacio(tramo.getChoferSinAlta()) ? null : tramo.getChoferSinAlta().strip());
+            if (tramo.getChofer() != null && tramo.getChoferSinAlta() != null) {
+                throw new DatoInvalidoException("El tramo " + tramo.getOrden()
+                        + " lleva un chofer del sistema o el nombre de uno sin alta, no los dos.");
+            }
+            if (tramo.getChoferSinAlta() != null && tramo.getChoferSinAlta().length() > 100) {
+                throw new DatoInvalidoException("El nombre del chofer sin alta va hasta 100 letras.");
+            }
             if (tramo.getImporte() != null && tramo.getImporte().signum() < 0) {
                 throw new DatoInvalidoException("El importe de un tramo no puede ser negativo.");
             }
@@ -355,7 +364,8 @@ class ViajeService implements IViajeService {
         Integer cobro = choferQueCobra(viaje);
         for (TramoDto tramo : tramos) {
             Integer chofer = tramo.getChofer() == null ? null : tramo.getChofer().id();
-            if (tramo.getPagado() && (cobro == null || chofer == null || chofer.equals(cobro))) {
+            boolean tieneChofer = chofer != null || tramo.getChoferSinAlta() != null;
+            if (tramo.getPagado() && (cobro == null || !tieneChofer || cobro.equals(chofer))) {
                 throw new DatoInvalidoException(
                         "Un tramo se marca pagado solo si el viaje lo cobra otro chofer.");
             }

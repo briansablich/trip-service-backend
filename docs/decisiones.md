@@ -386,7 +386,8 @@ Fase 3, paso 5a (Q5, Q11, V2).
 - **Rutas nuevas** (D29): `POST /viajes` (201) y `PUT /viajes/{id}` (200), que devuelven
   el viaje guardado. `/viaje/guardar` sigue igual, con las mismas reglas, hasta que el
   front use las nuevas. Un error al guardar ya no responde `false`: sale como error (E1).
-- **Chofer sin alta en el sistema** (paso 5b): un tramo puede llevar solo el nombre de un
-  chofer que no está en el sistema; cuenta para `ASIGNADO`. Solo un chofer del sistema
-  puede facturar o cobrar el viaje. Si después se da de alta, sus viajes viejos se pasan
-  a mano.
+- **Chofer sin alta en el sistema** (paso 5b): un tramo lleva un chofer del sistema o el
+  nombre (`choferSinAlta`, hasta 100 letras) de uno que no está, no los dos; cuenta para
+  `ASIGNADO`. Solo un chofer del sistema puede facturar o cobrar el viaje; el sin alta no
+  tiene saldo ni rinde, y su tramo se puede marcar pagado si cobra otro chofer. Si
+  después se da de alta, sus viajes viejos se pasan a mano.

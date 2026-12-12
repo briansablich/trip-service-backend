@@ -70,7 +70,8 @@
             "comision": 300.05,
             "orden": 1,
             "zonaDestino": null,
-            "importe": 3000.5
+            "importe": 3000.5,
+            "choferSinAlta": null
           }
         ],
         "numeroFactura": "1002",
@@ -138,7 +139,8 @@
             "comision": 300.05,
             "orden": 1,
             "zonaDestino": null,
-            "importe": 2000.5
+            "importe": 2000.5,
+            "choferSinAlta": null
           }
         ],
         "numeroFactura": "1005",
@@ -202,7 +204,8 @@
             "comision": 120,
             "orden": 1,
             "zonaDestino": null,
-            "importe": 1200
+            "importe": 1200,
+            "choferSinAlta": null
           }
         ],
         "numeroFactura": "1008",
@@ -270,7 +273,8 @@
             "comision": 175,
             "orden": 1,
             "zonaDestino": null,
-            "importe": 1750
+            "importe": 1750,
+            "choferSinAlta": null
           }
         ],
         "numeroFactura": "1011",
@@ -338,7 +342,8 @@
             "comision": 220,
             "orden": 1,
             "zonaDestino": null,
-            "importe": 2200
+            "importe": 2200,
+            "choferSinAlta": null
           }
         ],
         "numeroFactura": "1014",
@@ -402,7 +407,8 @@
             "comision": 310,
             "orden": 1,
             "zonaDestino": null,
-            "importe": 3100
+            "importe": 3100,
+            "choferSinAlta": null
           }
         ],
         "numeroFactura": "1016",

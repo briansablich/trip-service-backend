@@ -40,7 +40,8 @@
         "comision": 50.08,
         "orden": 1,
         "zonaDestino": null,
-        "importe": 500.75
+        "importe": 500.75,
+        "choferSinAlta": null
       }
     ],
     "numeroFactura": null,

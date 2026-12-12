@@ -66,7 +66,7 @@
 - [ ] Lista de choferes con su saldo (pantalla A9): hoy el saldo se pide de a un chofer
   (`/choferes/{id}/saldo`). Con las listas de la Fase 4.
 - [x] Bloqueo de lo rendido y cambios de estado permitidos (D39).
-- [ ] Chofer sin alta en el sistema: nombre en el tramo (Fase 3, paso 5b).
+- [x] Chofer sin alta en el sistema: nombre en el tramo (D39).
 - [ ] Historial de cambios de los viajes (fecha, autor, qué cambió); el chofer ve el de
   sus viajes, solo de lo que puede ver (Fase 3, paso 5c).
 - [ ] El front pasa a `POST /viajes` y `PUT /viajes/{id}`; después se quita

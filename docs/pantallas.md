@@ -195,6 +195,12 @@ el error antes de mandar. Se agregan en cada paso; la decisión de cada una est�
   que quedan vacíos valen 0).
 - Tilde **"pagado"** por tramo: solo se ofrece si el viaje lo cobró un chofer y en los
   tramos de los **otros** choferes. Lo marca el dueño o el admin.
+- **Chofer sin alta** (D39): en el selector de chofer del tramo, si el nombre no está,
+  dejar escribirlo y mandarlo como `choferSinAlta` (sin `chofer`). Es clave para el
+  alta rápida: no obliga a dar de alta al chofer. Mostrarlo distinto (por ejemplo "sin
+  alta") y ofrecer cambiarlo por uno del sistema cuando exista.
+- Un chofer sin alta no factura ni cobra: no ofrecerlo en "quién factura" ni en "quién
+  cobra". Tampoco tiene saldo ni rendiciones.
 
 ### Saldo del chofer (A9, A10, C4; D36)
 - `GET /choferes/{id}/saldo` trae el saldo y la lista de viajes pendientes de rendir con
