@@ -48,6 +48,7 @@ public interface ViajeMapper {
                 .map(t -> t.getChofer().getId())
                 .collect(java.util.stream.Collectors.toSet());
         java.util.Set<Integer> rendidos = viaje.getRendiciones().stream()
+                .filter(r -> r.esVigente())
                 .map(r -> r.getId().getChofer())
                 .collect(java.util.stream.Collectors.toSet());
         return !choferes.isEmpty() && rendidos.containsAll(choferes);

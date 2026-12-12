@@ -214,8 +214,8 @@ uno de los dos:
   `CANCELADO_CON_COSTO`; si el pagador ya pagó o no, no importa (D36).
 - En un viaje compartido, cada chofer rinde su parte por separado (D36).
 - Puede no tener viajes, para compensar.
-- No se edita: se anula con fecha, autor y motivo y sus viajes vuelven a quedar
-  pendientes (paso 4b). Lo rendido no se edita (Fase 3.5).
+- No se edita: se anula con fecha, autor y motivo, y sus viajes y movimientos vuelven a
+  quedar pendientes (D38). Lo rendido no se edita (Fase 3.5).
 - La hace solo el dueño (D36).
 
 ## Saldo del chofer
@@ -228,7 +228,10 @@ uno de los dos:
   factura (D35).
 - El que cobra debe toda la comisión del viaje, aunque esté repartida entre los tramos;
   si cobra otro chofer, con la agencia no hay movimiento (D36).
-- Se calcula, no se guarda. Arranca en cero; los ajustes van como movimientos manuales.
+- Se calcula, no se guarda. Arranca en cero; el saldo del cuaderno, los pagos a cuenta y
+  los ajustes van como movimientos manuales, con motivo y autor (D38).
+- Si cobra la agencia, el chofer ve en el viaje lo que le corresponde y la comisión en 0,
+  como en el cuaderno (D37).
 - Los viajes del dueño también generan saldo.
 
 ## Avisos al cliente

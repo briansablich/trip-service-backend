@@ -38,14 +38,14 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecific
     @Query("""
             SELECT v FROM Viaje v WHERE EXISTS
             (SELECT 1 FROM Tramo t WHERE t.viaje = v AND t.chofer.id = :idChofer)
-            AND EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer)
+            AND EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer AND rv.vigente = true)
             ORDER BY v.id""")
     List<Viaje> findRendidosByChofer(@Param("idChofer") Integer idChofer);
 
     @Query("""
             SELECT v FROM Viaje v WHERE EXISTS
             (SELECT 1 FROM Tramo t WHERE t.viaje = v AND t.chofer.id = :idChofer)
-            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer)
+            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer AND rv.vigente = true)
             ORDER BY v.id""")
     List<Viaje> findSinRendirByChofer(@Param("idChofer") Integer idChofer);
 
@@ -56,7 +56,7 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long>, JpaSpecific
     @Query("""
             SELECT v FROM Viaje v WHERE v.estado IN :estados
             AND EXISTS (SELECT 1 FROM Tramo t WHERE t.viaje = v AND t.chofer.id = :idChofer)
-            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer)
+            AND NOT EXISTS (SELECT 1 FROM Rendicionxviaje rv WHERE rv.viaje = v AND rv.chofer.id = :idChofer AND rv.vigente = true)
             ORDER BY v.fecha, v.horaBusqueda, v.id""")
     List<Viaje> findPendientesDeRendir(@Param("idChofer") Integer idChofer,
                                        @Param("estados") Collection<Viaje.EstadoViaje> estados);

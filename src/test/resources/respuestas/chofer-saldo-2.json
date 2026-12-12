@@ -42,6 +42,7 @@
         "horaBusqueda": "00:00:00"
       }
     ],
-    "saldo": 2139.95
+    "saldo": 2139.95,
+    "movimientos": []
   }
 }

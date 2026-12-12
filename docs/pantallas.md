@@ -176,6 +176,9 @@ el error antes de mandar. Se agregan en cada paso; la decisión de cada una est�
 ### Saldo del chofer (A9, A10, C4; D36)
 - `GET /choferes/{id}/saldo` trae el saldo y la lista de viajes pendientes de rendir con
   lo que cada uno suma o resta. La ficha del chofer ya no trae `saldo`.
+- También trae `movimientos`: los manuales sin rendir (saldo inicial, pago a cuenta,
+  ajuste), que suman al saldo. Mostrarlos junto a los viajes, con tipo, fecha, motivo y,
+  si hay, el viaje.
 - Positivo: la agencia le debe al chofer. Negativo: el chofer le debe a la agencia.
   Conviene decirlo con palabras ("La agencia le debe $ 23.500" / "Debe a la agencia
   $ 30.200") además del signo y el color.
@@ -203,9 +206,28 @@ el error antes de mandar. Se agregan en cada paso; la decisión de cada una est�
   cuando rindieron todos; al chofer se le muestra rendido cuando rindió la suya.
 - La ruta vieja `/rendicionxchofer/guardar` ya no existe; las consultas
   `/rendicionxchofer/...` siguen hasta renombrarlas (D29).
+- La rendición también puede llevar movimientos manuales (`movimientos`: sus ids), por
+  ejemplo un pago a cuenta para compensar.
 
-### Lo que ve el chofer (C1 a C3; D34)
+### Movimientos manuales y anulación (A10, A12, A13; D38)
+- Cargar un movimiento: **solo el dueño**, desde el detalle del chofer o su saldo. Tipo
+  (selector: saldo inicial, pago a cuenta, ajuste), importe, motivo obligatorio, fecha
+  (hoy por defecto) y, opcional, un viaje del chofer.
+- El signo es el del saldo, y es fácil confundirlo: mejor pedir la dirección con palabras
+  ("La agencia le paga / El chofer paga") y mandar el importe con el signo que
+  corresponde. Un pago a cuenta de la agencia al chofer es negativo.
+- Un movimiento no se edita ni se borra: para corregirlo se carga otro. Conviene que la
+  pantalla lo diga antes de confirmar.
+- Anular una rendición: **solo el dueño**, desde su detalle, con motivo obligatorio y una
+  confirmación. `PUT /rendiciones/{id}/estado` con `{"estado": "ANULADA", "motivo"}`.
+  Sus viajes y movimientos vuelven a pendientes y el saldo cambia: avisarlo.
+- Una rendición anulada se sigue mostrando, marcada como anulada, con fecha, autor y
+  motivo de la anulación. No se puede anular dos veces ni volver a vigente.
+
+### Lo que ve el chofer (C1 a C3; D34, D37)
 - Ve los viajes en que tiene algún tramo, también los compartidos.
+- Si cobra la agencia, en sus tramos ve lo que le corresponde (ya sin comisión) y la
+  comisión en 0, como en el cuaderno (D37). Si cobra él, ve su parte y la comisión.
 - No recibe el importe total del viaje (llega vacío). La comisión que recibe es la
   suya: la de sus tramos, o 0.
 - De los tramos de otros choferes solo recibe el orden, el nombre del chofer y las

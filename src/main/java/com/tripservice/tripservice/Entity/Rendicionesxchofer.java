@@ -10,6 +10,7 @@ import org.springframework.data.annotation.CreatedDate;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -64,6 +65,31 @@ public class Rendicionesxchofer extends EntidadBase {
         EFECTIVO,
         TRANSFERENCIA
     }
+
+    /** Una rendición no se edita: se anula (D38). */
+    public enum Estado {
+        VIGENTE,
+        ANULADA
+    }
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ESTADO", nullable = false)
+    private Estado estado = Estado.VIGENTE;
+
+    @Column(name = "FECHAANULACION")
+    private LocalDateTime fechaAnulacion;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "AUTORANULACION")
+    private Usuario autorAnulacion;
+
+    @Column(name = "MOTIVOANULACION", length = 200)
+    private String motivoAnulacion;
+
+    /** Los movimientos manuales que incluyó (D38). */
+    @JsonIgnore
+    @OneToMany(mappedBy = "rendicion")
+    private Set<Movimiento> movimientos = new LinkedHashSet<>();
 
     @JsonIgnore
     @OneToMany(mappedBy = "idrendicion")

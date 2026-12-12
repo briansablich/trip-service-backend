@@ -2,6 +2,7 @@ package com.tripservice.tripservice.Mapper;
 
 import com.tripservice.tripservice.Dto.RendicionesxchoferDto;
 import com.tripservice.tripservice.Dto.UsuarioResumenDto;
+import com.tripservice.tripservice.Entity.Movimiento;
 import com.tripservice.tripservice.Entity.Rendicionesxchofer;
 import com.tripservice.tripservice.Entity.Rendicionxviaje;
 import com.tripservice.tripservice.Entity.Usuario;
@@ -21,7 +22,12 @@ public interface RendicionesxchoferMapper {
 
     @Mapping(target = "viajesIds", expression = "java(mapRendicionesToIds(rendicionesxchofer.getRendicionxviajes()))")
     @Mapping(target = "fecha", source = "fechaHoraCreacion")
+    @Mapping(target = "movimientosIds", expression = "java(idsDeMovimientos(rendicionesxchofer.getMovimientos()))")
     RendicionesxchoferDto toDto(Rendicionesxchofer rendicionesxchofer);
+
+    default List<Long> idsDeMovimientos(Set<Movimiento> movimientos) {
+        return movimientos == null ? List.of() : movimientos.stream().map(Movimiento::getId).sorted().toList();
+    }
 
     default UsuarioResumenDto autor(Usuario usuario) {
         return usuario == null ? null : new UsuarioResumenDto(usuario.getId(), usuario.getEmail());

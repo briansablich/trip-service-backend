@@ -327,8 +327,33 @@ Fase 3, paso 4a (P1 a P5; Q3, Q4, Q5, Q12, Q13, Q15). Aplica D8.
 - **Viajes del dueño** (Q3): generan saldo como los de cualquiera. Marcarlos rendidos
   como formalidad queda pendiente.
 - **Flexibilidad:** los casos que no sigan la regla se corrigen con movimientos manuales
-  (paso 4b), sin cambiar la regla.
-- Lo que sigue (paso 4b): movimientos manuales y anular una rendición. El bloqueo de lo
-  rendido es de la Fase 3.5 (Q14).
+  (D38), sin cambiar la regla.
+- Anular una rendición y los movimientos manuales: D38. El bloqueo de lo rendido es de la
+  Fase 3.5 (Q14).
 - **Migración (V10):** las filas rendidas antes quedaron con el chofer de su rendición y
   sin importe; las rendiciones anteriores, sin autor ni forma de pago.
+
+## D37. Si cobra la agencia, el chofer ve lo suyo sin comisión
+Fase 3, paso 4b. Completa D34 para la vista del chofer, como se maneja hoy en el
+cuaderno: cuando cobra la agencia, el chofer ve en sus tramos lo que le corresponde (su
+parte menos su comisión) y la comisión en 0. No ve la comisión ni el importe total. Si
+cobra él, sigue viendo su parte y la comisión que debe.
+
+## D38. Movimientos manuales y anulación de rendiciones
+Fase 3, paso 4b (Q12, Q14, Q15).
+- **Movimientos manuales** del saldo de un chofer: saldo inicial (lo del cuaderno, Q12),
+  pago a cuenta o ajuste. Llevan tipo, fecha (hoy si no se indica), importe distinto de
+  0, motivo, autor y, si corresponde, el viaje al que se refieren (con un tramo del
+  chofer). Mismo signo que el saldo: positivo, la agencia le debe al chofer; negativo, el
+  chofer le debe a la agencia. No se editan ni se borran: un error se corrige con otro
+  movimiento. Son la forma de flexibilizar los casos que no siguen la regla (D36).
+- Suman al saldo mientras no se rindan y se rinden como los viajes: la rendición puede
+  llevar viajes, movimientos o ninguno (Q15).
+- **Anular una rendición** (Q14): no se edita ni se borra. Queda `ANULADA` con fecha,
+  autor y motivo, y sus viajes y movimientos vuelven a quedar pendientes para rendirlos
+  de nuevo. La fila de cada viaje rendido se conserva (con `VIGENTE` vacío), así un viaje
+  puede estar en varias rendiciones de un chofer pero en una sola vigente. Un movimiento
+  guarda la última rendición que lo incluyó.
+- Solo el dueño carga movimientos y anula rendiciones, igual que las crea (Q4).
+- Rutas: `POST /choferes/{id}/movimientos` y `PUT /rendiciones/{id}/estado` con
+  `{"estado": "ANULADA", "motivo": ...}`. El saldo trae los movimientos pendientes.

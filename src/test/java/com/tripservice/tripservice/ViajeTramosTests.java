@@ -252,6 +252,20 @@ class ViajeTramosTests extends PruebaApi {
             return new JSONObject(r.cuerpo());
         }
 
+        /** D37: si cobra la agencia, ve lo que le corresponde y la comisión en 0, como en el cuaderno. */
+        @Test
+        void siCobraLaAgenciaVeSuParteNetaYComisionCero() throws JSONException {
+            guardar(MORON_CENTRO.formatted(1, 2) + ", \"cobrador\": \"AGENCIA\"");
+
+            JSONObject viaje = comoChofer1(ultimoViaje());
+
+            assertThat(decimal(viaje, "comision")).isEqualByComparingTo("0");
+            JSONObject suyo = viaje.getJSONArray("tramos").getJSONObject(0);
+            assertThat(decimal(suyo, "importe")).isEqualByComparingTo("43800");
+            assertThat(decimal(suyo, "comision")).isEqualByComparingTo("0");
+            assertThat(viaje.isNull("importe")).isTrue();
+        }
+
         @Test
         void siFacturaVeSuParteYTodaLaComision() throws JSONException {
             guardar(MORON_CENTRO.formatted(1, 2));

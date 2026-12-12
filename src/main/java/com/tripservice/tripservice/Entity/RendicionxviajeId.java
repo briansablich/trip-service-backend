@@ -10,7 +10,7 @@ import org.hibernate.Hibernate;
 import java.io.Serializable;
 import java.util.Objects;
 
-/** Un viaje se rinde una vez por cada chofer que tiene un tramo (D36, P5). */
+/** Un viaje se rinde una vez por cada chofer que tiene un tramo (D36, P5), en una sola rendición vigente (D38). */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,9 +24,14 @@ public class RendicionxviajeId implements Serializable {
     @Column(name = "CHOFER", nullable = false)
     private Integer chofer;
 
-    public RendicionxviajeId(Long viaje, Integer chofer) {
+    /** Con las anuladas, un viaje puede estar en varias rendiciones del chofer (D38). */
+    @Column(name = "IDRENDICION", nullable = false)
+    private Long rendicion;
+
+    public RendicionxviajeId(Long viaje, Integer chofer, Long rendicion) {
         this.viaje = viaje;
         this.chofer = chofer;
+        this.rendicion = rendicion;
     }
 
     @Override
@@ -34,11 +39,12 @@ public class RendicionxviajeId implements Serializable {
         if (this == o) return true;
         if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
         RendicionxviajeId otro = (RendicionxviajeId) o;
-        return Objects.equals(viaje, otro.viaje) && Objects.equals(chofer, otro.chofer);
+        return Objects.equals(viaje, otro.viaje) && Objects.equals(chofer, otro.chofer)
+                && Objects.equals(rendicion, otro.rendicion);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(viaje, chofer);
+        return Objects.hash(viaje, chofer, rendicion);
     }
 }

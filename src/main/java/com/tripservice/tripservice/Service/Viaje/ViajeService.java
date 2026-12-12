@@ -379,16 +379,27 @@ class ViajeService implements IViajeService {
     /**
      * El viaje para la respuesta. Al chofer no se le muestra el importe del viaje ni el
      * importe y la comisión de los tramos de otros; la comisión del viaje es la de sus tramos,
-     * 0 si no le toca nada (D34).
+     * 0 si no le toca nada (D34). Si cobra la agencia, ve en sus tramos lo que le corresponde
+     * y la comisión en 0, como en el cuaderno (D37).
      */
     private ViajeDto aDto(Viaje viaje) {
         ViajeDto dto = viajeMapper.toDto(viaje);
         if (!permisos.esChofer()) return dto;
         Integer ficha = permisos.fichaDelChofer();
+        // Si cobra la agencia, el chofer ve lo que le corresponde, ya sin comisión (D37).
+        Viaje.Parte cobra = viaje.getCobrador() != null ? viaje.getCobrador() : viaje.getEmisorFactura();
+        boolean cobraLaAgencia = cobra == Viaje.Parte.AGENCIA;
         BigDecimal suya = BigDecimal.ZERO;
         for (TramoDto tramo : dto.getTramos()) {
             if (tramo.getChofer() != null && tramo.getChofer().id().equals(ficha)) {
-                if (tramo.getComision() != null) suya = suya.add(tramo.getComision());
+                if (cobraLaAgencia) {
+                    if (tramo.getImporte() != null && tramo.getComision() != null) {
+                        tramo.setImporte(tramo.getImporte().subtract(tramo.getComision()));
+                    }
+                    tramo.setComision(BigDecimal.ZERO);
+                } else if (tramo.getComision() != null) {
+                    suya = suya.add(tramo.getComision());
+                }
             } else {
                 tramo.setImporte(null).setComision(null).setPagado(null);
             }
@@ -396,7 +407,8 @@ class ViajeService implements IViajeService {
         dto.setImporte(null);
         dto.setComision(suya);
         // Para el chofer, rendido es que ya rindió su parte (D36).
-        dto.setRendido(viaje.getRendiciones().stream().anyMatch(r -> ficha.equals(r.getId().getChofer())));
+        dto.setRendido(viaje.getRendiciones().stream()
+                .anyMatch(r -> r.esVigente() && ficha.equals(r.getId().getChofer())));
         return dto;
     }
 

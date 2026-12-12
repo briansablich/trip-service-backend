@@ -28,9 +28,18 @@ public class Rendicionxviaje {
     @JoinColumn(name = "CHOFER", nullable = false)
     private Chofer chofer;
 
+    @MapsId("rendicion")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "IDRENDICION", nullable = false)
     private Rendicionesxchofer idrendicion;
+
+    /** TRUE mientras la rendición esté vigente; NULL si se anuló (D38). */
+    @Column(name = "VIGENTE")
+    private Boolean vigente = true;
+
+    public boolean esVigente() {
+        return Boolean.TRUE.equals(vigente);
+    }
 
     /** Lo que el viaje le sumó o restó al saldo del chofer; vacío en las anteriores a V10. */
     @Column(name = "IMPORTE", precision = 10, scale = 2)

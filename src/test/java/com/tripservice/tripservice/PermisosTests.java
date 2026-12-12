@@ -86,6 +86,8 @@ class PermisosTests extends PruebaApi {
                 e("GET", "/rendicionxchofer/getpagexchofer/{id}", "/rendicionxchofer/getpagexchofer/1", SI, SI, SI),
                 e("POST", "/rendiciones", "/rendiciones", SI, NO, NO),
                 e("GET", "/choferes/{id}/saldo", "/choferes/1/saldo", SI, SI, SI),
+                e("PUT", "/rendiciones/{id}/estado", "/rendiciones/1/estado", SI, NO, NO),
+                e("POST", "/choferes/{id}/movimientos", "/choferes/1/movimientos", SI, NO, NO),
                 // Usuarios (el resto, en SeguridadTests)
                 e("POST", "/usuario/registrar", "/usuario/registrar", SI, NO, NO),
                 // Miembros de la agencia (A17, D28): solo el dueño

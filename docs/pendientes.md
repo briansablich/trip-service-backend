@@ -57,8 +57,10 @@
 - [x] Factura: con/sin factura, hecha o falta, quién la emite (D33).
 - [x] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido" (D33).
 - [x] Saldo calculado y total de rendición calculado; rendición por viaje y chofer (D36).
-- [ ] Movimientos manuales (ajuste, pago a cuenta, saldo inicial) y anular una rendición
-  (Fase 3, paso 4b).
+- [x] Movimientos manuales (ajuste, pago a cuenta, saldo inicial) y anular una rendición
+  (D38).
+- [ ] Listar todos los movimientos de un chofer (también los rendidos): hoy el saldo
+  muestra solo los pendientes y la rendición sus ids.
 - [ ] Viajes del dueño: marcarlos rendidos como formalidad, para que no queden como
   pendientes (Q3).
 - [ ] Lista de choferes con su saldo (pantalla A9): hoy el saldo se pide de a un chofer

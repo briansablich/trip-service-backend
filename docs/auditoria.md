@@ -600,7 +600,7 @@ transiciones, en la Fase 3.5.
 
 Q12. Al pasar del cuaderno al sistema, cada chofer tiene un saldo pendiente. ¿Se carga
 como un movimiento inicial, o se arranca con todos rendidos?
-**Respuesta (D36):** se arranca en cero; si hace falta, un movimiento manual.
+**Respuesta (D36, D38):** se arranca en cero; si hace falta, un movimiento manual de saldo inicial.
 
 Q13. ¿Qué viajes entran en una rendición: `FINALIZADO` y `CANCELADO_CON_COSTO`
 cobrados? ¿Y un viaje cobrado por el chofer (él debe la comisión) aunque la empresa
@@ -608,7 +608,7 @@ todavía no le haya pagado? (**ABIERTO**, `dominio.md:194-195`.)
 **Respuesta (D36):** FINALIZADO y CANCELADO_CON_COSTO; si el pagador ya pagó o no, no importa.
 
 Q14. Cómo se anula o corrige una rendición (**ABIERTO**, `dominio.md:196-197`).
-**Respuesta (D36):** no se edita: se anula con fecha, autor y motivo (paso 4b); lo rendido no se edita (Fase 3.5).
+**Respuesta (D38):** no se edita: se anula con fecha, autor y motivo y lo que tenía vuelve a quedar pendiente; lo rendido no se edita (Fase 3.5).
 
 Q15. ¿Puede existir una rendición sin viajes (por ejemplo, un pago a cuenta)?
 **Respuesta (D36):** sí, para compensar.

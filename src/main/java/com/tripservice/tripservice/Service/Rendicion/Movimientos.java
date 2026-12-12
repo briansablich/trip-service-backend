@@ -31,16 +31,16 @@ final class Movimientos {
     }
 
     /** {@code importe} y {@code cobra} vacíos si falta un dato; {@code falta} dice cuál. */
-    record Movimiento(Cobra cobra, BigDecimal importe, String falta) {
-        static Movimiento incompleto(String falta) {
-            return new Movimiento(null, null, falta);
+    record MovimientoDeViaje(Cobra cobra, BigDecimal importe, String falta) {
+        static MovimientoDeViaje incompleto(String falta) {
+            return new MovimientoDeViaje(null, null, falta);
         }
     }
 
-    static Movimiento calcular(Viaje viaje, Integer idChofer) {
+    static MovimientoDeViaje calcular(Viaje viaje, Integer idChofer) {
         Viaje.Parte parte = viaje.getCobrador() != null ? viaje.getCobrador() : viaje.getEmisorFactura();
         Chofer quienCobra = viaje.getCobrador() != null ? viaje.getChoferCobro() : viaje.getChoferFactura();
-        if (parte == null) return Movimiento.incompleto("quién cobra el viaje");
+        if (parte == null) return MovimientoDeViaje.incompleto("quién cobra el viaje");
 
         if (parte == Viaje.Parte.AGENCIA) {
             List<Tramo> suyos = viaje.getTramos().stream()
@@ -48,20 +48,20 @@ final class Movimientos {
                     .toList();
             BigDecimal neto = BigDecimal.ZERO;
             for (Tramo tramo : suyos) {
-                if (tramo.getImporte() == null) return Movimiento.incompleto("el importe de su tramo");
-                if (tramo.getComision() == null) return Movimiento.incompleto("la comisión de su tramo");
+                if (tramo.getImporte() == null) return MovimientoDeViaje.incompleto("el importe de su tramo");
+                if (tramo.getComision() == null) return MovimientoDeViaje.incompleto("la comisión de su tramo");
                 neto = neto.add(tramo.getImporte()).subtract(tramo.getComision());
             }
-            return new Movimiento(Cobra.AGENCIA, neto, null);
+            return new MovimientoDeViaje(Cobra.AGENCIA, neto, null);
         }
         if (quienCobra != null && idChofer.equals(quienCobra.getId())) {
-            if (viaje.getComision() == null) return Movimiento.incompleto("la comisión del viaje");
-            return new Movimiento(Cobra.EL_CHOFER, viaje.getComision().negate(), null);
+            if (viaje.getComision() == null) return MovimientoDeViaje.incompleto("la comisión del viaje");
+            return new MovimientoDeViaje(Cobra.EL_CHOFER, viaje.getComision().negate(), null);
         }
-        return new Movimiento(Cobra.OTRO_CHOFER, BigDecimal.ZERO, null);
+        return new MovimientoDeViaje(Cobra.OTRO_CHOFER, BigDecimal.ZERO, null);
     }
 
-    static MovimientoDto aDto(Viaje viaje, Movimiento movimiento) {
+    static MovimientoDto aDto(Viaje viaje, MovimientoDeViaje movimiento) {
         return new MovimientoDto(viaje.getId(), viaje.getFecha(), viaje.getHoraBusqueda(), viaje.getZonaOrigen(),
                 viaje.getZonaDestino(), viaje.getEstado(), movimiento.cobra(), movimiento.importe(),
                 movimiento.falta());

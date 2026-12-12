@@ -32,6 +32,12 @@ public class RendicionesxchoferDto implements Serializable {
     private UsuarioResumenDto autor;
     private String observaciones;
     private SistemaDto idsistema;
+    /** VIGENTE o ANULADA; una anulada guarda fecha, autor y motivo (D38). */
+    private Rendicionesxchofer.Estado estado;
+    private LocalDateTime fechaAnulacion;
+    private UsuarioResumenDto autorAnulacion;
+    private String motivoAnulacion;
+    private List<Long> movimientosIds;
 
     private List<Long> viajesIds;
 }
