@@ -66,7 +66,4 @@ public class Chofer {
     @OneToMany(mappedBy = "chofer")
     private Set<Rendicionesxchofer> rendicionesxchofers = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "chofer")
-    private Set<Viaje> viajes = new LinkedHashSet<>();
-
 }

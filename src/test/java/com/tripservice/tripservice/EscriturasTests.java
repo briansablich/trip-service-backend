@@ -354,7 +354,7 @@ class EscriturasTests extends PruebaApi {
     class Viaje {
 
         private static final String VIAJE = """
-                {"chofer": {"id": 1}, "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
+                {"tramos": [{"orden": 1, "chofer": {"id": 1}}], "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
                  "tipoviaje": "RESERVA", %s
                  "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
                  "zonaOrigen": "Morón", "zonaDestino": "Centro",
@@ -384,7 +384,7 @@ class EscriturasTests extends PruebaApi {
         @Test
         void p25b_viajeNuevoSinDomicilios() {
             Respuesta r = post("/viaje/guardar", """
-                    {"chofer": {"id": 1}, "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
+                    {"tramos": [{"orden": 1, "chofer": {"id": 1}}], "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
                      "tipoviaje": "RESERVA", "importe": 1000,
                      "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
                      "zonaOrigen": "Morón", "zonaDestino": "Centro",

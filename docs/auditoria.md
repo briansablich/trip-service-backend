@@ -43,7 +43,7 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | V1 | Alta | Los viajes se borran físicamente | 2 / 3.5 |
 | V2 | Alta | Un viaje rendido se puede modificar | 3.5 |
 | V3 | Alta | No se guarda autor ni historial de cambios | 3.5 |
-| V4 | Alta | Un viaje tiene un solo chofer: no hay tramos | 3.3 |
+| V4 | Alta | Un viaje tiene un solo chofer: no hay tramos (resuelto) | 3.3 |
 | V5 | Alta | `PAGADO` mezcla cobrado y rendido; no se sabe quién cobró (resuelto) | 3.3 |
 | V6 | Media | Editar un viaje falla (resuelto) | 3.3 |
 | V7 | Media | Un viaje sin estado falla (resuelto) | 3.3 |
@@ -282,7 +282,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Decisión:** forma del historial: tabla propia de cambios (qué campo, valor anterior y
   nuevo) o una herramienta como Hibernate Envers. Recomiendo decidirlo en la Fase 3.5.
 
-### V4. Un viaje tiene un solo chofer: no hay tramos — Alta
+### V4. Un viaje tiene un solo chofer: no hay tramos — Alta (resuelto)
+- **Resuelto (Fase 3, paso 3c):** tramos con chofer, zonas, parte del importe y comisión
+  (D34). Tests: `ViajeTramosTests`, `MigracionTramosTests`.
 - **Evidencia:** `VIAJES.CHOFER` (`db/01-schema.sql:120`), `Entity/Viaje.java:45-47`.
 - **Dominio:** un viaje con uno o más tramos, cada uno con chofer, origen, destino y su
   parte del importe (`dominio.md:102-140`, D5).
@@ -566,6 +568,7 @@ cuando se rindieron todos? Define qué se bloquea para editar.
 Q6. Si cobra la agencia en un viaje compartido, ¿cómo se reparte la comisión entre
 los choferes? La regla de "el que factura asume la comisión" (`dominio.md:167-168`)
 está escrita para el caso en que cobra el chofer.
+**Respuesta (D34):** la asume el que factura; se puede repartir a mano entre los tramos.
 
 Q7. ¿Qué pasa si la factura la emite la agencia y el pago lo recibe el chofer (o al
 revés)? ¿Qué combinaciones de "quién factura" y "quién cobra" existen?

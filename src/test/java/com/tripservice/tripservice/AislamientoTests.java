@@ -118,7 +118,7 @@ class AislamientoTests extends PruebaApi {
     class EscriturasContraLaOtraAgencia {
 
         private static final String VIAJE = """
-                {%s "chofer": {"id": %d}, "cliente": {"id": %d}, "clientePagador": {"id": %3$d},
+                {%s "tramos": [{"orden": 1, "chofer": {"id": %d}}], "cliente": {"id": %d}, "clientePagador": {"id": %3$d},
                  "tipoviaje": "RESERVA", "importe": 1000,
                  "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
                  "zonaOrigen": "Morón", "zonaDestino": "Centro",
@@ -244,7 +244,7 @@ class AislamientoTests extends PruebaApi {
         void laAgencia2GuardaEnLaSuya() {
             token = tokenDe(DUENIO_2);
             Respuesta r = post("/viaje/guardar", """
-                    {"chofer": {"id": 4}, "cliente": {"id": 6}, "empresaPagadora": {"id": 3},
+                    {"tramos": [{"orden": 1, "chofer": {"id": 4}}], "cliente": {"id": 6}, "empresaPagadora": {"id": 3},
                      "tipoviaje": "RESERVA", "importe": 1000,
                      "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
                      "zonaOrigen": "Morón", "zonaDestino": "Centro",

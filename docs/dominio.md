@@ -63,7 +63,9 @@ Tres roles. Todos los cambios de datos del viaje guardan **fecha y autor**.
   comisión no importa (se puede dejar en 0).
 - El chofer entra al sistema en el MVP. Ve **solo sus viajes y su saldo**, con
   importe y comisión de cada uno. Si la empresa le paga al dueño, ve el importe que
-  le corresponde a él. Nunca ve viajes ni saldos de otros choferes.
+  le corresponde a él. Nunca ve viajes ni saldos de otros choferes. De un viaje
+  compartido ve los datos comunes y el nombre del otro chofer, pero no su importe ni el
+  total (D34).
 - Aceptar o rechazar un viaje desde la app del chofer: **futuro**, no en el MVP.
 - Los clientes particulares y los pasajeros de empresas no entran al sistema.
 - Un **admin puede ser también chofer**: es común que quien queda a cargo cuando el
@@ -144,7 +146,13 @@ Un viaje es la unidad comercial. Tiene:
   el otro (ver ejemplo 2).
 - Los arreglos entre dos choferes que comparten viaje se anotan en observaciones. El
   sistema **no** registra plata entre choferes; solo controla lo de cada chofer con la
-  agencia.
+  agencia. La excepción es el tilde **"pagado"** de cada tramo: el chofer de ese tramo
+  ya recibió su parte del chofer que cobró. No mueve el saldo; lo marcan el dueño o el
+  admin (D34).
+- Un viaje de un solo tramo le pasa todo el importe. Con varios, las partes suman el
+  importe del viaje cuando están todas cargadas.
+- El chofer ve los viajes en que tiene un tramo: los datos comunes, el nombre del chofer
+  de cada tramo, y el importe y la comisión solo de los suyos; no ve el importe total.
 
 ### Precios
 
@@ -173,7 +181,9 @@ uno de los dos:
 | La agencia (la empresa le paga al dueño) | La agencia **debe** a cada chofer su parte neta (importe de sus tramos menos comisión): saldo a favor del chofer. |
 
 - Cuando dos choferes comparten un viaje y uno factura, **el que factura asume toda
-  la comisión** y le paga el neto al otro (menos movimiento de dinero).
+  la comisión** y le paga el neto al otro (menos movimiento de dinero). Vale también si
+  cobra la agencia. El dueño o el admin pueden repartirla a mano entre cualquiera de los
+  tramos (D34).
 - El saldo no se guarda como un número suelto: se calcula sumando los movimientos
   desde la última rendición.
 - Hay más casos de saldo a favor del chofer que de la agencia.

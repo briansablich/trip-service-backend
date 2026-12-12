@@ -228,7 +228,7 @@ class FichasTests extends PruebaApi {
                 token = tokenDe(usuario);
                 JSONObject viaje = new JSONObject(get("/viaje/getporid/1").cuerpo());
 
-                JSONObject chofer = viaje.getJSONObject("chofer");
+                JSONObject chofer = viaje.getJSONArray("tramos").getJSONObject(0).getJSONObject("chofer");
                 JSONObject cliente = viaje.getJSONObject("cliente");
                 assertThat(claves(chofer)).containsExactlyInAnyOrder("id", "nombres", "apellidos");
                 assertThat(claves(cliente)).containsExactlyInAnyOrder("id", "nombres", "apellidos", "empresa");

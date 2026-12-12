@@ -48,7 +48,12 @@
 - [x] `PERSONAS` con `IDSISTEMA` y DNI único por agencia; sin `CHOFERXSISTEMA` (V6, D30).
 - [ ] Evitar cargar dos veces al mismo pasajero sin DNI: búsqueda de clientes antes del
   alta (Q2, Fase 4).
-- [ ] Tramos por viaje (chofer, origen, destino, parte del importe).
+- [x] Tramos por viaje (chofer, origen, destino, parte del importe, comisión) (D34).
+- [ ] Rendición de un viaje compartido: hoy un viaje entra en una sola rendición, así que
+  el chofer del otro tramo queda afuera. Se resuelve con los movimientos de saldo
+  (Fase 3.4, D8).
+- [ ] Comisión de un viaje compartido que factura la agencia o sin factura: si no se
+  reparte a mano, queda sin repartir entre los tramos (D34). Ver si conviene una regla.
 - [x] Pagador del viaje: empresa o cliente particular (D32).
 - [x] Factura: con/sin factura, hecha o falta, quién la emite (D33).
 - [x] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido" (D33).

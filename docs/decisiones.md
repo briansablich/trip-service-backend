@@ -29,6 +29,8 @@ compartidos entre dos choferes.
 ## D6. La plata entre choferes no se modela
 Los arreglos entre choferes que comparten un viaje se anotan en observaciones. El
 sistema controla solo lo de cada chofer con la agencia. Se reevalúa si crece.
+**Reemplazada en parte por D34:** cada tramo lleva un tilde "pagado" que solo registra
+que su chofer ya recibió su parte del chofer que cobró.
 
 ## D7. Dos estados separados: cobrado y rendido
 "Cobrado" = el pagador pagó (con fecha). "Rendido" = ya se liquidó al chofer. Hoy un
@@ -252,3 +254,36 @@ Fase 3, paso 3b (V5, V8, P6, Q7, Q8, Q16). Reemplaza `FACTURA` y `PAGADO`.
 - **Migración (V8):** la factura vieja pasó a "lleva factura, hecha, la emite el chofer
   del viaje", con su número. `PAGADO = 1` pasó a "cobrado por el chofer del viaje, sin
   fecha", porque no se sabe cuándo ni quién cobró en realidad.
+
+## D34. Tramos del viaje
+Fase 3, paso 3c (V4, Q6). Un viaje tiene uno o más tramos (ida, vuelta, parada previa).
+El chofer deja de ser un dato del viaje: cada tramo tiene el suyo.
+- **Tramo:** orden (desde 1, sin saltos ni repetidos), chofer (puede faltar hasta
+  asignarlo), zona de origen y de destino (vacías: las del viaje), su parte del importe,
+  la comisión que le toca y el tilde "pagado". Se guardan con el viaje y al editarlo se
+  reemplazan. Como las direcciones del viaje, no llevan agencia: se leen desde el viaje.
+- **Alta rápida:** sin tramos, el viaje queda con uno sin chofer.
+- **Importe:** un viaje de un solo tramo le pasa todo el importe y toda la comisión. Con
+  varios, cuando todas las partes están cargadas tienen que sumar el importe del viaje
+  (400 si no); mientras falte alguna, no se compara.
+- **Comisión (Q6):** la del viaje es el total. Si no se reparte a mano, la asume el
+  tramo del chofer que factura y los demás llevan 0, cobre quien cobre. Se puede
+  repartir a mano entre cualquiera de los tramos; entonces los que no tienen comisión
+  llevan 0 y la suma tiene que dar la del viaje. Si no factura un chofer (factura la
+  agencia o no hay factura) y no se reparte a mano, queda sin repartir.
+- **Pagado (reemplaza D6 en parte):** el chofer del tramo ya recibió su parte de quien
+  cobró. Solo registra el hecho y no mueve el saldo. Lo marcan el dueño o el admin, y
+  solo se puede si el viaje lo cobró un chofer distinto del de ese tramo: si cobró la
+  agencia, a cada chofer se le paga en la rendición.
+- **Factura y cobro:** el chofer que emite la factura o cobra tiene que tener un tramo
+  del viaje.
+- **Lo que ve el chofer (decisión B a):** los viajes en que tiene algún tramo, con los
+  datos comunes y el nombre del chofer de cada tramo. No ve el importe del viaje ni el
+  importe, la comisión y el tilde de los tramos de otros. La comisión del viaje que se
+  le muestra es la de sus tramos, 0 si no le toca nada.
+- **Rendición:** hasta los movimientos de saldo (Fase 3.4), sigue siendo por viaje y
+  acepta un viaje en que el chofer tiene algún tramo. Un viaje entra en una sola
+  rendición, así que en un viaje compartido el otro chofer queda afuera (ver
+  `pendientes.md`).
+- **Migración (V9):** cada viaje pasó a tener un tramo con su chofer (o ninguno), todo
+  el importe y toda la comisión; `VIAJES.CHOFER` se quitó.

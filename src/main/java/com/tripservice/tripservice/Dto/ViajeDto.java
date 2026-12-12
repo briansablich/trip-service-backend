@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -21,6 +22,8 @@ import java.util.Set;
  * {@code horaBusqueda}, y para el origen y el destino la zona o la dirección. En
  * {@code domiciliosxviajes}, la de orden 1 es el origen y la de orden más alto, el destino.
  * Fecha y horas en horario de Argentina (D31).</p>
+ * <p>Al chofer, el importe del viaje no se le muestra y la comisión es la de sus tramos
+ * (D34).</p>
  */
 @Data
 @AllArgsConstructor
@@ -31,7 +34,8 @@ public class ViajeDto implements Serializable {
     private SistemaDto idsistema;
     private Set<DomiciliosxviajeDto> domiciliosxviajes = new LinkedHashSet<>();
     private Long id;
-    private ChoferResumenDto chofer;
+    /** Uno o más; sin tramos, el viaje queda con uno sin chofer (D34). */
+    private List<TramoDto> tramos;
     private ClienteResumenDto cliente;
     private EmpresaResumenDto empresaPagadora;
     private ClienteResumenDto clientePagador;

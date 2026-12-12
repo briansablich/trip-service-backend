@@ -1,6 +1,9 @@
 package com.tripservice.tripservice.Mapper;
 
+import com.tripservice.tripservice.Dto.TramoDto;
 import com.tripservice.tripservice.Dto.ViajeDto;
+import com.tripservice.tripservice.Entity.Tramo;
+import com.tripservice.tripservice.Entity.TramoId;
 import com.tripservice.tripservice.Entity.Viaje;
 import org.mapstruct.*;
 
@@ -25,10 +28,31 @@ public interface ViajeMapper {
                 domiciliosxviaje.getId().setViaje(viaje.getId());
             }
         });
+        if (viaje.getTramos() == null) {
+            viaje.setTramos(new java.util.ArrayList<>());
+        }
+        // Igual que las direcciones: con el id completo, al editar se actualiza el tramo de ese orden.
+        viaje.getTramos().forEach(tramo -> {
+            tramo.setViaje(viaje);
+            tramo.getId().setViaje(viaje.getId());
+        });
     }
 
     @Mapping(target = "rendido", expression = "java(viaje.getRendicionxviaje() != null)")
     ViajeDto toDto(Viaje viaje);
+
+    @Mapping(target = "orden", source = "id.orden")
+    TramoDto toDto(Tramo tramo);
+
+    @Mapping(target = "id", expression = "java(nuevoId(tramoDto.getOrden()))")
+    @Mapping(target = "viaje", ignore = true)
+    Tramo toEntity(TramoDto tramoDto);
+
+    default TramoId nuevoId(Short orden) {
+        TramoId id = new TramoId();
+        id.setOrden(orden);
+        return id;
+    }
 
     // La agencia no sale del pedido: la pone Hibernate con la del usuario (D1).
     @Mapping(target = "idsistema", ignore = true)

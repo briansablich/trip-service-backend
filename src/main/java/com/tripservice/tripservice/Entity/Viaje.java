@@ -9,14 +9,15 @@ import org.hibernate.annotations.ColumnDefault;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Getter
 @Setter
 @Entity
 @Table(name = "viajes", schema = "tripservicedb", indexes = {
-        @Index(name = "CHOFER", columnList = "CHOFER"),
         @Index(name = "CLIENTE", columnList = "CLIENTE")
 })
 public class Viaje extends EntidadBase {
@@ -37,6 +38,11 @@ public class Viaje extends EntidadBase {
      */
     @OneToMany(mappedBy = "viaje", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Domiciliosxviaje> domiciliosxviajes = new LinkedHashSet<>();
+
+    /** Tramos del viaje, por orden (D34). Se guardan con el viaje y al editarlo se reemplazan. */
+    @OneToMany(mappedBy = "viaje", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id.orden")
+    private List<Tramo> tramos = new ArrayList<>();
 
     @OneToOne(mappedBy = "viajes")
     private Rendicionxviaje rendicionxviaje;
@@ -73,10 +79,6 @@ public class Viaje extends EntidadBase {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDVIAJE", nullable = false)
     private Long id;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "CHOFER")
-    private Chofer chofer;
 
     /** El pasajero. */
     @ManyToOne(fetch = FetchType.LAZY)

@@ -53,6 +53,21 @@
         "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 150,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 1500
+          }
+        ],
         "numeroFactura": "1001",
         "importe": 1500,
         "llevaFactura": true,
@@ -66,11 +81,6 @@
           "nombres": "Lucía"
         },
         "fecha": "2026-06-14",
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
         "emisorFactura": "CHOFER",
         "rendido": true,
         "observaciones": null,
@@ -110,6 +120,21 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 300.05,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 3000.5
+          }
+        ],
         "numeroFactura": "1002",
         "importe": 3000.5,
         "llevaFactura": true,
@@ -123,11 +148,6 @@
           "nombres": "Pedro"
         },
         "fecha": "2026-06-15",
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
         "emisorFactura": "CHOFER",
         "rendido": true,
         "observaciones": null,
@@ -163,6 +183,21 @@
         "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 150,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 1300
+          }
+        ],
         "numeroFactura": "1004",
         "importe": 1300,
         "llevaFactura": true,
@@ -176,11 +211,6 @@
           "nombres": "Lucía"
         },
         "fecha": "2026-06-15",
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
         "emisorFactura": "CHOFER",
         "rendido": true,
         "observaciones": null,
@@ -214,6 +244,21 @@
         "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 150,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 1800
+          }
+        ],
         "numeroFactura": null,
         "importe": 1800,
         "llevaFactura": false,
@@ -224,11 +269,6 @@
           "nombres": "Sofía"
         },
         "fecha": "2026-06-13",
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
         "emisorFactura": null,
         "rendido": false,
         "observaciones": null,
@@ -266,6 +306,21 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 95,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 950
+          }
+        ],
         "numeroFactura": null,
         "importe": 950,
         "llevaFactura": false,
@@ -276,11 +331,6 @@
           "nombres": "Sofía"
         },
         "fecha": "2026-06-15",
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
         "emisorFactura": null,
         "rendido": false,
         "observaciones": null,
@@ -316,6 +366,21 @@
         "tipoviaje": "DE_MOMENTO",
         "domiciliosxviajes": [],
         "choferCobro": null,
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 420,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 4200
+          }
+        ],
         "numeroFactura": "1012",
         "importe": 4200,
         "llevaFactura": true,
@@ -329,11 +394,6 @@
           "nombres": "Lucía"
         },
         "fecha": "2026-06-15",
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
         "emisorFactura": "CHOFER",
         "rendido": false,
         "observaciones": null,
@@ -373,6 +433,21 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "tramos": [
+          {
+            "zonaOrigen": null,
+            "pagado": false,
+            "chofer": {
+              "apellidos": "Pérez",
+              "id": 1,
+              "nombres": "Juan"
+            },
+            "comision": 220,
+            "orden": 1,
+            "zonaDestino": null,
+            "importe": 2200
+          }
+        ],
         "numeroFactura": "1014",
         "importe": 2200,
         "llevaFactura": true,
@@ -386,11 +461,6 @@
           "nombres": "Marta"
         },
         "fecha": "2026-06-15",
-        "chofer": {
-          "apellidos": "Pérez",
-          "id": 1,
-          "nombres": "Juan"
-        },
         "emisorFactura": "CHOFER",
         "rendido": false,
         "observaciones": null,

@@ -17,7 +17,7 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
     @Test
     void v6_editarUnViaje() {
         Respuesta r = post("/viaje/guardar", """
-                {"id": 6, "chofer": {"id": 2}, "cliente": {"id": 2}, "empresaPagadora": {"id": 2},
+                {"id": 6, "tramos": [{"orden": 1, "chofer": {"id": 2}}], "cliente": {"id": 2}, "empresaPagadora": {"id": 2},
                  "tipoviaje": "DE_MOMENTO", "importe": 9999, "comision": 300.05, "estado": "FINALIZADO",
                  "fecha": "2026-06-15", "horaBusqueda": "12:00", "zonaOrigen": "Ramos Mejía",
                  "zonaDestino": "Belgrano", "llevaFactura": true, "numeroFactura": "1005", "facturaHecha": true,
@@ -37,7 +37,7 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
     @Test
     void v7_crearUnViajeSinEstadoQuedaSinAsignar() {
         Respuesta r = post("/viaje/guardar", """
-                {"chofer": {"id": 1}, "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
+                {"tramos": [{"orden": 1, "chofer": {"id": 1}}], "cliente": {"id": 1}, "empresaPagadora": {"id": 1},
                  "tipoviaje": "RESERVA", "importe": 1000, "comision": 100, "fecha": "2030-01-15", "horaBusqueda": "12:00",
                  "zonaOrigen": "Morón", "zonaDestino": "Centro",
                  "llevaFactura": true, "numeroFactura": "9003", "mediodepago": "EFECTIVO", "idsistema": {"id": 1},

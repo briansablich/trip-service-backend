@@ -18,7 +18,7 @@ class ViajeFacturaCobroTests extends PruebaApi {
 
     /** Un viaje del chofer 1 que paga la empresa 1; {@code %s} agrega campos. */
     private static final String VIAJE = """
-            {"chofer": {"id": 1}, "cliente": {"id": 1}, "empresaPagadora": {"id": 1}, "fecha": "2030-01-15",
+            {"tramos": [{"orden": 1, "chofer": {"id": 1}}], "cliente": {"id": 1}, "empresaPagadora": {"id": 1}, "fecha": "2030-01-15",
              "horaBusqueda": "10:00", "zonaOrigen": "Berazategui", "zonaDestino": "Centro"%s}""";
 
     private Respuesta guardar(String campos) {
@@ -114,9 +114,9 @@ class ViajeFacturaCobroTests extends PruebaApi {
         }
 
         @Test
-        void elChoferQueFacturaTieneQueSerElDelViaje() throws JSONException {
+        void elChoferQueFacturaTieneQueTenerUnTramo() throws JSONException {
             datoInvalido(guardar(", \"llevaFactura\": true, \"emisorFactura\": \"CHOFER\", \"choferFactura\": {\"id\": 2}"),
-                    "El chofer que emite la factura tiene que ser el del viaje.");
+                    "El chofer que emite la factura tiene que tener un tramo del viaje.");
         }
 
         @Test
@@ -179,9 +179,9 @@ class ViajeFacturaCobroTests extends PruebaApi {
         }
 
         @Test
-        void elChoferQueCobraTieneQueSerElDelViaje() throws JSONException {
+        void elChoferQueCobraTieneQueTenerUnTramo() throws JSONException {
             datoInvalido(guardar(", \"cobrado\": true, \"cobrador\": \"CHOFER\", \"choferCobro\": {\"id\": 3}"),
-                    "El chofer que cobró tiene que ser el del viaje.");
+                    "El chofer que cobró tiene que tener un tramo del viaje.");
         }
     }
 

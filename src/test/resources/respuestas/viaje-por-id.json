@@ -27,6 +27,21 @@
     "tipoviaje": "RESERVA",
     "domiciliosxviajes": [],
     "choferCobro": null,
+    "tramos": [
+      {
+        "zonaOrigen": null,
+        "pagado": false,
+        "chofer": {
+          "apellidos": "López",
+          "id": 3,
+          "nombres": "Carlos"
+        },
+        "comision": 50.08,
+        "orden": 1,
+        "zonaDestino": null,
+        "importe": 500.75
+      }
+    ],
     "numeroFactura": null,
     "importe": 500.75,
     "llevaFactura": false,
@@ -37,11 +52,6 @@
       "nombres": "Sofía"
     },
     "fecha": "2026-06-15",
-    "chofer": {
-      "apellidos": "López",
-      "id": 3,
-      "nombres": "Carlos"
-    },
     "emisorFactura": null,
     "rendido": false,
     "observaciones": null,
