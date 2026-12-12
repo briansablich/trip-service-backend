@@ -1,0 +1,47 @@
+{
+  "estado": 200,
+  "ruta": "\/choferes\/2\/saldo",
+  "cuerpo": {
+    "chofer": {
+      "apellidos": "Gómez",
+      "id": 2,
+      "nombres": "María"
+    },
+    "pendientes": [
+      {
+        "fecha": "2026-06-15",
+        "zonaOrigen": "Ramos Mejía",
+        "estado": "FINALIZADO",
+        "cobra": "EL_CHOFER",
+        "falta": null,
+        "viaje": 6,
+        "zonaDestino": "Belgrano",
+        "importe": -300.05,
+        "horaBusqueda": "12:00:00"
+      },
+      {
+        "fecha": "2026-06-15",
+        "zonaOrigen": "Paternal",
+        "estado": "FINALIZADO",
+        "cobra": "AGENCIA",
+        "falta": null,
+        "viaje": 17,
+        "zonaDestino": "Centro",
+        "importe": 2790,
+        "horaBusqueda": "12:00:00"
+      },
+      {
+        "fecha": "2026-06-16",
+        "zonaOrigen": "Quilmes",
+        "estado": "CANCELADO_CON_COSTO",
+        "cobra": "EL_CHOFER",
+        "falta": null,
+        "viaje": 11,
+        "zonaDestino": "Palermo",
+        "importe": -350,
+        "horaBusqueda": "00:00:00"
+      }
+    ],
+    "saldo": 2139.95
+  }
+}

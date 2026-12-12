@@ -113,7 +113,8 @@ dueño crea los demás usuarios (D11).
 ## D24. El admin ve las rendiciones pero no las crea (provisorio)
 Mientras siga **ABIERTO** si el admin puede hacer rendiciones (`dominio.md`), el admin
 las consulta y solo el dueño las crea. Es lo más restrictivo y abrirlo después es
-simple. Más adelante puede haber dos tipos de admin (uno con más permisos); se evalúa
+simple. **Confirmado en D36 (Q4):** por ahora el admin no hace rendiciones; se revisa
+después del MVP. Más adelante puede haber dos tipos de admin (uno con más permisos); se evalúa
 cuando haga falta.
 
 ## D25. Duración de los tokens y sesiones
@@ -281,9 +282,53 @@ El chofer deja de ser un dato del viaje: cada tramo tiene el suyo.
   datos comunes y el nombre del chofer de cada tramo. No ve el importe del viaje ni el
   importe, la comisión y el tilde de los tramos de otros. La comisión del viaje que se
   le muestra es la de sus tramos, 0 si no le toca nada.
-- **Rendición:** hasta los movimientos de saldo (Fase 3.4), sigue siendo por viaje y
-  acepta un viaje en que el chofer tiene algún tramo. Un viaje entra en una sola
-  rendición, así que en un viaje compartido el otro chofer queda afuera (ver
-  `pendientes.md`).
+- **Rendición:** acepta un viaje en que el chofer tiene algún tramo. Desde D36 cada
+  chofer rinde su parte por separado.
 - **Migración (V9):** cada viaje pasó a tener un tramo con su chofer (o ninguno), todo
   el importe y toda la comisión; `VIAJES.CHOFER` se quitó.
+
+## D35. Quién cobra, separado de "cobrado"
+Fase 3, paso 4a. Cambia una parte de D33. Para calcular el saldo de un viaje que el
+pagador todavía no pagó hace falta saber quién lo va a cobrar.
+- **Quién cobra** (la agencia o un chofer) se puede indicar en cualquier momento, antes o
+  después del cobro. Si no se indica, **cobra el que factura**: es lo normal.
+- **Cobrado** (con su fecha) solo dice que el pagador ya pagó. Un viaje sin cobrar no
+  lleva fecha de cobro; uno cobrado necesita saber quién cobra (indicado o el que
+  factura).
+- Se puede indicar otro que el que factura, por ejemplo factura el chofer y cobra la
+  agencia (ejemplo 3). Sigue sin existir "factura la agencia y cobra el chofer".
+- El tilde "pagado" de un tramo (D34) usa la misma regla: solo si el viaje lo cobra un
+  chofer distinto del de ese tramo.
+
+## D36. Saldo calculado y rendición por viaje y chofer
+Fase 3, paso 4a (P1 a P5; Q3, Q4, Q5, Q12, Q13, Q15). Aplica D8.
+- **Qué entra:** los viajes `FINALIZADO` y `CANCELADO_CON_COSTO` en que el chofer tiene
+  algún tramo y que todavía no rindió. Si el pagador ya pagó o no, no importa (Q13).
+- **Movimiento de cada viaje** para cada chofer (positivo: la agencia le debe; negativo:
+  él le debe a la agencia):
+  - cobra la agencia: + sus partes menos sus comisiones (ejemplo 3: +23.500);
+  - cobra él: − toda la comisión del viaje, aunque esté repartida entre los tramos,
+    porque la factura se la pagan a él (ejemplos 1 y 2);
+  - cobra otro chofer: 0 con la agencia; se arreglan entre ellos (D6).
+  Si falta un dato para calcularlo (quién cobra, el importe o la comisión), el viaje
+  figura en el saldo con lo que falta, no suma y no se puede rendir.
+- **Saldo:** la suma de esos movimientos. No se guarda; `CHOFERES.SALDO` se quitó (P1).
+  Todos arrancan en cero (Q12). `GET /choferes/{id}/saldo` lo muestra con el detalle; el
+  chofer ve solo el suyo.
+- **Rendición:** la crea solo el dueño (Q4) con `POST /rendiciones`: el chofer, los viajes
+  que se le rinden, la forma de pago (efectivo o transferencia) y observaciones. El total
+  lo calcula el sistema (P2) y se guardan la fecha y el autor (P4). Cada viaje rendido
+  guarda su movimiento. Puede no tener viajes, para compensar (Q15). Si un viaje no se
+  puede rendir, responde 400 y no guarda nada (P3). La ruta vieja
+  `/rendicionxchofer/guardar` se quitó; las consultas viejas siguen.
+- **Viaje compartido:** cada chofer rinde su parte por separado (P5). El viaje figura
+  rendido cuando todos los choferes de sus tramos rindieron; al chofer se le muestra
+  rendido cuando rindió la suya (Q5).
+- **Viajes del dueño** (Q3): generan saldo como los de cualquiera. Marcarlos rendidos
+  como formalidad queda pendiente.
+- **Flexibilidad:** los casos que no sigan la regla se corrigen con movimientos manuales
+  (paso 4b), sin cambiar la regla.
+- Lo que sigue (paso 4b): movimientos manuales y anular una rendición. El bloqueo de lo
+  rendido es de la Fase 3.5 (Q14).
+- **Migración (V10):** las filas rendidas antes quedaron con el chofer de su rendición y
+  sin importe; las rendiciones anteriores, sin autor ni forma de pago.

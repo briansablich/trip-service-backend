@@ -1,0 +1,58 @@
+{
+  "estado": 200,
+  "ruta": "\/choferes\/1\/saldo",
+  "cuerpo": {
+    "chofer": {
+      "apellidos": "Pérez",
+      "id": 1,
+      "nombres": "Juan"
+    },
+    "pendientes": [
+      {
+        "fecha": "2026-06-13",
+        "zonaOrigen": "Lanús",
+        "estado": "FINALIZADO",
+        "cobra": null,
+        "falta": "quién cobra el viaje",
+        "viaje": 5,
+        "zonaDestino": "Recoleta",
+        "importe": null,
+        "horaBusqueda": "12:00:00"
+      },
+      {
+        "fecha": "2026-06-15",
+        "zonaOrigen": "Paternal",
+        "estado": "FINALIZADO",
+        "cobra": "EL_CHOFER",
+        "falta": null,
+        "viaje": 10,
+        "zonaDestino": "Centro",
+        "importe": -95,
+        "horaBusqueda": "12:00:00"
+      },
+      {
+        "fecha": "2026-06-15",
+        "zonaOrigen": "Ramos Mejía",
+        "estado": "FINALIZADO",
+        "cobra": "EL_CHOFER",
+        "falta": null,
+        "viaje": 13,
+        "zonaDestino": "Belgrano",
+        "importe": -420,
+        "horaBusqueda": "12:00:00"
+      },
+      {
+        "fecha": "2026-06-15",
+        "zonaOrigen": "Morón",
+        "estado": "FINALIZADO",
+        "cobra": "EL_CHOFER",
+        "falta": null,
+        "viaje": 15,
+        "zonaDestino": "Centro",
+        "importe": -220,
+        "horaBusqueda": "12:00:00"
+      }
+    ],
+    "saldo": -735
+  }
+}

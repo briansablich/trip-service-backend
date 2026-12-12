@@ -36,11 +36,11 @@ VALUES
 -- 3 choferes (Juan, María y Carlos)
 -- SALDO en 0: provisorio, sin regla de negocio. El saldo real se calcula desde los
 -- movimientos en la Fase 3.4 (D8); hoy el modelo no guarda quién cobró.
-INSERT INTO CHOFERES (PERSONA, VEHICULO, SALDO, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL)
+INSERT INTO CHOFERES (PERSONA, VEHICULO, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL)
 VALUES
-(1, 1, 0.00, 'Chofer con experiencia en viajes ejecutivos', 1, TRUE, 1, '1160000001', 'juan.perez@mail.com'),
-(2, 2, 0.00, 'Especialista en viajes largos', 1, TRUE, 2, '1160000002', 'maria.gomez@mail.com'),
-(3, 5, 0.00, 'Disponible solo en horario nocturno', 1, TRUE, 3, '1160000003', 'carlos.lopez@mail.com');
+(1, 1, 'Chofer con experiencia en viajes ejecutivos', 1, TRUE, 1, '1160000001', 'juan.perez@mail.com'),
+(2, 2, 'Especialista en viajes largos', 1, TRUE, 2, '1160000002', 'maria.gomez@mail.com'),
+(3, 5, 'Disponible solo en horario nocturno', 1, TRUE, 3, '1160000003', 'carlos.lopez@mail.com');
 
 -- 3 clientes (Lucía, Pedro y Sofía), los dos primeros asociados a empresas
 INSERT INTO EMPRESAS (NOMBRE, DOMICILIO, CUIT, EMAIL, OBSERVACIONES, IDSISTEMA, ESTADO)
@@ -106,12 +106,13 @@ INSERT INTO RENDICIONESXCHOFER
 VALUES
     (1, NOW(), NOW(), 5800.50,'SIN OBSERVACIONES', 1);
     
+-- Rendidos al chofer 1 antes del cálculo del sistema: sin importe (D36).
 INSERT INTO RENDICIONXVIAJES
-	(VIAJE, IDRENDICION, IDSISTEMA)
+	(VIAJE, CHOFER, IDRENDICION, IDSISTEMA)
 VALUES
-	(1, 1, 1),
-    (2, 1, 1),
-    (4, 1, 1);
+	(1, 1, 1, 1),
+    (2, 1, 1, 1),
+    (4, 1, 1, 1);
 -- Cuentas de prueba (D28). Todas tienen la clave "clave-de-prueba" (hash bcrypt).
 INSERT INTO USUARIOS (EMAIL, CONTRASENIA) VALUES
     ('duenio@agencia1.test', '$2a$10$7IcwzhiUXWlMMNC8f5xoX.jsEksigRhZ9L9XmYP1fvUWPT2TJs0D6'),   -- usuario 1

@@ -33,6 +33,7 @@ public class Rendicionesxchofer extends EntidadBase {
 //    @Column(name = "FECHARENDICION", nullable = false)
 //    private Instant fecharendicion;
 
+    /** Lo calcula el sistema (D8): positivo, la agencia le paga al chofer; negativo, al revés. */
     @Column(name = "TOTALRENDIDO", nullable = false, precision = 10, scale = 2)
     private BigDecimal totalrendido;
 
@@ -48,6 +49,21 @@ public class Rendicionesxchofer extends EntidadBase {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "IDSISTEMA", nullable = false, insertable = false, updatable = false)
     private com.tripservice.tripservice.Entity.Sistema idsistema;
+
+    /** Quién la hizo (P4). Las anteriores a V10 no lo tienen. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "AUTOR")
+    private Usuario autor;
+
+    /** Cómo se liquidó; puede faltar (por ejemplo, si el total es 0). */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "FORMADEPAGO")
+    private FormaDePago formaDePago;
+
+    public enum FormaDePago {
+        EFECTIVO,
+        TRANSFERENCIA
+    }
 
     @JsonIgnore
     @OneToMany(mappedBy = "idrendicion")

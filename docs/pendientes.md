@@ -49,15 +49,20 @@
 - [ ] Evitar cargar dos veces al mismo pasajero sin DNI: búsqueda de clientes antes del
   alta (Q2, Fase 4).
 - [x] Tramos por viaje (chofer, origen, destino, parte del importe, comisión) (D34).
-- [ ] Rendición de un viaje compartido: hoy un viaje entra en una sola rendición, así que
-  el chofer del otro tramo queda afuera. Se resuelve con los movimientos de saldo
-  (Fase 3.4, D8).
+- [x] Rendición de un viaje compartido: cada chofer rinde su parte (D36).
 - [ ] Comisión de un viaje compartido que factura la agencia o sin factura: si no se
-  reparte a mano, queda sin repartir entre los tramos (D34). Ver si conviene una regla.
+  reparte a mano, queda sin repartir entre los tramos (D34). Si cobra la agencia, ese
+  viaje no se puede rendir hasta repartirla (D36). Ver si conviene una regla.
 - [x] Pagador del viaje: empresa o cliente particular (D32).
 - [x] Factura: con/sin factura, hecha o falta, quién la emite (D33).
 - [x] Cobro: cobrado, fecha de cobro, quién cobró; separado de "rendido" (D33).
-- [ ] Movimientos de saldo; saldo calculado; total de rendición calculado.
+- [x] Saldo calculado y total de rendición calculado; rendición por viaje y chofer (D36).
+- [ ] Movimientos manuales (ajuste, pago a cuenta, saldo inicial) y anular una rendición
+  (Fase 3, paso 4b).
+- [ ] Viajes del dueño: marcarlos rendidos como formalidad, para que no queden como
+  pendientes (Q3).
+- [ ] Lista de choferes con su saldo (pantalla A9): hoy el saldo se pide de a un chofer
+  (`/choferes/{id}/saldo`). Con las listas de la Fase 4.
 - [ ] Auditoría de viajes (fecha, autor, qué cambió) y bloqueo de viajes rendidos.
 - [ ] Reasignación de chofer con historial.
 - [ ] Direcciones sugeridas en cliente/empresa y copia en el viaje.

@@ -44,8 +44,9 @@ public class Viaje extends EntidadBase {
     @OrderBy("id.orden")
     private List<Tramo> tramos = new ArrayList<>();
 
-    @OneToOne(mappedBy = "viajes")
-    private Rendicionxviaje rendicionxviaje;
+    /** Una fila por cada chofer que ya rindió su parte del viaje (D36). */
+    @OneToMany(mappedBy = "viaje")
+    private Set<Rendicionxviaje> rendiciones = new LinkedHashSet<>();
 
     public enum EstadoViaje {
         ASIGNADO,

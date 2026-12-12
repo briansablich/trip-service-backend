@@ -149,8 +149,10 @@ el error antes de mandar. Se agregan en cada paso; la decisión de cada una est�
 - Emisor y quien cobró: la agencia o un chofer. Si es un chofer, se elige entre los
   choferes de los tramos del viaje; si es la agencia, no se elige chofer.
 - **Si factura la agencia, no puede cobrar un chofer:** esa opción no se ofrece.
-- Sin "cobrado", no se piden fecha de cobro ni quién cobró. La fecha de cobro puede
-  faltar.
+- **Quién cobra** y **cobrado** son dos cosas (D35). Quién cobra se puede elegir siempre,
+  antes del cobro; vacío quiere decir "el que factura" y conviene mostrarlo así ("Cobra:
+  el que factura (Juan Pérez)"). Cobrado es el tilde con su fecha; sin el tilde no se
+  pide fecha. La fecha de cobro puede faltar.
 - Comisión entre 0 y el importe del viaje. La sugerencia del 20 % es solo del front.
 - `rendido` solo se muestra (sale de las rendiciones): no se edita. Un viaje rendido se
   muestra bloqueado.
@@ -170,6 +172,37 @@ el error antes de mandar. Se agregan en cada paso; la decisión de cada una est�
   que quedan vacíos valen 0).
 - Tilde **"pagado"** por tramo: solo se ofrece si el viaje lo cobró un chofer y en los
   tramos de los **otros** choferes. Lo marca el dueño o el admin.
+
+### Saldo del chofer (A9, A10, C4; D36)
+- `GET /choferes/{id}/saldo` trae el saldo y la lista de viajes pendientes de rendir con
+  lo que cada uno suma o resta. La ficha del chofer ya no trae `saldo`.
+- Positivo: la agencia le debe al chofer. Negativo: el chofer le debe a la agencia.
+  Conviene decirlo con palabras ("La agencia le debe $ 23.500" / "Debe a la agencia
+  $ 30.200") además del signo y el color.
+- `cobra` de cada viaje, visto desde ese chofer: `AGENCIA`, `EL_CHOFER` u `OTRO_CHOFER`
+  (en ese caso el importe es 0: se arreglan entre choferes).
+- Un viaje con `falta` (quién cobra, el importe o la comisión de su tramo) no suma al
+  saldo: mostrarlo marcado, con lo que falta y un acceso a editar el viaje.
+- Solo entran viajes finalizados o cancelados con costo; los demás no aparecen.
+- El chofer ve solo su saldo. La lista de choferes con saldo (A9) todavía no existe: se
+  pide de a uno.
+
+### Rendiciones (A11 a A13, C5; D36)
+- Nueva rendición: **solo el dueño**; al admin no se le ofrece. Partir del saldo del
+  chofer: se eligen viajes de sus pendientes. Los que tienen `falta` no se pueden elegir.
+- El total lo calcula el sistema: el front puede mostrar la suma de lo elegido como
+  adelanto, pero el que vale es el de la respuesta. Total negativo: el chofer le paga a
+  la agencia; positivo: la agencia le paga al chofer.
+- Se pide la forma de pago (efectivo o transferencia; puede quedar vacía, por ejemplo con
+  total 0) y observaciones. Una rendición sin viajes es válida (para compensar).
+- `POST /rendiciones` responde 201 con la rendición creada (id, fecha, total, autor,
+  viajes). Si un viaje no se puede rendir, 400 con el motivo y no se guarda nada.
+- El detalle muestra fecha, autor (email), forma de pago y total. Las rendiciones
+  anteriores al sistema nuevo no tienen autor ni forma de pago.
+- En un viaje compartido cada chofer rinde su parte: el viaje figura `rendido` recién
+  cuando rindieron todos; al chofer se le muestra rendido cuando rindió la suya.
+- La ruta vieja `/rendicionxchofer/guardar` ya no existe; las consultas
+  `/rendicionxchofer/...` siguen hasta renombrarlas (D29).
 
 ### Lo que ve el chofer (C1 a C3; D34)
 - Ve los viajes en que tiene algún tramo, también los compartidos.

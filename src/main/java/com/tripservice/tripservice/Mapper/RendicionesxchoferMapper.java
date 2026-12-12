@@ -1,8 +1,10 @@
 package com.tripservice.tripservice.Mapper;
 
 import com.tripservice.tripservice.Dto.RendicionesxchoferDto;
+import com.tripservice.tripservice.Dto.UsuarioResumenDto;
 import com.tripservice.tripservice.Entity.Rendicionesxchofer;
 import com.tripservice.tripservice.Entity.Rendicionxviaje;
+import com.tripservice.tripservice.Entity.Usuario;
 import com.tripservice.tripservice.Entity.Viaje;
 import org.mapstruct.*;
 
@@ -15,19 +17,20 @@ import java.util.stream.Collectors;
         uses = ResumenMapper.class)
 public interface RendicionesxchoferMapper {
 
-    @Mapping(target = "rendicionxviajes", ignore = true)
-    // La agencia no sale del pedido: la pone Hibernate con la del usuario (D1).
-    @Mapping(target = "idsistema", ignore = true)
-    @Mapping(target = "agencia", ignore = true)
-    Rendicionesxchofer toEntity(RendicionesxchoferDto rendicionesxchoferDto);
+    // Las rendiciones no se arman desde el pedido: las crea RendicionService (D36).
 
     @Mapping(target = "viajesIds", expression = "java(mapRendicionesToIds(rendicionesxchofer.getRendicionxviajes()))")
+    @Mapping(target = "fecha", source = "fechaHoraCreacion")
     RendicionesxchoferDto toDto(Rendicionesxchofer rendicionesxchofer);
+
+    default UsuarioResumenDto autor(Usuario usuario) {
+        return usuario == null ? null : new UsuarioResumenDto(usuario.getId(), usuario.getEmail());
+    }
 
     default List<Long> mapRendicionesToIds(Set<Rendicionxviaje> nexos) {
         if (nexos == null) return null;
         return nexos.stream()
-                .map(Rendicionxviaje::getViajes)
+                .map(Rendicionxviaje::getViaje)
                 // Orden cronológico por fecha del viaje, con desempate por id (P7)
                 .sorted(Comparator.comparing(Viaje::getFecha, Comparator.nullsLast(Comparator.naturalOrder()))
                         .thenComparing(Viaje::getHoraBusqueda, Comparator.nullsLast(Comparator.naturalOrder()))
@@ -36,9 +39,4 @@ public interface RendicionesxchoferMapper {
                 .collect(Collectors.toList());
     }
 
-    // La agencia no sale del pedido: la pone Hibernate con la del usuario (D1).
-    @Mapping(target = "idsistema", ignore = true)
-    @Mapping(target = "agencia", ignore = true)
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    Rendicionesxchofer partialUpdate(RendicionesxchoferDto rendicionesxchoferDto, @MappingTarget Rendicionesxchofer rendicionesxchofer);
 }

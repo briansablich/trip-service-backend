@@ -70,7 +70,6 @@
           "modelo": 2020,
           "patente": "ABC123"
         },
-        "saldo": 0,
         "idsistema": {
           "estado": true,
           "id": 1,
@@ -124,7 +123,6 @@
           "modelo": 2019,
           "patente": "DEF456"
         },
-        "saldo": 0,
         "idsistema": {
           "estado": true,
           "id": 1,
@@ -178,7 +176,6 @@
           "modelo": 2023,
           "patente": "MNO345"
         },
-        "saldo": 0,
         "idsistema": {
           "estado": true,
           "id": 1,
