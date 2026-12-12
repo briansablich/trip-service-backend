@@ -22,16 +22,16 @@ VALUES
 ('Av. Libertador 987', 'San Isidro', 2, 'Lat:-34.4721, Long:-58.5281', NULL, 1);
 
 -- Ahora 6 personas
-INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI)
+INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI, IDSISTEMA)
 VALUES
-('Juan', 'Pérez', '30111222'),
-('María', 'Gómez', '30222333'),
-('Carlos', 'López', '30333444'),
-('Lucía', 'Martínez', '30444555'),
-('Pedro', 'Fernández', '30555666'),
-('Sofía', 'Ramírez', '30666777'),
-('Jorge', 'Pére', '30111122'),
-('Marta', 'Góz', '30200333');
+('Juan', 'Pérez', '30111222', 1),
+('María', 'Gómez', '30222333', 1),
+('Carlos', 'López', '30333444', 1),
+('Lucía', 'Martínez', '30444555', 1),
+('Pedro', 'Fernández', '30555666', 1),
+('Sofía', 'Ramírez', '30666777', 1),
+('Jorge', 'Pére', '30111122', 1),
+('Marta', 'Góz', '30200333', 1);
 
 -- 3 choferes (Juan, María y Carlos)
 -- SALDO en 0: provisorio, sin regla de negocio. El saldo real se calcula desde los

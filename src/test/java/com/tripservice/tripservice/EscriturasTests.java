@@ -131,8 +131,9 @@ class EscriturasTests extends PruebaApi {
         }
 
         /**
-         * Comportamiento actual incorrecto: desde A3 (Fase 2, paso 5) el alta guarda un domicilio
-         * nuevo antes de fallar, y sin transacción queda suelto (E1, Fase 3).
+         * Comportamiento actual incorrecto: responde 500 (debería ser 409, E1). Desde la Fase 3,
+         * paso 2 el alta es transaccional: el domicilio que guardaba antes de fallar se deshace y
+         * ya no queda suelto. El cuerpo pasa de {@code false} al error genérico, como en p03.
          */
         @Test
         void p08_mismoClienteRepetido() {
@@ -140,8 +141,8 @@ class EscriturasTests extends PruebaApi {
 
             Respuesta r = post("/cliente/guardar", CLIENTE_NUEVO);
 
-            assertThat(r).isEqualTo(new Respuesta(500, "false"));
-            assertThat(List.of(clientes(), personas(), domicilios())).containsExactly(6, 9, 8);
+            assertThat(r.estado()).isEqualTo(500);
+            assertThat(List.of(clientes(), personas(), domicilios())).containsExactly(6, 9, 7);
         }
 
         @Test

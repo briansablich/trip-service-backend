@@ -30,11 +30,12 @@ de mergear.
 | Clase | Qué prueba |
 |---|---|
 | `MigracionesFlywayTests` | Migraciones aplicadas, datos fijos, sin el procedure (V4), tablas en `utf8mb4`. |
+| `MigracionPersonasTests` | V6 sobre una base con datos (en una base aparte del mismo contenedor): cada ficha con una persona de su agencia, copias entre agencias, personas sin ficha, DNI vacío, DNI único por agencia y sin `CHOFERXSISTEMA`. |
 | `ConsultasGetTests` | 33 `GET` contra respuestas de referencia: los 36 que cubría `capturar.ps1`, menos los 5 listados sin paginar que se quitaron, más `/empresa/getpage` y `/vehiculo/getpage` (Fase 2, paso 5). |
 | `EscriturasTests` | Las escrituras 01 a 33 que estaban en la colección `pruebas-manuales`, más la 25b. Sin la 28 y la 29: el borrado de viajes ya no existe (la 27 prueba que la ruta no está). |
 | `OrdenListadosTests` | Orden estable de `/viaje/findpage`, rendiciones y `viajesIds`. |
 | `ConfirmacionesAuditoriaTests` | Hallazgos de `docs/auditoria.md` confirmados con un test (V6, V7, A3, U2). |
-| `FichasTests` | Persona y domicilio de cada ficha (A3) y que un viaje no muestre teléfono, DNI ni email (S5). |
+| `FichasTests` | Persona y domicilio de cada ficha (A3), persona de la agencia del token y DNI único por agencia (D30), y que un viaje no muestre teléfono, DNI ni email (S5). |
 | `ErroresTests` | Formato `ProblemDetail` y códigos 400, 404, 405 y 500 (el 500, llamando al manejador directamente). |
 | `SeguridadTests`, `ClaveJwtTests`, `AltaAgenciaTests` | Login, tokens, sesiones, registro y alta de agencia. |
 | `ConsultasGetConOtraAgenciaTests` | Los mismos 33 `GET` con la agencia 2 cargada: las respuestas no cambian. |
@@ -92,7 +93,7 @@ cambio de comportamiento.
 | Test | Hoy | Hallazgo |
 |---|---|---|
 | `p03_domicilioSinProvincia` | 500 en vez de 400 (ya no queda la persona suelta) | E1 |
-| `p08_mismoClienteRepetido` | Queda un domicilio suelto (el cliente no es transaccional) | E1 |
+| `p08_mismoClienteRepetido` | 500 en vez de 409 (ya no queda el domicilio suelto) | E1 |
 | `p12_mismaEmpresaRepetida` | Se duplica la empresa con el mismo CUIT | E5 |
 | `p23_validaConTotalArbitrario` | El total llega del pedido | P2 |
 | `p24_viajeCancelado` | Rinde un viaje cancelado | P3 |

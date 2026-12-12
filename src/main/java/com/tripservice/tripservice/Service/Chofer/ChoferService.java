@@ -37,6 +37,11 @@ class ChoferService implements IChoferService {
         if (choferDto.getVehiculo() != null) {
             verificador.vehiculo(choferDto.getVehiculo().getId());
         }
+        if (choferDto.getId() != null && choferDto.getPersona() != null) {
+            Chofer actual = choferRepository.findById(choferDto.getId()).orElseThrow();
+            datosDeFicha.verificarDniParaEdicion(
+                    actual.getPersona() == null ? null : actual.getPersona().getId(), choferDto.getPersona().getDni());
+        }
         try {
             // 1. Mapear DTO a Entidad
             Chofer chofer = choferMapper.toEntity(choferDto);

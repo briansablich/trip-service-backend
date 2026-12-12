@@ -11,6 +11,7 @@ import com.tripservice.tripservice.Repository.EmpresaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -38,10 +39,16 @@ class ClienteService implements IClienteService {
 
     //repensar toda esta lógica, debe complejizarse mas
     @Override
+    @Transactional
     public Boolean save(ClienteDto clienteDto) {
         verificador.clienteAEditar(clienteDto.getId());
         if (clienteDto.getEmpresa() != null) {
             verificador.empresa(clienteDto.getEmpresa().id());
+        }
+        if (clienteDto.getId() != null && clienteDto.getPersona() != null) {
+            Cliente actual = clienteRepository.findById(clienteDto.getId()).orElseThrow();
+            datosDeFicha.verificarDniParaEdicion(
+                    actual.getPersona() == null ? null : actual.getPersona().getId(), clienteDto.getPersona().getDni());
         }
         try {
             // 1. Mapear DTO a Entidad
