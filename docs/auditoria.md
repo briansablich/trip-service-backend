@@ -39,7 +39,7 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | A6 | Media | El procedure de viajes rendidos no filtra por agencia | 2 / 3 |
 | U1 | Alta | Usuario atado a una agencia y rol en el usuario | 3.1 |
 | U2 | Media | Unicidad del email distinta en SQL y en la entidad | 3.1 |
-| U3 | Media | `CHOFERXSISTEMA` duplica y no se usa | 3.2 |
+| U3 | Media | `CHOFERXSISTEMA` duplica y no se usa (resuelto) | 3.2 |
 | V1 | Alta | Los viajes se borran físicamente | 2 / 3.5 |
 | V2 | Alta | Un viaje rendido se puede modificar | 3.5 |
 | V3 | Alta | No se guarda autor ni historial de cambios | 3.5 |
@@ -172,6 +172,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   - Tests: `FichasTests` y `ConfirmacionesAuditoriaTests.a3_…`. Efecto conocido: el alta
     de un cliente repetido deja un domicilio suelto porque `ClienteService` no es
     transaccional (E1, prueba p08).
+  - **Fase 3, paso 2:** `PERSONAS` tiene `IDSISTEMA` con `@TenantId` y DNI único por
+    agencia (V6, D30); la búsqueda por DNI ya no necesita las subconsultas.
+    `ClienteService.save` es transaccional y p08 ya no deja el domicilio suelto.
 - **Evidencia:**
   - `PERSONAS` no tiene `IDSISTEMA` (`db/01-schema.sql:62-67`).
     `Service/Chofer/ChoferService.java:47-52` y `Service/Cliente/ClienteService.java:48-53`
@@ -241,7 +244,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** email global único (D2); la entidad está más cerca del dominio que el SQL.
 - **Decisión:** ninguna nueva; se resuelve con U1.
 
-### U3. `CHOFERXSISTEMA` duplica y no se usa — Media
+### U3. `CHOFERXSISTEMA` duplica y no se usa — Media (resuelto)
+- **Resuelto (Fase 3, paso 2):** V6 quita la tabla y se borraron su entidad, DTO, mapper
+  y repositorio.
 - **Evidencia:** `db/01-schema.sql:195-202`, `Entity/Choferxsistema.java`,
   `Repository/ChoferxsistemaRepository.java:7` (sin métodos ni servicio).
 - **Dominio:** `dominio.md:43-45` lo marca para quitar.
@@ -533,6 +538,8 @@ Q1. ¿Cómo se crea el primer dueño de una agencia nueva, si solo el dueño cre
 
 Q2. Personas: ¿un pasajero puede no tener DNI? Si no lo tiene, ¿cómo se evita cargar
 dos veces al mismo cliente dentro de una agencia? (Por agencia, nunca entre agencias.)
+**Respuesta (D30):** el DNI es opcional; evitar el duplicado queda para la búsqueda de
+clientes de la Fase 4.
 
 Q3. El dueño también hace viajes: ¿tiene ficha de chofer, saldo y rendiciones como
 cualquiera, o sus viajes no generan saldo?
@@ -580,6 +587,8 @@ Q16. Comisión: ¿puede ser mayor que el importe del viaje? ¿Puede ser negativa
 Q17. ¿Las fotos de un vehículo se pueden borrar, o también se dan de baja?
 
 Q18. ¿El CUIT de una empresa es único dentro de la agencia? ¿El DNI de un chofer?
+**Respuesta parcial (D30):** el DNI de una persona es único por agencia. El CUIT queda
+para cuando se toquen las empresas.
 
 Q19. Ventana de 2 meses del admin: ¿se cuenta por la fecha del viaje o por la de carga?
 ¿Aplica también a rendiciones y a saldos (que pueden arrastrar viajes más viejos)?

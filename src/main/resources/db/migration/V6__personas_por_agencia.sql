@@ -1,0 +1,57 @@
+-- V6 (Fase 3, paso 2): cada persona pertenece a una agencia (D3, D30) y se quita
+-- CHOFERXSISTEMA, que duplicaba CHOFERES.IDSISTEMA y no se usaba (U3).
+--
+-- Antes de aplicarla sobre una base con datos, revisar que no haya dos personas con el
+-- mismo DNI en la misma agencia: el UNIQUE del final fallaría y MySQL no deshace los
+-- cambios de esquema anteriores. Consulta para revisarlo (debe dar vacío):
+--   SELECT F.IDSISTEMA, P.DNI, COUNT(DISTINCT P.IDPERSONA)
+--   FROM PERSONAS P
+--   JOIN (SELECT PERSONA, IDSISTEMA FROM CHOFERES
+--         UNION SELECT PERSONA, IDSISTEMA FROM CLIENTES) F ON F.PERSONA = P.IDPERSONA
+--   WHERE P.DNI IS NOT NULL
+--   GROUP BY F.IDSISTEMA, P.DNI HAVING COUNT(DISTINCT P.IDPERSONA) > 1;
+
+ALTER TABLE PERSONAS
+    ADD COLUMN IDSISTEMA SMALLINT NULL,
+    ADD COLUMN COPIA_DE INT UNSIGNED NULL;
+
+-- 1. Cada persona toma la agencia de sus fichas (chofer o cliente); si tiene fichas en
+--    más de una agencia, la de id más bajo.
+UPDATE PERSONAS P
+JOIN (SELECT PERSONA, MIN(IDSISTEMA) AS IDSISTEMA
+      FROM (SELECT PERSONA, IDSISTEMA FROM CHOFERES
+            UNION SELECT PERSONA, IDSISTEMA FROM CLIENTES) F
+      GROUP BY PERSONA) A ON A.PERSONA = P.IDPERSONA
+SET P.IDSISTEMA = A.IDSISTEMA;
+
+-- 2. Una persona con fichas en otras agencias se copia, una vez por agencia, y esas
+--    fichas pasan a la copia. Así ninguna agencia comparte personas con otra.
+INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI, IDSISTEMA, COPIA_DE)
+SELECT P.NOMBRES, P.APELLIDOS, P.DNI, F.IDSISTEMA, P.IDPERSONA
+FROM PERSONAS P
+JOIN (SELECT PERSONA, IDSISTEMA FROM CHOFERES
+      UNION SELECT PERSONA, IDSISTEMA FROM CLIENTES) F ON F.PERSONA = P.IDPERSONA
+WHERE F.IDSISTEMA <> P.IDSISTEMA;
+
+UPDATE CHOFERES C
+JOIN PERSONAS N ON N.COPIA_DE = C.PERSONA AND N.IDSISTEMA = C.IDSISTEMA
+SET C.PERSONA = N.IDPERSONA;
+
+UPDATE CLIENTES C
+JOIN PERSONAS N ON N.COPIA_DE = C.PERSONA AND N.IDSISTEMA = C.IDSISTEMA
+SET C.PERSONA = N.IDPERSONA;
+
+-- 3. Un DNI vacío es un DNI que falta: si no, dos personas sin DNI chocarían en el UNIQUE.
+UPDATE PERSONAS SET DNI = NULL WHERE TRIM(DNI) = '';
+
+-- 4. Las personas sin ficha quedaron sueltas por errores anteriores (E1): nada las usa
+--    y no tienen de qué agencia ser.
+DELETE FROM PERSONAS WHERE IDSISTEMA IS NULL;
+
+ALTER TABLE PERSONAS
+    DROP COLUMN COPIA_DE,
+    MODIFY IDSISTEMA SMALLINT NOT NULL,
+    ADD CONSTRAINT FK_PERSONAS_SISTEMA FOREIGN KEY (IDSISTEMA) REFERENCES SISTEMA(IDSISTEMA),
+    ADD CONSTRAINT UNIQUE_DNI_POR_SISTEMA UNIQUE (IDSISTEMA, DNI);
+
+DROP TABLE CHOFERXSISTEMA;

@@ -40,9 +40,8 @@ una agencia de viajes con choferes independientes.
 - La agencia nunca ve a qué otras agencias pertenece el chofer.
 - El sistema (`IDSISTEMA`) sale siempre del usuario autenticado, nunca del cuerpo del
   pedido.
-- Estado actual del esquema (a corregir, ver `docs/pendientes.md`): `PERSONAS` no
-  tiene sistema; `CHOFERXSISTEMA` duplica a `CHOFERES.IDSISTEMA`; `USUARIOS` ata
-  una cuenta a un solo sistema.
+- Cada agencia tiene sus propias personas (nombre y DNI de choferes y clientes). El
+  DNI es opcional y, si está, no se repite dentro de la agencia (D30).
 
 ## Usuarios y roles
 

@@ -98,6 +98,73 @@ class FichasTests extends PruebaApi {
                     .isEqualTo("Carlos Alberto");
             assertThat(contar("SELECT PERSONA FROM CHOFERES WHERE IDCHOFER = 3")).isEqualTo(3);
         }
+
+        /** Fase 3, paso 2: la persona es de la agencia del token (D30), nunca del cuerpo. */
+        @Test
+        void laPersonaNuevaQuedaEnLaAgenciaDelToken() {
+            token = tokenDe(DUENIO_2);
+
+            Respuesta r = post("/cliente/guardar", CLIENTE.formatted("De La Dos", "\"90000201\""));
+
+            assertThat(r).isEqualTo(new Respuesta(200, "true"));
+            assertThat(contar("SELECT IDSISTEMA FROM PERSONAS WHERE NOMBRES = 'De La Dos'")).isEqualTo(2);
+        }
+
+        @Test
+        void conElDniDeOtraAgenciaLaNuevaEsDeLaAgenciaDelToken() {
+            post("/cliente/guardar", CLIENTE.formatted("Ana Otra", "\"40111222\""));
+
+            assertThat(contar("SELECT IDSISTEMA FROM PERSONAS WHERE NOMBRES = 'Ana Otra'")).isEqualTo(1);
+            assertThat(contar("SELECT COUNT(*) FROM PERSONAS WHERE DNI = '40111222'")).isEqualTo(2);
+        }
+
+        /** D30: el DNI es único por agencia; editar una ficha con el DNI de otra persona responde 409. */
+        @Test
+        void editarConElDniDeOtraPersonaDeLaAgenciaResponde409() throws JSONException {
+            JSONObject chofer = new JSONObject(get("/chofer/getporid/3").cuerpo());
+            chofer.getJSONObject("persona").put("dni", "30111222");
+
+            Respuesta r = post("/chofer/guardar", chofer.toString());
+
+            assertThat(r.estado()).isEqualTo(409);
+            assertThat(jdbc.queryForObject("SELECT DNI FROM PERSONAS WHERE IDPERSONA = 3", String.class))
+                    .isEqualTo("30333444");
+        }
+
+        @Test
+        void editarElClienteConElDniDeOtraPersonaDeLaAgenciaResponde409() throws JSONException {
+            JSONObject cliente = new JSONObject(get("/cliente/getporid/5").cuerpo());
+            cliente.getJSONObject("persona").put("dni", "30111222");
+
+            Respuesta r = post("/cliente/guardar", cliente.toString());
+
+            assertThat(r.estado()).isEqualTo(409);
+            assertThat(jdbc.queryForObject("SELECT DNI FROM PERSONAS WHERE IDPERSONA = 5", String.class))
+                    .isEqualTo("30555666");
+        }
+
+        @Test
+        void editarConElDniDeUnaPersonaDeOtraAgenciaSePuede() throws JSONException {
+            JSONObject chofer = new JSONObject(get("/chofer/getporid/3").cuerpo());
+            chofer.getJSONObject("persona").put("dni", "40111222");
+
+            Respuesta r = post("/chofer/guardar", chofer.toString());
+
+            assertThat(r).isEqualTo(new Respuesta(200, "true"));
+            assertThat(jdbc.queryForObject("SELECT DNI FROM PERSONAS WHERE IDPERSONA = 3", String.class))
+                    .isEqualTo("40111222");
+        }
+
+        @Test
+        void unDniEnBlancoCuentaComoSinDni() {
+            post("/cliente/guardar", CLIENTE.formatted("Blanco Uno", "\"  \""));
+            Respuesta r = post("/cliente/guardar", CLIENTE.formatted("Blanco Dos", "\"\""));
+
+            assertThat(r).isEqualTo(new Respuesta(200, "true"));
+            assertThat(contar("""
+                    SELECT COUNT(*) FROM PERSONAS
+                    WHERE NOMBRES IN ('Blanco Uno', 'Blanco Dos') AND DNI IS NULL""")).isEqualTo(2);
+        }
     }
 
     @Nested

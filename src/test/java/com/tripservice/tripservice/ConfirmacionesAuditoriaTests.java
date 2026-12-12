@@ -47,7 +47,7 @@ class ConfirmacionesAuditoriaTests extends PruebaApi {
      */
     @Test
     void a3_choferSinDniConDosPersonasSinDniSeCrea() {
-        jdbc.update("INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI) VALUES ('Sin', 'Dni Uno', NULL), ('Sin', 'Dni Dos', NULL)");
+        jdbc.update("INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI, IDSISTEMA) VALUES ('Sin', 'Dni Uno', NULL, 1), ('Sin', 'Dni Dos', NULL, 1)");
 
         Respuesta r = post("/chofer/guardar", """
                 {"persona": {"nombres": "Otro", "apellidos": "Sin Dni"},

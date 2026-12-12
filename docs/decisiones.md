@@ -172,3 +172,19 @@ cambiar): recursos en plural (`/miembros`, `/sesiones`), la acción la da el mé
 con guion (`/datos-del-servicio`). Las rutas nuevas ya la siguen; las viejas
 (`/viaje/getporid/{id}`, `/chofer/deleteporid/{id}`...) se renombran todas juntas más
 adelante.
+
+## D30. Personas por agencia, con DNI único
+Completa D3 (Fase 3, paso 2; Q18 para personas). `PERSONAS` tiene `IDSISTEMA` y lleva
+`@TenantId`: cada agencia tiene sus propias personas. Dentro de una agencia el DNI es
+único (`UNIQUE (IDSISTEMA, DNI)`):
+- Un alta con el DNI de una persona de la agencia usa esa persona (y descarta el nombre
+  enviado), así la ficha de chofer y la de cliente de alguien comparten nombre y DNI.
+- Editar una ficha con el DNI de otra persona de la agencia responde 409.
+- El mismo DNI en otra agencia es otra persona: las agencias no se reconocen (D3).
+- El DNI es opcional y uno en blanco cuenta como sin DNI. Sin DNI siempre se crea una
+  persona nueva, así que un pasajero puede quedar cargado dos veces; lo evitará la
+  búsqueda de clientes de la Fase 4 (Q2).
+
+La migración V6 dio a cada persona la agencia de sus fichas, copió las que tenían
+fichas en dos agencias (una copia por agencia), borró las que no tenían ficha y quitó
+`CHOFERXSISTEMA`, que duplicaba `CHOFERES.IDSISTEMA`.

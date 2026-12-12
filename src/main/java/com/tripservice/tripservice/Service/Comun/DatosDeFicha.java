@@ -3,6 +3,7 @@ package com.tripservice.tripservice.Service.Comun;
 import com.tripservice.tripservice.Entity.Domicilio;
 import com.tripservice.tripservice.Entity.Persona;
 import com.tripservice.tripservice.Entity.Provincia;
+import com.tripservice.tripservice.Exception.ConflictoException;
 import com.tripservice.tripservice.Repository.DomicilioRepository;
 import com.tripservice.tripservice.Repository.PersonaRepository;
 import org.springframework.stereotype.Component;
@@ -12,9 +13,10 @@ import java.util.Objects;
 /**
  * Persona y domicilio de una ficha de chofer, cliente o empresa (A3).
  * <ul>
- *   <li>Persona, al crear: se reusa solo si ya es chofer o cliente de la misma agencia con
- *       ese DNI. Sin DNI se crea una nueva.</li>
- *   <li>Persona, al editar: se actualiza la persona de la ficha.</li>
+ *   <li>Persona, al crear: se reusa la persona de la agencia con ese DNI, que es único por
+ *       agencia (D30). Sin DNI se crea una nueva. Un DNI en blanco cuenta como sin DNI.</li>
+ *   <li>Persona, al editar: se actualiza la persona de la ficha. Su DNI no puede pasar a
+ *       ser el de otra persona de la agencia (409).</li>
  *   <li>Domicilio: nunca se modifica uno guardado. Al crear se guarda uno nuevo; al editar
  *       se deja el actual si no cambió y, si cambió, se guarda uno nuevo. Así una ficha no
  *       cambia la dirección de otra ni la de un viaje ya hecho.</li>
@@ -33,13 +35,28 @@ public class DatosDeFicha {
 
     public Persona personaParaAlta(Persona recibida) {
         if (recibida == null) return null;
-        String dni = recibida.getDni();
-        if (dni != null && !dni.isBlank()) {
-            var existentes = personas.findDeLaAgenciaPorDni(dni);
-            if (!existentes.isEmpty()) return existentes.getFirst();
+        String dni = normalizarDni(recibida.getDni());
+        if (dni != null) {
+            var existente = personas.findByDni(dni);
+            if (existente.isPresent()) return existente.get();
         }
         recibida.setId(null);
+        recibida.setDni(dni);
         return personas.save(recibida);
+    }
+
+    /**
+     * Para llamar antes de guardar una ficha que se edita: el DNI recibido no puede ser el de
+     * otra persona de la agencia (D30). {@code idActual} es el id de la persona de la ficha.
+     */
+    public void verificarDniParaEdicion(Integer idActual, String dniRecibido) {
+        String dni = normalizarDni(dniRecibido);
+        if (dni == null) return;
+        personas.findByDni(dni)
+                .filter(otra -> !otra.getId().equals(idActual))
+                .ifPresent(otra -> {
+                    throw new ConflictoException("Ya hay otra persona con ese DNI en la agencia.");
+                });
     }
 
     /** {@code idActual} es el id de la persona guardada de la ficha que se edita. */
@@ -49,7 +66,7 @@ public class DatosDeFicha {
         if (actual == null) return personaParaAlta(recibida);
         actual.setNombres(recibida.getNombres());
         actual.setApellidos(recibida.getApellidos());
-        actual.setDni(recibida.getDni());
+        actual.setDni(normalizarDni(recibida.getDni()));
         return personas.save(actual);
     }
 
@@ -60,6 +77,10 @@ public class DatosDeFicha {
         if (actual != null && mismaDireccion(actual, recibido)) return actual;
         recibido.setId(null);
         return domicilios.save(recibido);
+    }
+
+    private static String normalizarDni(String dni) {
+        return dni == null || dni.isBlank() ? null : dni.trim();
     }
 
     private static boolean mismaDireccion(Domicilio a, Domicilio b) {

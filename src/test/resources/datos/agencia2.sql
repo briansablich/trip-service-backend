@@ -9,9 +9,9 @@ INSERT INTO VEHICULOS (TIPO, MODELO, NOMBREMODELO, MARCA, PATENTE, TAXI, IDSISTE
 INSERT INTO DOMICILIOS (DIRECCION, LOCALIDAD, PROVINCIA, UBICACION, OBSERVACIONES, IDSISTEMA) VALUES
 ('Calle Falsa 100', 'Córdoba', 5, NULL, NULL, 2);                             -- domicilio 7
 
-INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI) VALUES
-('Ana', 'Sosa', '40111222'),                                                   -- persona 9
-('Luis', 'Díaz', '40222333');                                                  -- persona 10
+INSERT INTO PERSONAS (NOMBRES, APELLIDOS, DNI, IDSISTEMA) VALUES
+('Ana', 'Sosa', '40111222', 2),                                                -- persona 9
+('Luis', 'Díaz', '40222333', 2);                                               -- persona 10
 
 INSERT INTO CHOFERES (PERSONA, VEHICULO, SALDO, OBSERVACIONES, IDSISTEMA, ESTADO, DOMICILIO, TELEFONO, EMAIL) VALUES
 (9, 6, 0.00, 'Chofer de la agencia 2', 2, TRUE, 7, '1170000001', 'ana.sosa@mail.com');         -- chofer 4

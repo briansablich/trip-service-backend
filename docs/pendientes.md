@@ -33,15 +33,20 @@
 - [x] Sin borrado físico de viajes ni de vehículos (V1, B3).
 - [ ] Renombrar las rutas `DELETE .../deleteporid` y `/vehiculo/delete...`, que solo
   activan o desactivan, y la ruta de cancelar viajes (Fase 4, junto con las pantallas).
-- [ ] Alta de cliente repetido deja un domicilio suelto: `ClienteService` sin
-  transacción (E1, Fase 3).
+- [x] Alta de cliente repetido deja un domicilio suelto: `ClienteService` sin
+  transacción (E1, Fase 3, paso 2).
+- [ ] Alta de un chofer o cliente que ya existe en la agencia (mismo DNI) responde 500;
+  debería ser 409.
+- [ ] CUIT de empresa único por agencia (la otra mitad de Q18; hoy se duplica, E5).
 - [ ] Orden declarado en las otras listas de viajes (por chofer, cliente, empresa y entre
   fechas). Hoy salen por id sin garantía; se resuelve en la Fase 4.
 
 ## Modelo de datos (según `docs/dominio.md`)
 
 - [x] Cuenta global + membresía por agencia (V5, D28).
-- [ ] `PERSONAS` con `IDSISTEMA`; quitar `CHOFERXSISTEMA` (duplica `CHOFERES.IDSISTEMA`).
+- [x] `PERSONAS` con `IDSISTEMA` y DNI único por agencia; sin `CHOFERXSISTEMA` (V6, D30).
+- [ ] Evitar cargar dos veces al mismo pasajero sin DNI: búsqueda de clientes antes del
+  alta (Q2, Fase 4).
 - [ ] Tramos por viaje (chofer, origen, destino, parte del importe).
 - [ ] Pagador del viaje: empresa o cliente particular.
 - [ ] Factura: con/sin factura, hecha o falta, quién la emite.
@@ -57,8 +62,18 @@
 - [ ] Bloquear o desbloquear una cuenta entera sin tocar la base (hoy `USUARIOS.ACTIVO`
   se cambia a mano).
 - [ ] Renombrar los endpoints viejos según D29 (todos juntos).
-- [ ] Alta de chofer por email de cuenta, sin invitación (verificar email; aviso al chofer).
-  Hasta entonces, registrar un email que ya tiene cuenta responde 409 (D28).
+- [ ] **Invitación por email al registrar un usuario** (acordado; se hace cuando haya
+  envío de emails). Reemplaza la parte de D14 "no acepta invitaciones": registrarlo como
+  decisión nueva y actualizar `dominio.md`.
+  - El dueño carga email, rol y ficha, sin contraseña, y siempre recibe la misma
+    respuesta ("usuario creado, se le envió una invitación"): nunca sabe si el email ya
+    tenía cuenta (D3). Hoy responde 409 en ese caso (D28), y eso lo revela.
+  - Se crea la membresía pendiente y se manda un email con un enlace. Con cuenta: entra
+    con su contraseña y acepta. Sin cuenta: elige su contraseña (esto verifica el email).
+  - Hasta aceptar no entra a esa agencia; en `/miembros` figura como pendiente.
+  - Sí se informa lo que el dueño ya ve en su agencia: email ya miembro de ella o ficha
+    que ya tiene usuario.
+  - Falta definir el proveedor de email (SMTP, SendGrid, SES...) y sus credenciales.
 - [ ] Consulta de próximos viajes del chofer entre agencias (cruza `IDSISTEMA`, con pruebas).
 - [ ] Registro de avisos enviados al cliente (DTOs de mensaje, plantilla, estado de envío).
 
