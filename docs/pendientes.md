@@ -17,6 +17,7 @@
 - [x] `UsuarioService.registrarUsuario` imprime el hash de la contraseña.
 - [ ] Límite de intentos de login (fuerza bruta).
 - [ ] Cambiar la contraseña propia y recuperar la contraseña olvidada.
+  - Los tests del email de recupero usan Mailpit (ver "Invitación por email").
 - [ ] Borrar las filas viejas de `SESIONES` (anuladas o vencidas) cada tanto.
 
 ## Datos y reglas
@@ -25,7 +26,7 @@
 - [ ] La rendición no calcula el total ni valida el estado del viaje.
 - [ ] `ChoferService.save` atrapa excepciones y puede dejar datos a medias.
 - [ ] `Chofer.estado` es `false` por defecto en Java y `TRUE` en SQL.
-- [ ] Los filtros por fecha usan UTC.
+- [x] Los filtros por fecha usan UTC (todo en horario de Argentina, D31).
 - [x] Desempate en `/viaje/findpage` (`findAllByOrderByFechahoraviajeDescIdDesc`).
 - [x] Orden estable de `viajesIds` y de `findAll`/`findByChofer` en rendiciones.
 - [x] Respuestas sin datos personales de más y sin listas completas sin paginar (S5).
@@ -55,6 +56,11 @@
 - [ ] Auditoría de viajes (fecha, autor, qué cambió) y bloqueo de viajes rendidos.
 - [ ] Reasignación de chofer con historial.
 - [ ] Direcciones sugeridas en cliente/empresa y copia en el viaje.
+- [ ] **Alta rápida con dirección nueva** (prioridad, a revisar con la Fase 3.7 o antes):
+  hoy el viaje solo puede usar una dirección ya guardada (la del cliente, la de la
+  empresa), referida por su id. El despachador tiene que poder escribir una dirección
+  nueva en el mismo alta. El alta rápida es clave en los momentos de alta demanda y tiene
+  que ser flexible: para el origen y el destino alcanza con la zona o la dirección (D32).
 - [ ] Admin limitado a los últimos 2 meses; solo el dueño asigna roles.
 - [ ] **Pregunta:** qué datos de su vehículo puede editar el chofer (pantalla C6). Hoy
   solo lo ve.
@@ -74,6 +80,10 @@
   - Sí se informa lo que el dueño ya ve en su agencia: email ya miembro de ella o ficha
     que ya tiene usuario.
   - Falta definir el proveedor de email (SMTP, SendGrid, SES...) y sus credenciales.
+  - **Pruebas de emails con Mailpit** (acordado): un contenedor de Mailpit en
+    Testcontainers como servidor SMTP de los tests, y los tests leen por su API el email
+    recibido (destinatario, asunto, enlace) para seguir el enlace. Vale para la invitación,
+    la verificación de email y el recupero de contraseña. Nada sale a un servidor real.
 - [ ] Consulta de próximos viajes del chofer entre agencias (cruza `IDSISTEMA`, con pruebas).
 - [ ] Registro de avisos enviados al cliente (DTOs de mensaje, plantilla, estado de envío).
 

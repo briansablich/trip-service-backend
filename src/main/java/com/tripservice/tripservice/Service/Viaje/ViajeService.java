@@ -11,6 +11,7 @@ import com.tripservice.tripservice.Mapper.ViajeMapper;
 import com.tripservice.tripservice.Repository.ChoferRepository;
 import com.tripservice.tripservice.Repository.ClienteRepository;
 import com.tripservice.tripservice.Repository.ViajeRepository;
+import com.tripservice.tripservice.Exception.DatoInvalidoException;
 import com.tripservice.tripservice.Exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -20,10 +21,8 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 
 
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
@@ -75,7 +74,7 @@ class ViajeService implements IViajeService {
 
     @Override
     public Page<ViajeDto> findPageOrderByFechahoraviaje(Pageable pageable) {
-        Page<Viaje> viajesPage = viajeRepository.findAllByOrderByFechahoraviajeDescIdDesc(pageable);
+        Page<Viaje> viajesPage = viajeRepository.findAllByOrderByFechaDescHoraBusquedaDescIdDesc(pageable);
         // En paginación, si la página está vacía no solemos lanzar excepción,
         // simplemente devolvemos la página vacía para que el front lo maneje.
         return viajesPage.map(viajeMapper::toDto);
@@ -83,19 +82,14 @@ class ViajeService implements IViajeService {
 
     @Override
     public Page<ViajeDto> findByEntreFechahoraviaje(LocalDate fecha1, LocalDate fecha2, Pageable pageable) {
-        Instant inicio = fecha1.atStartOfDay(ZoneOffset.UTC).toInstant();
-        Instant fin = fecha2.atTime(LocalTime.MAX).atZone(ZoneOffset.UTC).toInstant(); // Fin del día 2
-
-        return viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable)
+        // Días de Argentina, ambos incluidos (D31; antes se cortaban en UTC, V13).
+        return viajeRepository.findByFechaEntre(fecha1, fecha2, pageable)
                 .map(viajeMapper::toDto);
     }
 
     @Override
     public Page<ViajeDto> findByFechahoraviajeEspecifica(LocalDate fecha1, Pageable pageable) {
-        Instant inicio = fecha1.atStartOfDay(ZoneOffset.UTC).toInstant();
-        Instant fin = fecha1.atTime(LocalTime.MAX).atZone(ZoneOffset.UTC).toInstant();
-
-        return viajeRepository.findByFechahoraviajeBetween(inicio, fin, pageable)
+        return viajeRepository.findByFechaEntre(fecha1, fecha1, pageable)
                 .map(viajeMapper::toDto);
     }
 
@@ -135,12 +129,25 @@ class ViajeService implements IViajeService {
     @Override
     @Transactional
     public Boolean save(ViajeDto viajeDto) {
+        verificarDatosMinimos(viajeDto);
         verificador.viajeAEditar(viajeDto.getId());
         if (viajeDto.getChofer() != null) {
             verificador.chofer(viajeDto.getChofer().id());
         }
-        if (viajeDto.getCliente() != null) {
-            verificador.cliente(viajeDto.getCliente().id());
+        verificador.cliente(viajeDto.getCliente().id());
+        if (viajeDto.getEmpresaPagadora() != null) {
+            verificador.empresa(viajeDto.getEmpresaPagadora().id());
+        }
+        if (viajeDto.getClientePagador() != null) {
+            verificador.cliente(viajeDto.getClientePagador().id());
+        }
+        if (viajeDto.getEstado() == null) {
+            viajeDto.setEstado(Viaje.EstadoViaje.SIN_ASIGNAR);
+        }
+        // Jackson arma el DTO por constructor: el valor por defecto del campo no se aplica.
+        // "pagado" se reemplaza por el cobro en la Fase 3, paso 3b.
+        if (viajeDto.getPagado() == null) {
+            viajeDto.setPagado(false);
         }
         if (viajeDto.getDomiciliosxviajes() != null) {
             viajeDto.getDomiciliosxviajes().stream()
@@ -157,6 +164,71 @@ class ViajeService implements IViajeService {
             log.error("Error al guardar viaje: {}", e.getMessage());
             return false;
         }
+    }
+
+    /**
+     * Lo mínimo de un viaje, al crearlo y al editarlo (alta rápida, D32): pasajero, un solo
+     * pagador, día, hora de búsqueda, y para el origen y el destino la zona o la dirección
+     * (no hacen falta las dos). El resto se completa después.
+     */
+    private static void verificarDatosMinimos(ViajeDto viaje) {
+        List<String> faltan = new ArrayList<>();
+        if (viaje.getCliente() == null || viaje.getCliente().id() == null) faltan.add("cliente");
+        if (viaje.getFecha() == null) faltan.add("fecha");
+        if (viaje.getHoraBusqueda() == null) faltan.add("horaBusqueda");
+        if (vacio(viaje.getZonaOrigen()) && ordenDeDireccion(viaje, true) == null) {
+            faltan.add("zonaOrigen o dirección de origen");
+        }
+        if (vacio(viaje.getZonaDestino()) && ordenDeDireccion(viaje, false) == null) {
+            faltan.add("zonaDestino o dirección de destino");
+        }
+        boolean pagaEmpresa = viaje.getEmpresaPagadora() != null && viaje.getEmpresaPagadora().id() != null;
+        boolean pagaCliente = viaje.getClientePagador() != null && viaje.getClientePagador().id() != null;
+        if (!pagaEmpresa && !pagaCliente) faltan.add("empresaPagadora o clientePagador");
+        if (!faltan.isEmpty()) {
+            throw new DatoInvalidoException("Faltan datos del viaje: " + String.join(", ", faltan) + ".");
+        }
+        if (pagaEmpresa && pagaCliente) {
+            throw new DatoInvalidoException("El viaje lo paga una empresa o un cliente, no los dos.");
+        }
+        if (viaje.getDomiciliosxviajes() != null) {
+            List<Short> ordenes = viaje.getDomiciliosxviajes().stream()
+                    .map(d -> d.getId() == null ? null : d.getId().getOrden())
+                    .toList();
+            if (ordenes.stream().anyMatch(o -> o == null || o < 1)) {
+                throw new DatoInvalidoException("Cada dirección del viaje lleva su orden: 1 es el origen.");
+            }
+            if (ordenes.stream().distinct().count() < ordenes.size()) {
+                throw new DatoInvalidoException("Dos direcciones del viaje tienen el mismo orden.");
+            }
+            if (viaje.getDomiciliosxviajes().stream()
+                    .anyMatch(d -> d.getDomicilio() == null || d.getDomicilio().getId() == null)) {
+                throw new DatoInvalidoException("Cada dirección del viaje indica su domicilio.");
+            }
+        }
+    }
+
+    /**
+     * Orden de la dirección de origen ({@code origen}) o de destino entre los domicilios del
+     * viaje, o {@code null} si no hay (D32): la de orden 1 es el origen, la de orden más alto
+     * es el destino y las del medio son paradas. Un viaje con una sola dirección no tiene
+     * dirección de destino.
+     */
+    private static Short ordenDeDireccion(ViajeDto viaje, boolean origen) {
+        if (viaje.getDomiciliosxviajes() == null) return null;
+        List<Short> ordenes = viaje.getDomiciliosxviajes().stream()
+                .filter(d -> d.getDomicilio() != null && d.getDomicilio().getId() != null)
+                .filter(d -> d.getId() != null && d.getId().getOrden() != null)
+                .map(d -> d.getId().getOrden())
+                .sorted()
+                .toList();
+        if (origen) return ordenes.contains((short) 1) ? (short) 1 : null;
+        Short ultimo = ordenes.isEmpty() ? null : ordenes.getLast();
+        return ultimo != null && ultimo > 1 ? ultimo : null;
+    }
+
+    private static boolean vacio(String texto) {
+        return texto == null || texto.isBlank();
     }
 
 }

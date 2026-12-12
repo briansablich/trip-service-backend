@@ -58,25 +58,25 @@ VALUES
 (8, 2, 'Cliente con pagos diferidos', 1, TRUE, 2, '1160022002', 'Marta.goz@mail.com');
 
 INSERT INTO VIAJES 
-    (CHOFER, CLIENTE, TIPOVIAJE, IMPORTE, COMISION, ESTADO, FECHAHORAVIAJE, FECHAHORACREACION, FECHAHORAACTUALIZACION, PAGADO, FACTURA, MEDIODEPAGO, IDSISTEMA)
+    (CHOFER, CLIENTE, EMPRESAPAGADORA, CLIENTEPAGADOR, TIPOVIAJE, IMPORTE, COMISION, ESTADO, FECHA, HORABUSQUEDA, ZONAORIGEN, ZONADESTINO, FECHAHORACREACION, FECHAHORAACTUALIZACION, PAGADO, FACTURA, MEDIODEPAGO, IDSISTEMA)
 VALUES
-    (1, 1, 'Normal', 1500.00, 150.00, 'ASIGNADO', DATE_SUB(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1001, 'Efectivo', 1),
-    (1, 2, 'Premium', 3000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1002, 'Tarjeta', 1),
-    (3, 3, 'Normal', 500.75, 50.08, 'CANCELADO', NOW(), NOW(), NOW(), 0, 1003, 'Efectivo', 1),
-    (1, 1, 'Normal', 1300.00, 150.00, 'FINALIZADO', NOW(), NOW(), NOW(), 0, 1004, 'Efectivo', 1),
-    (1, 3, 'Normal', 1800.00, 150.00, 'FINALIZADO', DATE_SUB(NOW(), INTERVAL 2 DAY), NOW(), NOW(), 0, 1017, 'Efectivo', 1),
-    (2, 2, 'Premium', 2000.50, 300.05, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1005, 'Tarjeta', 1),
-    (3, 3, 'Normal', 2500.75, 50.08, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1006, 'Efectivo', 1),
-    (2, 1, 'Premium', 2800.00, 280.00, 'ASIGNADO', NOW(), NOW(), NOW(), 1, 1007, 'Tarjeta', 1),
-	(3, 2, 'Normal', 1200.00, 120.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 3 HOUR), NOW(), NOW(), 0, 1008, 'Efectivo', 1),
-    (1, 3, 'Normal', 950.00, 95.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1009, 'Efectivo', 1),
-    (2, 4, 'Normal', 3500.00, 350.00, 'CANCELADO_CON_COSTO', DATE_ADD(NOW(), INTERVAL 12 HOUR), NOW(), NOW(), 0, 1010, 'Transferencia', 1),
-    (3, 5, 'Normal', 1750.00, 175.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1011, 'Efectivo', 1),
-    (1, 1, 'Premium', 4200.00, 420.00, 'FINALIZADO', NOW(), NOW(), NOW(), 0, 1012, 'Tarjeta', 1),
-    (2, 3, 'Normal', 600.00, 60.00, 'CANCELADO', DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), NOW(), 0, 1013, 'Efectivo', 1),
-    (1, 5, 'Normal', 2200.00, 220.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1014, 'Tarjeta', 1),
-    (3, 4, 'Normal', 1100.00, 110.00, 'ASIGNADO', DATE_ADD(NOW(), INTERVAL 5 HOUR), NOW(), NOW(), 0, 1015, 'Efectivo', 1),
-    (2, 2, 'Premium', 3100.00, 310.00, 'FINALIZADO', NOW(), NOW(), NOW(), 1, 1016, 'Transferencia', 1);
+    (1, 1, 1, NULL, 'RESERVA', 1500.00, 150.00, 'ASIGNADO', DATE(DATE_SUB(NOW(), INTERVAL 1 DAY)), TIME(DATE_SUB(NOW(), INTERVAL 1 DAY)), 'Morón', 'Centro', NOW(), NOW(), 0, 1001, 'EFECTIVO', 1),
+    (1, 2, 2, NULL, 'DE_MOMENTO', 3000.50, 300.05, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Berazategui', 'Centro', NOW(), NOW(), 1, 1002, 'TARJETA', 1),
+    (3, 3, NULL, 3, 'RESERVA', 500.75, 50.08, 'CANCELADO', DATE(NOW()), TIME(NOW()), 'Paternal', 'Centro', NOW(), NOW(), 0, 1003, 'EFECTIVO', 1),
+    (1, 1, 1, NULL, 'RESERVA', 1300.00, 150.00, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Quilmes', 'Palermo', NOW(), NOW(), 0, 1004, 'EFECTIVO', 1),
+    (1, 3, NULL, 3, 'RESERVA', 1800.00, 150.00, 'FINALIZADO', DATE(DATE_SUB(NOW(), INTERVAL 2 DAY)), TIME(DATE_SUB(NOW(), INTERVAL 2 DAY)), 'Lanús', 'Recoleta', NOW(), NOW(), 0, 1017, 'EFECTIVO', 1),
+    (2, 2, 2, NULL, 'DE_MOMENTO', 2000.50, 300.05, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Ramos Mejía', 'Belgrano', NOW(), NOW(), 1, 1005, 'TARJETA', 1),
+    (3, 3, NULL, 3, 'RESERVA', 2500.75, 50.08, 'CANCELADO', DATE(DATE_ADD(NOW(), INTERVAL 1 DAY)), TIME(DATE_ADD(NOW(), INTERVAL 1 DAY)), 'Avellaneda', 'Caballito', NOW(), NOW(), 0, 1006, 'EFECTIVO', 1),
+    (2, 1, 1, NULL, 'DE_MOMENTO', 2800.00, 280.00, 'ASIGNADO', DATE(NOW()), TIME(NOW()), 'Morón', 'Centro', NOW(), NOW(), 1, 1007, 'TARJETA', 1),
+	(3, 2, 2, NULL, 'RESERVA', 1200.00, 120.00, 'ASIGNADO', DATE(DATE_ADD(NOW(), INTERVAL 3 HOUR)), TIME(DATE_ADD(NOW(), INTERVAL 3 HOUR)), 'Berazategui', 'Centro', NOW(), NOW(), 0, 1008, 'EFECTIVO', 1),
+    (1, 3, NULL, 3, 'RESERVA', 950.00, 95.00, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Paternal', 'Centro', NOW(), NOW(), 1, 1009, 'EFECTIVO', 1),
+    (2, 4, 1, NULL, 'RESERVA', 3500.00, 350.00, 'CANCELADO_CON_COSTO', DATE(DATE_ADD(NOW(), INTERVAL 12 HOUR)), TIME(DATE_ADD(NOW(), INTERVAL 12 HOUR)), 'Quilmes', 'Palermo', NOW(), NOW(), 0, 1010, 'TRANSFERENCIA', 1),
+    (3, 5, 2, NULL, 'RESERVA', 1750.00, 175.00, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Lanús', 'Recoleta', NOW(), NOW(), 1, 1011, 'EFECTIVO', 1),
+    (1, 1, 1, NULL, 'DE_MOMENTO', 4200.00, 420.00, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Ramos Mejía', 'Belgrano', NOW(), NOW(), 0, 1012, 'TARJETA', 1),
+    (2, 3, NULL, 3, 'RESERVA', 600.00, 60.00, 'CANCELADO', DATE(DATE_ADD(NOW(), INTERVAL 1 DAY)), TIME(DATE_ADD(NOW(), INTERVAL 1 DAY)), 'Avellaneda', 'Caballito', NOW(), NOW(), 0, 1013, 'EFECTIVO', 1),
+    (1, 5, 2, NULL, 'RESERVA', 2200.00, 220.00, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Morón', 'Centro', NOW(), NOW(), 1, 1014, 'TARJETA', 1),
+    (3, 4, 1, NULL, 'RESERVA', 1100.00, 110.00, 'ASIGNADO', DATE(DATE_ADD(NOW(), INTERVAL 5 HOUR)), TIME(DATE_ADD(NOW(), INTERVAL 5 HOUR)), 'Berazategui', 'Centro', NOW(), NOW(), 0, 1015, 'EFECTIVO', 1),
+    (2, 2, 2, NULL, 'DE_MOMENTO', 3100.00, 310.00, 'FINALIZADO', DATE(NOW()), TIME(NOW()), 'Paternal', 'Centro', NOW(), NOW(), 1, 1016, 'TRANSFERENCIA', 1);
     
 -- TOTALRENDIDO provisorio, sin regla de negocio: suma de los importes de los viajes
 -- rendidos (1, 2 y 4): 1500.00 + 3000.50 + 1300.00 = 5800.50. El total real lo

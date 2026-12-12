@@ -118,9 +118,11 @@ class AislamientoTests extends PruebaApi {
     class EscriturasContraLaOtraAgencia {
 
         private static final String VIAJE = """
-                {%s "chofer": {"id": %d}, "cliente": {"id": %d}, "tipoviaje": "Normal", "importe": 1000,
-                 "comision": 100, "estado": "ASIGNADO", "fechahoraviaje": "2030-01-15T15:00:00Z",
-                 "pagado": false, "factura": 9100, "mediodepago": "Efectivo", "idsistema": {"id": 2},
+                {%s "chofer": {"id": %d}, "cliente": {"id": %d}, "clientePagador": {"id": %3$d},
+                 "tipoviaje": "RESERVA", "importe": 1000,
+                 "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
+                 "zonaOrigen": "Morón", "zonaDestino": "Centro",
+                 "pagado": false, "factura": 9100, "mediodepago": "EFECTIVO", "idsistema": {"id": 2},
                  "domiciliosxviajes": %s}""";
 
         private void datoInvalido(Respuesta r, String detalle) throws JSONException {
@@ -146,7 +148,7 @@ class AislamientoTests extends PruebaApi {
 
         @Test
         void viajeConDomicilioDeOtraAgencia() throws JSONException {
-            datoInvalido(post("/viaje/guardar", VIAJE.formatted("", 1, 1, "[{\"domicilio\": {\"id\": 7}}]")),
+            datoInvalido(post("/viaje/guardar", VIAJE.formatted("", 1, 1, "[{\"id\": {\"orden\": 1}, \"domicilio\": {\"id\": 7}}]")),
                     "No existe el domicilio 7 en esta agencia.");
             assertThat(viajesConFactura9100()).isZero();
         }
@@ -242,9 +244,11 @@ class AislamientoTests extends PruebaApi {
         void laAgencia2GuardaEnLaSuya() {
             token = tokenDe(DUENIO_2);
             Respuesta r = post("/viaje/guardar", """
-                    {"chofer": {"id": 4}, "cliente": {"id": 6}, "tipoviaje": "Normal", "importe": 1000,
-                     "comision": 100, "estado": "ASIGNADO", "fechahoraviaje": "2030-01-15T15:00:00Z",
-                     "pagado": false, "factura": 9200, "mediodepago": "Efectivo", "idsistema": {"id": 1},
+                    {"chofer": {"id": 4}, "cliente": {"id": 6}, "empresaPagadora": {"id": 3},
+                     "tipoviaje": "RESERVA", "importe": 1000,
+                     "comision": 100, "estado": "ASIGNADO", "fecha": "2030-01-15", "horaBusqueda": "12:00",
+                     "zonaOrigen": "Morón", "zonaDestino": "Centro",
+                     "pagado": false, "factura": 9200, "mediodepago": "EFECTIVO", "idsistema": {"id": 1},
                      "domiciliosxviajes": []}""");
 
             assertThat(r.estado()).isEqualTo(201);

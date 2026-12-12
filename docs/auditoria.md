@@ -45,17 +45,17 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 | V3 | Alta | No se guarda autor ni historial de cambios | 3.5 |
 | V4 | Alta | Un viaje tiene un solo chofer: no hay tramos | 3.3 |
 | V5 | Alta | `PAGADO` mezcla cobrado y rendido; no se sabe quién cobró | 3.3 |
-| V6 | Media | Editar un viaje falla (confirmado) | 3.5 |
-| V7 | Media | Un viaje sin estado falla (confirmado) | 3.3 |
+| V6 | Media | Editar un viaje falla (resuelto) | 3.3 |
+| V7 | Media | Un viaje sin estado falla (resuelto) | 3.3 |
 | V8 | Media | Factura reducida a un número | 3.3 |
-| V9 | Media | El pagador se deduce del pasajero | 3.3 |
-| V10 | Media | Faltan datos del viaje del dominio | 3.3 |
+| V9 | Media | El pagador se deduce del pasajero (resuelto) | 3.3 |
+| V10 | Media | Faltan datos del viaje del dominio (resuelto) | 3.3 |
 | V11 | Media | Las direcciones del viaje no son una copia | 3.7 |
 | V12 | Media | La reasignación no deja historial | 3.6 |
-| V13 | Media | Filtros por fecha en UTC | Abierto |
-| V14 | Baja | Tipo de viaje y medio de pago como texto libre y obligatorio | 3.3 |
+| V13 | Media | Filtros por fecha en UTC (resuelto) | 3.3 |
+| V14 | Baja | Tipo de viaje y medio de pago como texto libre y obligatorio (resuelto) | 3.3 |
 | V15 | Baja | Orden no estable en `/viaje/findpage` (resuelto) | 1 |
-| V16 | Media | Crear un viaje sin `domiciliosxviajes` falla | 3.3 |
+| V16 | Media | Crear un viaje sin `domiciliosxviajes` falla (resuelto) | 3.3 |
 | P1 | Alta | El saldo del chofer se guarda y llega del pedido | 3.4 |
 | P2 | Alta | El total de la rendición llega del pedido | 3.4 |
 | P3 | Alta | La rendición no valida estado ni cobro del viaje | 3.4 |
@@ -295,7 +295,9 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   `dominio.md:157-171`). Sin esto no se puede calcular ningún saldo.
 - **Decisión:** ninguna nueva (Fase 3.3).
 
-### V6. Editar un viaje falla — Media (confirmado)
+### V6. Editar un viaje falla — Media (resuelto)
+- **Resuelto (Fase 3, paso 3a):** `FECHAHORACREACION` no se actualiza al editar.
+  Test: `ConfirmacionesAuditoriaTests.v6_editarUnViaje`.
 - **Evidencia:** `ViajeDto` no tiene fecha de creación; al guardar con id, `save` hace
   `merge` y copia `fechaHoraCreacion = null` (`Entity/EntidadBase.java:21-23`, sin
   `updatable = false`). La columna es `NOT NULL` (`db/01-schema.sql:127`). Confirmado:
@@ -304,7 +306,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** un viaje finalizado y no rendido se puede corregir (`dominio.md:123-124`).
 - **Decisión:** congelado en `v6_editarUnViajeFalla`; se arregla en la Fase 3.5.
 
-### V7. Un viaje sin estado falla — Media (confirmado)
+### V7. Un viaje sin estado falla — Media (resuelto)
+- **Resuelto (Fase 3, paso 3a):** sin estado, el viaje empieza `SIN_ASIGNAR` (D32).
 - **Evidencia:** `Entity/Viaje.java:63-65` no tiene valor por defecto en Java. Confirmado:
   Hibernate rechaza el guardado (`not-null property references a null or transient
   value ... Viaje.estado`), `ViajeService` lo atrapa y responde 500 `false`.
@@ -319,14 +322,16 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   (`dominio.md:105-106`).
 - **Decisión:** formato del número (Q8) y si puede repetirse.
 
-### V9. El pagador se deduce del pasajero — Media
+### V9. El pagador se deduce del pasajero — Media (resuelto)
+- **Resuelto (Fase 3, paso 3a):** pagador propio del viaje (D32).
 - **Evidencia:** `Repository/ViajeRepository.java:24-25` busca los viajes de una empresa
   por la empresa del cliente. No hay campo pagador.
 - **Dominio:** el pagador es una empresa o un cliente particular, propio de cada viaje
   (`dominio.md:98`). Un paciente de una empresa podría pagar un viaje por su cuenta.
 - **Decisión:** ninguna nueva (Fase 3.3).
 
-### V10. Faltan datos del viaje del dominio — Media
+### V10. Faltan datos del viaje del dominio — Media (resuelto)
+- **Resuelto (Fase 3, paso 3a):** día, horas, zonas y observaciones (D32).
 - **Evidencia:** `VIAJES` (`db/01-schema.sql:118-136`) tiene una sola fecha y hora y no
   tiene observaciones, zona o barrio de origen y destino, ni hora de llegada.
 - **Dominio:** día, hora de búsqueda, hora de llegada, zonas, observaciones
@@ -345,14 +350,16 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
 - **Dominio:** conservar quién estuvo asignado y cuándo (`dominio.md:118-119`).
 - **Decisión:** ninguna nueva (Fase 3.6).
 
-### V13. Filtros por fecha en UTC — Media
+### V13. Filtros por fecha en UTC — Media (resuelto)
+- **Resuelto (Fase 3, paso 3a):** todo en horario de Argentina (D31).
 - **Evidencia:** `Service/Viaje/ViajeService.java:73-74,82-83` usan `ZoneOffset.UTC`. Un
   viaje entre las 21 y las 24 de Argentina cae en el día siguiente. `Viaje.fechahoraviaje`
   es `Instant` sobre `DATETIME`, y `EntidadBase` usa `LocalDateTime`: dos criterios.
 - **Dominio:** **ABIERTO** (`dominio.md:228-231`).
 - **Decisión:** Q10.
 
-### V14. Tipo de viaje y medio de pago como texto libre — Baja
+### V14. Tipo de viaje y medio de pago como texto libre — Baja (resuelto)
+- **Resuelto (Fase 3, paso 3a):** valores fijos (D32).
 - **Evidencia:** `TIPOVIAJE VARCHAR(15)`, `MEDIODEPAGO VARCHAR(25) NOT NULL`
   (`db/01-schema.sql:122,131`).
 - **Dominio:** valores **ABIERTO** (`dominio.md:126`).
@@ -367,7 +374,8 @@ Fase 1, paso 5 (`ConfirmacionesAuditoriaTests` y `EscriturasTests`).
   Las otras listas de viajes (por chofer, cliente, empresa, entre fechas) quedan para la
   Fase 4 (`pendientes.md`).
 
-### V16. Crear un viaje sin `domiciliosxviajes` falla — Media (confirmado)
+### V16. Crear un viaje sin `domiciliosxviajes` falla — Media (resuelto)
+- **Resuelto (Fase 3, paso 3a):** el pedido puede no traer domicilios (alta rápida).
 - **Evidencia:** `Mapper/ViajeMapper.java:12-14` recorre `getDomiciliosxviajes()` sin
   mirar si es nulo. Si el pedido no trae ese campo, queda nulo, da
   `NullPointerException`, `ViajeService.save` lo atrapa (`:129-136`) y responde 500
@@ -563,13 +571,14 @@ repetirse entre choferes, ya que cada uno factura con su CUIT?
 Q9. Alta rápida: `pantallas.md` pide solo pasajero, fecha, hora, zonas y empresa, pero
 hoy importe y medio de pago son obligatorios. ¿Se pueden dejar vacíos importe, comisión
 y medio de pago hasta completar el viaje? ¿Cuál hora es obligatoria, la de búsqueda o la
-de llegada?
+de llegada? **Respuesta (D32).**
 
 Q10. Zona horaria: ¿se guarda en UTC y se muestra en hora argentina? (**ABIERTO**,
-`dominio.md:231`.)
+`dominio.md:231`.) **Respuesta (D31):** todo en horario de Argentina.
 
 Q11. Valores de tipo de viaje y de medio de pago. Transiciones permitidas entre estados.
-(**ABIERTO**, `dominio.md:125-126`.)
+(**ABIERTO**, `dominio.md:125-126`.) **Respuesta parcial (D32):** los valores; las
+transiciones, en la Fase 3.5.
 
 Q12. Al pasar del cuaderno al sistema, cada chofer tiene un saldo pendiente. ¿Se carga
 como un movimiento inicial, o se arranca con todos rendidos?

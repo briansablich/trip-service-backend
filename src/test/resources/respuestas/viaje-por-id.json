@@ -2,9 +2,10 @@
   "estado": 200,
   "ruta": "\/viaje\/getporid\/3",
   "cuerpo": {
-    "mediodepago": "Efectivo",
+    "mediodepago": "EFECTIVO",
     "estado": "CANCELADO",
-    "tipoviaje": "Normal",
+    "zonaOrigen": "Paternal",
+    "tipoviaje": "RESERVA",
     "domiciliosxviajes": [],
     "idsistema": {
       "estado": true,
@@ -18,7 +19,7 @@
       "empresa": null,
       "nombres": "Sofía"
     },
-    "fechahorapedidoviaje": null,
+    "fecha": "2026-06-15",
     "pagado": false,
     "factura": 1003,
     "chofer": {
@@ -26,8 +27,18 @@
       "id": 3,
       "nombres": "Carlos"
     },
+    "empresaPagadora": null,
+    "horaLlegada": null,
     "comision": 50.08,
+    "observaciones": null,
     "id": 3,
-    "fechahoraviaje": "2026-06-15T12:00:00Z"
+    "zonaDestino": "Centro",
+    "clientePagador": {
+      "apellidos": "Ramírez",
+      "id": 3,
+      "empresa": null,
+      "nombres": "Sofía"
+    },
+    "horaBusqueda": "12:00:00"
   }
 }

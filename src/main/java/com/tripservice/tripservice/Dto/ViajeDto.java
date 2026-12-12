@@ -9,12 +9,18 @@ import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
  * DTO for {@link com.tripservice.tripservice.Entity.Viaje}
+ * <p>Alta rápida (D32): obligatorios {@code cliente} (el pasajero), un pagador
+ * ({@code empresaPagadora} o {@code clientePagador}, no los dos), {@code fecha},
+ * {@code horaBusqueda}, y para el origen y el destino la zona o la dirección. En
+ * {@code domiciliosxviajes}, la de orden 1 es el origen y la de orden más alto, el destino.
+ * Fecha y horas en horario de Argentina (D31).</p>
  */
 @Data
 @AllArgsConstructor
@@ -27,13 +33,19 @@ public class ViajeDto implements Serializable {
     private Long id;
     private ChoferResumenDto chofer;
     private ClienteResumenDto cliente;
-    private String tipoviaje;
+    private EmpresaResumenDto empresaPagadora;
+    private ClienteResumenDto clientePagador;
+    private Viaje.TipoViaje tipoviaje;
     private BigDecimal importe;
     private BigDecimal comision;
     private Viaje.EstadoViaje estado;
-    private Instant fechahoraviaje;
-    private Instant fechahorapedidoviaje;
+    private LocalDate fecha;
+    private LocalTime horaBusqueda;
+    private LocalTime horaLlegada;
+    private String zonaOrigen;
+    private String zonaDestino;
+    private String observaciones;
     private Boolean pagado = false;
     private Integer factura;
-    private String mediodepago;
+    private Viaje.MedioDePago mediodepago;
 }

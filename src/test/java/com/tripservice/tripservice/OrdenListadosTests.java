@@ -5,7 +5,7 @@ import org.json.JSONObject;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,8 +29,8 @@ class OrdenListadosTests extends PruebaApi {
         for (int i = 1; i < viajes.length(); i++) {
             JSONObject anterior = viajes.getJSONObject(i - 1);
             JSONObject actual = viajes.getJSONObject(i);
-            Instant fechaAnterior = Instant.parse(anterior.getString("fechahoraviaje"));
-            Instant fechaActual = Instant.parse(actual.getString("fechahoraviaje"));
+            LocalDateTime fechaAnterior = LocalDateTime.parse(anterior.getString("fecha") + "T" + anterior.getString("horaBusqueda"));
+            LocalDateTime fechaActual = LocalDateTime.parse(actual.getString("fecha") + "T" + actual.getString("horaBusqueda"));
 
             assertThat(fechaAnterior).isAfterOrEqualTo(fechaActual);
             if (fechaAnterior.equals(fechaActual)) {
@@ -42,7 +42,7 @@ class OrdenListadosTests extends PruebaApi {
     /** El viaje 13 pasa a ser anterior al 10: el orden por fecha difiere del orden por id. */
     @Test
     void viajesIdsDeUnaRendicionVanPorFechaDelViaje() throws Exception {
-        jdbc.update("UPDATE VIAJES SET FECHAHORAVIAJE = '2026-06-12 12:00:00' WHERE IDVIAJE = 13");
+        jdbc.update("UPDATE VIAJES SET FECHA = '2026-06-12', HORABUSQUEDA = '12:00:00' WHERE IDVIAJE = 13");
         post("/rendicionxchofer/guardar", """
                 {"chofer": {"id": 1}, "totalrendido": 1, "observaciones": "orden",
                  "viajesIds": [10, 13], "idsistema": {"id": 1}}""");

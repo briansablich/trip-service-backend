@@ -18,8 +18,9 @@ import java.time.LocalDateTime;
 @EntityListeners(AuditingEntityListener.class)
 public abstract class EntidadBase {
 
+    /** No se actualiza: al editar, el pedido no la trae y quedaría nula (V6). */
     @CreatedDate
-    @Column(name="FECHAHORACREACION")
+    @Column(name="FECHAHORACREACION", updatable = false)
     private LocalDateTime fechaHoraCreacion;
 
     @LastModifiedDate

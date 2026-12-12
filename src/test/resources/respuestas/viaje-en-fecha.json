@@ -26,9 +26,10 @@
     },
     "content": [
       {
-        "mediodepago": "Tarjeta",
+        "mediodepago": "TARJETA",
         "estado": "FINALIZADO",
-        "tipoviaje": "Premium",
+        "zonaOrigen": "Berazategui",
+        "tipoviaje": "DE_MOMENTO",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -45,7 +46,7 @@
           },
           "nombres": "Pedro"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": true,
         "factura": 1002,
         "chofer": {
@@ -53,14 +54,23 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
         "comision": 300.05,
+        "observaciones": null,
         "id": 2,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Efectivo",
+        "mediodepago": "EFECTIVO",
         "estado": "CANCELADO",
-        "tipoviaje": "Normal",
+        "zonaOrigen": "Paternal",
+        "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -74,7 +84,7 @@
           "empresa": null,
           "nombres": "Sofía"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": false,
         "factura": 1003,
         "chofer": {
@@ -82,14 +92,25 @@
           "id": 3,
           "nombres": "Carlos"
         },
+        "empresaPagadora": null,
+        "horaLlegada": null,
         "comision": 50.08,
+        "observaciones": null,
         "id": 3,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Centro",
+        "clientePagador": {
+          "apellidos": "Ramírez",
+          "id": 3,
+          "empresa": null,
+          "nombres": "Sofía"
+        },
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Efectivo",
+        "mediodepago": "EFECTIVO",
         "estado": "FINALIZADO",
-        "tipoviaje": "Normal",
+        "zonaOrigen": "Quilmes",
+        "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -106,7 +127,7 @@
           },
           "nombres": "Lucía"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": false,
         "factura": 1004,
         "chofer": {
@@ -114,14 +135,23 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "empresaPagadora": {
+          "id": 1,
+          "nombre": "Empresa Uno"
+        },
+        "horaLlegada": null,
         "comision": 150,
+        "observaciones": null,
         "id": 4,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Palermo",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Tarjeta",
+        "mediodepago": "TARJETA",
         "estado": "FINALIZADO",
-        "tipoviaje": "Premium",
+        "zonaOrigen": "Ramos Mejía",
+        "tipoviaje": "DE_MOMENTO",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -138,7 +168,7 @@
           },
           "nombres": "Pedro"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": true,
         "factura": 1005,
         "chofer": {
@@ -146,14 +176,23 @@
           "id": 2,
           "nombres": "María"
         },
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
         "comision": 300.05,
+        "observaciones": null,
         "id": 6,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Belgrano",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Tarjeta",
+        "mediodepago": "TARJETA",
         "estado": "ASIGNADO",
-        "tipoviaje": "Premium",
+        "zonaOrigen": "Morón",
+        "tipoviaje": "DE_MOMENTO",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -170,7 +209,7 @@
           },
           "nombres": "Lucía"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": true,
         "factura": 1007,
         "chofer": {
@@ -178,46 +217,23 @@
           "id": 2,
           "nombres": "María"
         },
-        "comision": 280,
-        "id": 8,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
-      },
-      {
-        "mediodepago": "Efectivo",
-        "estado": "ASIGNADO",
-        "tipoviaje": "Normal",
-        "domiciliosxviajes": [],
-        "idsistema": {
-          "estado": true,
+        "empresaPagadora": {
           "id": 1,
-          "nombre": "AGENCIA 1"
+          "nombre": "Empresa Uno"
         },
-        "importe": 1200,
-        "cliente": {
-          "apellidos": "Fernández",
-          "id": 2,
-          "empresa": {
-            "id": 2,
-            "nombre": "Empresa Dos"
-          },
-          "nombres": "Pedro"
-        },
-        "fechahorapedidoviaje": null,
-        "pagado": false,
-        "factura": 1008,
-        "chofer": {
-          "apellidos": "López",
-          "id": 3,
-          "nombres": "Carlos"
-        },
-        "comision": 120,
-        "id": 9,
-        "fechahoraviaje": "2026-06-15T15:00:00Z"
+        "horaLlegada": null,
+        "comision": 280,
+        "observaciones": null,
+        "id": 8,
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Efectivo",
+        "mediodepago": "EFECTIVO",
         "estado": "FINALIZADO",
-        "tipoviaje": "Normal",
+        "zonaOrigen": "Paternal",
+        "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -231,7 +247,7 @@
           "empresa": null,
           "nombres": "Sofía"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": true,
         "factura": 1009,
         "chofer": {
@@ -239,14 +255,25 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "empresaPagadora": null,
+        "horaLlegada": null,
         "comision": 95,
+        "observaciones": null,
         "id": 10,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Centro",
+        "clientePagador": {
+          "apellidos": "Ramírez",
+          "id": 3,
+          "empresa": null,
+          "nombres": "Sofía"
+        },
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Efectivo",
+        "mediodepago": "EFECTIVO",
         "estado": "FINALIZADO",
-        "tipoviaje": "Normal",
+        "zonaOrigen": "Lanús",
+        "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -263,7 +290,7 @@
           },
           "nombres": "Marta"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": true,
         "factura": 1011,
         "chofer": {
@@ -271,14 +298,23 @@
           "id": 3,
           "nombres": "Carlos"
         },
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
         "comision": 175,
+        "observaciones": null,
         "id": 12,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Recoleta",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Tarjeta",
+        "mediodepago": "TARJETA",
         "estado": "FINALIZADO",
-        "tipoviaje": "Premium",
+        "zonaOrigen": "Ramos Mejía",
+        "tipoviaje": "DE_MOMENTO",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -295,7 +331,7 @@
           },
           "nombres": "Lucía"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": false,
         "factura": 1012,
         "chofer": {
@@ -303,14 +339,23 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "empresaPagadora": {
+          "id": 1,
+          "nombre": "Empresa Uno"
+        },
+        "horaLlegada": null,
         "comision": 420,
+        "observaciones": null,
         "id": 13,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Belgrano",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Tarjeta",
+        "mediodepago": "TARJETA",
         "estado": "FINALIZADO",
-        "tipoviaje": "Normal",
+        "zonaOrigen": "Morón",
+        "tipoviaje": "RESERVA",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -327,7 +372,7 @@
           },
           "nombres": "Marta"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": true,
         "factura": 1014,
         "chofer": {
@@ -335,46 +380,23 @@
           "id": 1,
           "nombres": "Juan"
         },
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
         "comision": 220,
+        "observaciones": null,
         "id": 15,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
       },
       {
-        "mediodepago": "Efectivo",
-        "estado": "ASIGNADO",
-        "tipoviaje": "Normal",
-        "domiciliosxviajes": [],
-        "idsistema": {
-          "estado": true,
-          "id": 1,
-          "nombre": "AGENCIA 1"
-        },
-        "importe": 1100,
-        "cliente": {
-          "apellidos": "Pére",
-          "id": 4,
-          "empresa": {
-            "id": 1,
-            "nombre": "Empresa Uno"
-          },
-          "nombres": "Jorge"
-        },
-        "fechahorapedidoviaje": null,
-        "pagado": false,
-        "factura": 1015,
-        "chofer": {
-          "apellidos": "López",
-          "id": 3,
-          "nombres": "Carlos"
-        },
-        "comision": 110,
-        "id": 16,
-        "fechahoraviaje": "2026-06-15T17:00:00Z"
-      },
-      {
-        "mediodepago": "Transferencia",
+        "mediodepago": "TRANSFERENCIA",
         "estado": "FINALIZADO",
-        "tipoviaje": "Premium",
+        "zonaOrigen": "Paternal",
+        "tipoviaje": "DE_MOMENTO",
         "domiciliosxviajes": [],
         "idsistema": {
           "estado": true,
@@ -391,7 +413,7 @@
           },
           "nombres": "Pedro"
         },
-        "fechahorapedidoviaje": null,
+        "fecha": "2026-06-15",
         "pagado": true,
         "factura": 1016,
         "chofer": {
@@ -399,9 +421,99 @@
           "id": 2,
           "nombres": "María"
         },
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
         "comision": 310,
+        "observaciones": null,
         "id": 17,
-        "fechahoraviaje": "2026-06-15T12:00:00Z"
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "horaBusqueda": "12:00:00"
+      },
+      {
+        "mediodepago": "EFECTIVO",
+        "estado": "ASIGNADO",
+        "zonaOrigen": "Berazategui",
+        "tipoviaje": "RESERVA",
+        "domiciliosxviajes": [],
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "importe": 1200,
+        "cliente": {
+          "apellidos": "Fernández",
+          "id": 2,
+          "empresa": {
+            "id": 2,
+            "nombre": "Empresa Dos"
+          },
+          "nombres": "Pedro"
+        },
+        "fecha": "2026-06-15",
+        "pagado": false,
+        "factura": 1008,
+        "chofer": {
+          "apellidos": "López",
+          "id": 3,
+          "nombres": "Carlos"
+        },
+        "empresaPagadora": {
+          "id": 2,
+          "nombre": "Empresa Dos"
+        },
+        "horaLlegada": null,
+        "comision": 120,
+        "observaciones": null,
+        "id": 9,
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "horaBusqueda": "15:00:00"
+      },
+      {
+        "mediodepago": "EFECTIVO",
+        "estado": "ASIGNADO",
+        "zonaOrigen": "Berazategui",
+        "tipoviaje": "RESERVA",
+        "domiciliosxviajes": [],
+        "idsistema": {
+          "estado": true,
+          "id": 1,
+          "nombre": "AGENCIA 1"
+        },
+        "importe": 1100,
+        "cliente": {
+          "apellidos": "Pére",
+          "id": 4,
+          "empresa": {
+            "id": 1,
+            "nombre": "Empresa Uno"
+          },
+          "nombres": "Jorge"
+        },
+        "fecha": "2026-06-15",
+        "pagado": false,
+        "factura": 1015,
+        "chofer": {
+          "apellidos": "López",
+          "id": 3,
+          "nombres": "Carlos"
+        },
+        "empresaPagadora": {
+          "id": 1,
+          "nombre": "Empresa Uno"
+        },
+        "horaLlegada": null,
+        "comision": 110,
+        "observaciones": null,
+        "id": 16,
+        "zonaDestino": "Centro",
+        "clientePagador": null,
+        "horaBusqueda": "17:00:00"
       }
     ],
     "first": true,

@@ -12,9 +12,19 @@ public interface ViajeMapper {
     @Mapping(target = "agencia", ignore = true)
     Viaje toEntity(ViajeDto viajeDto);
 
+    /** Un pedido sin {@code domiciliosxviajes} es válido (alta rápida, V16). */
     @AfterMapping
     default void linkDomiciliosxviajes(@MappingTarget Viaje viaje) {
-        viaje.getDomiciliosxviajes().forEach(domiciliosxviaje -> domiciliosxviaje.setViaje(viaje));
+        if (viaje.getDomiciliosxviajes() == null) {
+            viaje.setDomiciliosxviajes(new java.util.LinkedHashSet<>());
+        }
+        viaje.getDomiciliosxviajes().forEach(domiciliosxviaje -> {
+            domiciliosxviaje.setViaje(viaje);
+            // Con el id completo, al editar se actualiza la dirección guardada de ese orden.
+            if (domiciliosxviaje.getId() != null) {
+                domiciliosxviaje.getId().setViaje(viaje.getId());
+            }
+        });
     }
 
     ViajeDto toDto(Viaje viaje);

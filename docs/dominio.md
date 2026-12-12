@@ -121,8 +121,14 @@ Un viaje es la unidad comercial. Tiene:
   comisión es editable y puede ser 0.
 - Un viaje `FINALIZADO` se puede modificar, salvo que ya esté **rendido**: ahí no
   se puede cambiar nada.
-- **ABIERTO:** transiciones permitidas entre estados y si hacen falta más estados.
-- **ABIERTO:** valores de tipo de viaje y de medio de pago.
+- **ABIERTO:** transiciones permitidas entre estados y si hacen falta más estados (se
+  definen en la Fase 3.5).
+- Tipo de viaje: reserva o de momento. Medio de pago: efectivo, transferencia, tarjeta o
+  cuenta corriente (D32).
+- **Alta rápida:** se carga con el pasajero, el pagador, el día, la hora de búsqueda y,
+  para el origen y el destino, la zona o la dirección; el resto se completa después. Es
+  clave en los momentos de alta demanda y tiene que ser flexible. La hora de llegada casi
+  siempre queda vacía (D32).
 
 ### Tramos
 
@@ -229,7 +235,7 @@ uno de los dos:
 ## Fechas y zona horaria
 
 - La operación es en Argentina (`America/Argentina/Buenos_Aires`).
-- **ABIERTO:** guardar en UTC y mostrar en hora local. Hoy los filtros por fecha usan UTC.
+- Todo se guarda y se muestra en horario de Argentina (D31).
 
 ## Canales de entrada (contexto)
 
